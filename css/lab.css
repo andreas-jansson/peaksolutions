@@ -1,0 +1,240 @@
+/* Peak Solutions — design trials.
+   Twenty numbered options (see mockups/index.html). Each is switched on by a
+   class on <html>, try-<n>, which the address sets: index.html?try=1,6,15.
+   Nothing here applies without such a class. js/lab.js does what needs script. */
+
+/* ---------- 1. Apple-scale headlines ---------- */
+.try-1 .captions { width: min(640px, 44vw); height: 580px; }
+.try-1 .cap h1 { font-size: clamp(54px, min(7.3vw, 10.8vh), 110px); font-weight: 600; line-height: .96; letter-spacing: -.05em; }
+.try-1 .cap-hero .lede { font-size: 21px; max-width: 26em; }
+.try-1 .cap-device h2 { font-size: clamp(32px, 3.6vw, 54px); font-weight: 600; line-height: 1; letter-spacing: -.045em; }
+.try-1 .cap-device, .try-1 .cap[data-cap="mark"], .try-1 .cap-readout { right: auto; width: min(520px, 37vw); }
+.try-1 .h2 { font-size: clamp(40px, 5.4vw, 80px); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+.try-1 .h2-xl { font-size: clamp(48px, 7vw, 104px); }
+@media (max-width: 900px) {
+  .try-1 .captions { width: auto; height: 52vh; }
+  .try-1 .cap-device, .try-1 .cap[data-cap="mark"], .try-1 .cap-readout { right: 0; width: auto; }
+  .try-1 .cap h1 { font-size: 44px; }
+  .try-1 .cap-device h2 { font-size: 28px; }
+}
+
+/* ---------- 2. A sharper text face (Geist, loaded by the page's head script) ---------- */
+html.try-2 { --sans: "Geist", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace; }
+.try-2 .cap h1, .try-2 .cap h2, .try-2 .h2 { font-weight: 600; letter-spacing: -.045em; }
+.try-2 .cap .lede, .try-2 .sec-lede { font-weight: 400; }
+.try-2 .cap-wordmark text, .try-2 .footer-mark text, .try-2 .brand span { font-family: "Poppins", sans-serif; }
+
+/* ---------- 3. Graphite and aluminium neutrals ---------- */
+html.try-3 { --ink: #1D1D1F; --ink-2: #424245; --mute: #6E6E73; --line: #D2D2D7; --hair: #E5E5EA; --soft: #FBFBFD; --white: #F5F5F7; }
+.try-3 .nav { background: rgba(245,245,247,.8); }
+.try-3 .lab article, .try-3 .field input, .try-3 .field textarea, .try-3 .step-n, .try-3 .form { background: #FFFFFF; }
+.try-3 .cap-readout { background: rgba(255,255,255,.94); }
+.try-3 .cap:not(.cap-hero):not(.cap-readout)::before { background: rgba(245,245,247,.92); }
+.try-3 .footer { background: #1D1D1F; }
+.try-3 .hud { background: rgba(245,245,247,.82); }
+.try-3 .callout { background: rgba(245,245,247,.7); }
+
+/* ---------- 4. One dark act (the radio's chapter). js/lab.js sets act-dark; js/stage3d.js draws the radio light on dark. ---------- */
+.try-4 .stage-wrap { transition: background-color .7s; }
+.try-4 .cap, .try-4 .hud, .try-4 .chapters button, .try-4 .callout, .try-4 .nav { transition: color .5s, background-color .5s, border-color .5s; }
+.try-4.act-dark .stage-wrap { background: #0B0B0C; }
+.try-4.act-dark .grid-bg { opacity: .07; }
+.try-4.act-dark .layer { opacity: .08; }
+.try-4.act-dark .cap, .try-4.act-dark .cap h2, .try-4.act-dark .tech b { color: #F2F2F2; }
+.try-4.act-dark .cap .lede, .try-4.act-dark .tech span { color: #C6C6CC; }
+.try-4.act-dark .eyebrow, .try-4.act-dark .cap .meta { color: #8E8E93; }
+.try-4.act-dark .tech, .try-4.act-dark .cap .meta { border-color: #F2F2F2; }
+.try-4.act-dark .tech li, .try-4.act-dark .lanes li { border-color: #2C2C2E; }
+.try-4.act-dark .tech b::before { background: #F2F2F2; }
+.try-4.act-dark .cap:not(.cap-hero):not(.cap-readout)::before { background: rgba(11,11,12,.9); }
+.try-4.act-dark .cap-readout { background: rgba(18,18,20,.94); border-color: #F2F2F2; }
+.try-4.act-dark .lanes { border-color: #F2F2F2; }
+.try-4.act-dark .lanes li { color: #8E8E93; }
+.try-4.act-dark .lanes li.up { color: #F2F2F2; }
+.try-4.act-dark .callout { background: rgba(11,11,12,.7); color: #F2F2F2; }
+.try-4.act-dark .callout-lines polyline { stroke: #F2F2F2; }
+.try-4.act-dark .callout-lines circle { fill: #F2F2F2; }
+.try-4.act-dark .hud { background: rgba(11,11,12,.8); color: #8E8E93; }
+.try-4.act-dark .hud span { color: #F2F2F2; }
+.try-4.act-dark .chapters button { color: #8E8E93; }
+.try-4.act-dark .chapters button.on { color: #FFFFFF; }
+.try-4.act-dark .chapters button::before { background: #2C2C2E; }
+.try-4.act-dark .chapters button.on::before { background: #FFFFFF; }
+.try-4.act-dark .nav { background: rgba(11,11,12,.78); border-bottom-color: #2C2C2E; }
+.try-4.act-dark .brand svg { fill: #F2F2F2; }
+.try-4.act-dark .brand span, .try-4.act-dark .nav-links a:not(.btn), .try-4.act-dark .nav-chapter { color: #F2F2F2; }
+.try-4.act-dark .nav .btn-solid { background: #F2F2F2; color: #0B0B0C; border-color: #F2F2F2; }
+.try-4.act-dark .nav-progress, .try-4.act-dark .ruler i, .try-4.act-dark .ruler b { background: #F2F2F2; }
+.try-4.act-dark .ruler, .try-4.act-dark .ruler button { color: #8E8E93; }
+@media (max-width: 900px) { .try-4.act-dark .cap { background: linear-gradient(rgba(11,11,12,0), #0B0B0C 48px); } }
+
+/* ---------- 5. One cold accent for interaction ---------- */
+html.try-5 { --accent: #2B5BFF; }
+.try-5 ::selection { background: var(--accent); color: #FFFFFF; }
+.try-5 a:not(.btn):hover { color: var(--accent); text-decoration-color: var(--accent); }
+.try-5 .btn:focus-visible, .try-5 a:focus-visible, .try-5 button:focus-visible, .try-5 input:focus-visible, .try-5 textarea:focus-visible { outline-color: var(--accent); }
+.try-5 .field input:focus, .try-5 .field textarea:focus { border-color: var(--accent); outline: none; }
+.try-5 .chapters button.on::before { background: var(--accent); }
+.try-5 .scroll-hint span, .try-5 #hud-pct { color: var(--accent); }
+.try-5 .btn-line:hover { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.try-5 .lab article:hover { border-color: var(--accent); }
+
+/* ---------- 6. Slim glass nav that becomes a chapter bar ---------- */
+.nav-chapter, .nav-progress { display: none; }
+.try-6 .nav { background: rgba(255,255,255,.72); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom-color: rgba(0,0,0,.1); }
+.try-6.try-3 .nav { background: rgba(245,245,247,.72); }
+.try-6 .nav-inner { position: relative; height: 48px; padding-top: 0; padding-bottom: 0; }
+.try-6 .brand svg { width: 20px; height: 18px; }
+.try-6 .brand span { font-size: 11px; letter-spacing: .3em; }
+.try-6 .nav-links { font-size: 12px; gap: 8px 26px; }
+.try-6 .nav-links a:not(.btn) { padding: 8px 0; transition: opacity .3s; }
+.try-6 .nav .btn-sm { min-height: 28px; padding: 0 14px; font-size: 12px; }
+.try-6 .nav-chapter { display: flex; position: absolute; left: 50%; top: 0; height: 48px; transform: translateX(-50%); align-items: center; gap: 12px; font: 500 11px/1 var(--mono); letter-spacing: .2em; white-space: nowrap; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.try-6 .nav-chapter em { font-style: normal; color: var(--mute); }
+.try-6 .nav-progress { display: block; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); opacity: 0; transition: opacity .3s; }
+.try-6.in-seq .nav-chapter, .try-6.in-seq .nav-progress { opacity: 1; }
+.try-6.in-seq .nav-links a:not(.btn) { opacity: 0; pointer-events: none; }
+/* …and the links come back for a pointer on the nav, or the keyboard in it */
+.try-6.in-seq .nav:hover .nav-links a:not(.btn), .try-6.in-seq .nav:focus-within .nav-links a:not(.btn) { opacity: 1; pointer-events: auto; }
+.try-6.in-seq .nav:hover .nav-chapter, .try-6.in-seq .nav:focus-within .nav-chapter { opacity: 0; }
+.try-6 .hud-tl { display: none; }
+@media (max-width: 760px) { .try-6 .nav .btn-sm { min-height: 36px; } .try-6 .nav-chapter { left: 56px; transform: none; font-size: 10px; } }
+
+/* ---------- 7. Chamfered corners ---------- */
+.try-7 .btn, .try-7 .lab article, .try-7 .form, .try-7 .cap-readout, .try-7 .svc-tile {
+  border-radius: 0; position: relative;
+  -webkit-clip-path: polygon(0 0, calc(100% - var(--cut, 12px)) 0, 100% var(--cut, 12px), 100% 100%, 0 100%);
+  clip-path: polygon(0 0, calc(100% - var(--cut, 12px)) 0, 100% var(--cut, 12px), 100% 100%, 0 100%);
+}
+.try-7 .lab article, .try-7 .form, .try-7 .cap-readout { --cut: 22px; }
+.try-7 .cap-readout { position: absolute; }
+/* the cut edge of an outlined box gets its line back */
+.try-7 .btn-line::after, .try-7 .lab article::after, .try-7 .form::after, .try-7 .cap-readout::after {
+  content: ""; position: absolute; top: -1px; left: calc(100% - var(--cut, 12px) - 1px); width: calc(var(--cut, 12px) * 1.4142 + 2px); height: 1px;
+  background: currentColor; transform-origin: 0 0; transform: rotate(45deg); pointer-events: none;
+}
+.try-7 .lab article::after, .try-7 .form::after { background: var(--line); }
+.try-7 .lab article:hover::after { background: var(--ink); }
+.try-7 .cap-readout::after { background: var(--ink); }
+.try-7 .step-n { border-radius: 0; }
+.try-7 .timeline li::before { border-radius: 0; }
+.try-7 .field input, .try-7 .field textarea { border-radius: 0; }
+
+/* ---------- 8. Tile grid for Services and Lab ---------- */
+.try-8 .services { grid-template-columns: repeat(6, 1fr); gap: 14px; border-top: 0; }
+.try-8 .svc, .try-8 .svc + .svc { position: relative; overflow: hidden; min-height: 320px; padding: 30px; border: 1px solid var(--line); background: #FFFFFF; }
+.try-8 .svc:nth-child(1), .try-8 .svc:nth-child(4) { grid-column: span 4; }
+.try-8 .svc:nth-child(2), .try-8 .svc:nth-child(3) { grid-column: span 2; }
+.try-8 .svc > * { position: relative; z-index: 1; }
+.try-8 .svc:nth-child(1) > *, .try-8 .svc:nth-child(4) > * { max-width: 46%; }
+.try-8 .svc::after, .try-8 .lab article::after { content: ""; position: absolute; z-index: 0; right: -2%; bottom: -6%; width: 58%; height: 92%; background: center / contain no-repeat; mix-blend-mode: multiply; pointer-events: none; }
+.try-8 .svc:nth-child(1)::after { background-image: url(../mockups/img/dev-jet.png); }
+.try-8 .svc:nth-child(4)::after { background-image: url(../mockups/img/dev-radio.png); width: 44%; }
+.try-8 .svc:nth-child(2)::after, .try-8 .svc:nth-child(3)::after { display: none; }
+.try-8 .lab { grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.try-8 .lab article { position: relative; overflow: hidden; grid-column: span 2; min-height: 230px; padding: 28px; }
+.try-8 .lab article:nth-child(-n+3) { min-height: 400px; }
+.try-8 .lab article:nth-child(1) { grid-column: span 3; }
+.try-8 .lab article:nth-child(2) { grid-column: span 3; }
+.try-8 .lab article:nth-child(3) { grid-column: span 2; }
+.try-8 .lab article > * { position: relative; z-index: 1; }
+.try-8 .lab article::after { right: 0; bottom: 0; width: 78%; height: 68%; }
+.try-8 .lab article:nth-child(1)::after { background-image: url(../mockups/img/dev-drone.png); }
+.try-8 .lab article:nth-child(2)::after { background-image: url(../mockups/img/dev-car.png); }
+.try-8 .lab article:nth-child(3)::after { background-image: url(../mockups/img/dev-speaker.png); width: 96%; height: 56%; }
+.try-8 .lab article:nth-child(n+4)::after { display: none; }
+.try-8.try-7 .lab article::after { top: auto; left: auto; transform: none; background-color: transparent; }
+@media (max-width: 900px) { .try-8 .svc, .try-8 .svc + .svc, .try-8 .lab article { grid-column: 1 / -1 !important; } }
+
+/* ---------- 9. A spec sheet (the section is added by js/lab.js) ---------- */
+.spec dl { margin: 0; border-top: 1px solid var(--ink); }
+.spec .row { display: grid; grid-template-columns: minmax(160px, 280px) 1fr; column-gap: 32px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.spec dt { font: 500 12px/1.5 var(--mono); letter-spacing: .18em; color: var(--mute); padding-top: 5px; }
+.spec dd { margin: 0; font-size: 21px; font-weight: 400; line-height: 1.5; letter-spacing: -.01em; }
+.spec dd small { display: block; font-size: 14px; color: var(--mute); letter-spacing: 0; }
+@media (max-width: 700px) { .spec .row { grid-template-columns: 1fr; row-gap: 6px; } .spec dd { font-size: 17px; } }
+
+/* ---------- 10. Quieter backdrop ---------- */
+/* The doodles go. The page behind the sequence is one flat tone with a single
+   soft light behind the model, and a fine dot grid on the model's side only:
+   the text side is left bare, so the veil behind the text has nothing to hide. */
+html.try-10 { --stage: #F6F6F8; --stage-rgb: 246,246,248; }
+html.try-10.try-3 { --stage: #F5F5F7; --stage-rgb: 245,245,247; }
+.try-10 .layer { display: none; }
+.try-10 .grid-bg { background-image: radial-gradient(circle, #CDCDD4 1px, transparent 1.3px); background-size: 28px 28px; opacity: .8; -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 60%); mask-image: linear-gradient(90deg, transparent 40%, #000 60%); }
+.try-10 .stage-wrap { background: radial-gradient(56vw 66vh at 67% 50%, #FFFFFF 0%, var(--stage) 66%) var(--stage); }
+.try-10 .nav { background: rgba(var(--stage-rgb),.85); }
+.try-10 .cap:not(.cap-hero):not(.cap-readout)::before { background: rgba(var(--stage-rgb),.92); }
+.try-10 .hud, .try-10 .callout { background: rgba(var(--stage-rgb),.7); }
+@media (max-width: 900px) {
+  .try-10 .grid-bg { -webkit-mask-image: none; mask-image: none; }
+  .try-10 .cap { background: linear-gradient(rgba(var(--stage-rgb),0), var(--stage) 48px); }
+  .try-10 .stage-wrap { background: radial-gradient(120vw 50vh at 50% 30%, #FFFFFF 0%, var(--stage) 64%) var(--stage); }
+}
+
+/* ---------- 11. Edge ruler (built by js/lab.js) ---------- */
+.ruler { display: none; }
+.try-11 .ruler { display: block; position: absolute; z-index: 3; right: 22px; top: 50%; height: 58vh; width: 96px; transform: translateY(-50%); font: 500 10px/1 var(--mono); letter-spacing: .16em; color: var(--mute); }
+.try-11 .ruler::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background: var(--ink); opacity: .35; }
+.try-11 .ruler i { position: absolute; right: 0; height: 1px; width: 6px; background: var(--ink); opacity: .35; }
+.try-11 .ruler button { position: absolute; right: 0; transform: translateY(-50%); padding: 6px 16px 6px 6px; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; text-transform: uppercase; }
+.try-11 .ruler button::after { content: ""; position: absolute; right: 0; top: 50%; width: 12px; height: 1px; background: currentColor; }
+.try-11 .ruler button.on { color: var(--ink); }
+.try-11 .ruler b { position: absolute; right: -3px; width: 22px; height: 2px; margin-top: -1px; background: var(--ink); }
+.try-11 .chapters, .try-11 .hud-br { display: none; }
+@media (max-width: 900px) { .try-11 .ruler { display: none; } .try-11 .chapters { display: flex; } }   /* a phone keeps its row of chapters */
+
+/* ---------- 14. Hover to inspect: the label js/stage3d.js shows ---------- */
+.hover-tip { position: absolute; left: 0; top: 0; z-index: 4; padding: 6px 10px; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; color: #FFFFFF; background: var(--ink); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.hover-tip.on { opacity: 1; }
+.hover-tip small { display: block; font-size: 10px; color: #B8B8BE; letter-spacing: .1em; }
+.try-14 .stage3d { cursor: crosshair; }
+
+/* ---------- 15 to 17 are all script (js/lab.js): nothing to style ---------- */
+
+/* ---------- 18. Film mode ---------- */
+.film { position: absolute; z-index: 3; right: 48px; bottom: 26px; display: flex; align-items: center; gap: 14px; font: 500 11px/1 var(--mono); letter-spacing: .16em; color: var(--mute); }
+.film button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--ink); background: var(--white); color: var(--ink); cursor: pointer; padding: 0; }
+.film button svg { width: 14px; height: 14px; fill: currentColor; }
+.film .bar { position: relative; width: min(30vw, 420px); height: 22px; cursor: pointer; }
+.film .bar::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
+.film .bar b { position: absolute; left: 0; top: 50%; height: 2px; margin-top: -1px; width: 100%; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.film .bar i { position: absolute; top: 50%; width: 1px; height: 9px; margin-top: -4px; background: var(--ink); }
+.try-18 .hud-br { display: none; }
+@media (max-width: 900px) { .film { left: 16px; right: auto; top: 78px; bottom: auto; } .film button { width: 40px; height: 40px; } .film .bar, .film span { display: none; } }   /* on a phone: the button alone, under the nav */
+
+/* ---------- 19. Idle auto-advance: the countdown ---------- */
+.idle-ring { position: absolute; z-index: 3; right: 48px; bottom: 76px; display: flex; align-items: center; gap: 10px; font: 500 10px/1 var(--mono); letter-spacing: .16em; color: var(--mute); opacity: 0; transition: opacity .3s; }
+.idle-ring.on { opacity: 1; }
+.idle-ring i { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(var(--ink) calc(var(--t, 0) * 1turn), var(--line) 0); -webkit-mask: radial-gradient(circle, transparent 6px, #000 6.5px); mask: radial-gradient(circle, transparent 6px, #000 6.5px); }
+@media (max-width: 900px) { .idle-ring { left: 18px; right: auto; top: 90px; bottom: auto; } .try-18 .idle-ring { left: 70px; } }
+
+/* ---------- 20. One motion language below the fold ---------- */
+.try-20 .section { border-top-color: transparent; }
+.try-20 .section::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1s cubic-bezier(.16,1,.3,1); }
+.try-20 .section.in::before { transform: scaleX(1); }
+.try-20 .rv { opacity: 0; transform: translateY(16px); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i, 0) * 70ms + 120ms); }
+.try-20 .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .try-20 .rv, .try-20 .section::before { transition: none; opacity: 1; transform: none; } }
+
+/* ---------- 99. Not an option: a bare stage, for taking the pictures of the devices used in option 8 ---------- */
+.try-99 .layer, .try-99 .grid-bg, .try-99 .captions, .try-99 .hud, .try-99 .chapters, .try-99 .nav, .try-99 .callout, .try-99 .callout-lines, .try-99 .lab-panel { display: none !important; }
+
+/* ---------- the panel of switches (?lab) ---------- */
+.lab-panel { position: fixed; z-index: 90; left: 16px; bottom: 16px; width: 292px; max-height: calc(100vh - 32px); overflow: auto; background: #FFFFFF; border: 1px solid #0A0A0A; color: #0A0A0A; font: 400 12px/1.35 "Poppins", system-ui, sans-serif; box-shadow: 0 12px 40px rgba(0,0,0,.16); }
+.lab-panel header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #0A0A0A; color: #FFFFFF; font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .16em; cursor: pointer; }
+.lab-panel header a { color: #FFFFFF; font-size: 10px; }
+.lab-panel.shut > :not(header) { display: none; }
+.lab-panel h4 { margin: 0; padding: 10px 12px 4px; font: 500 10px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .16em; color: #666666; }
+.lab-panel label { display: flex; gap: 8px; align-items: baseline; padding: 4px 12px; cursor: pointer; }
+.lab-panel label:hover { background: #F3F3F3; }
+.lab-panel label b { font: 500 10px/1 "JetBrains Mono", ui-monospace, monospace; color: #666666; min-width: 16px; }
+.lab-panel input { margin: 0; accent-color: #0A0A0A; }
+.lab-panel footer { display: flex; gap: 8px; padding: 10px 12px 12px; }
+.lab-panel footer button { flex: 1; min-height: 32px; border: 1px solid #0A0A0A; background: #FFFFFF; font: 500 11px/1 "Poppins", system-ui, sans-serif; cursor: pointer; }
+.lab-panel footer button.go { background: #0A0A0A; color: #FFFFFF; }
+@media (max-width: 700px) { .lab-panel { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 60vh; } }
+
+/* ---------- 5 again: the accent on parts that other options add ---------- */
+.try-5 .nav-progress, .try-5 .ruler b, .try-5 .film .bar b { background: var(--accent); }
+.try-5 .idle-ring i { background: conic-gradient(var(--accent) calc(var(--t, 0) * 1turn), var(--line) 0); }

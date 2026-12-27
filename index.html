@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions — Embedded software for hardware that has to work</title>
+<meta name="description" content="Peak Solutions is a one-person embedded software consultancy: C/C++, hardware verification, embedded Linux and RTOS, from fighter-jet radar to 5G base stations.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<a class="skip" href="#services">Skip to services</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Peak Solutions, to the top">
+    <svg viewBox="0 0 240 210" width="24" height="21" aria-hidden="true"><path d="M100.8 0H139.2L162.24 48H128.96L120 29.33L111.04 48H77.76Z"/><path d="M71.52 61H104.8L33.28 210H0Z"/><path d="M135.2 61H168.48L240 210H206.72Z"/></svg>
+    <span>Peak Solutions</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#record">Track record</a>
+    <a href="#lab">Lab</a>
+    <a class="go" href="#contact">Start a project</a>
+  </nav>
+</header>
+<nav class="route" aria-label="On this page"></nav>
+
+<!-- Each section is one stop on the flight (js/site.js). data-stop is what stands there: a device
+     (js/models/<name>.js) or a shape made of points. -->
+<main>
+<section id="top" data-stop="jet" data-name="Start">
+  <h1>Software for hardware that has to work.</h1>
+  <p class="lede">Embedded C/C++, bring-up and verification, from fighter-jet radar to 5G base stations. One engineer, start to finish.</p>
+  <p class="hint">Scroll to fly in</p>
+</section>
+
+<section id="jet" class="device" data-stop="jet" data-name="Fighter-jet radar">
+  <p class="who"><b>Saab via Nexer</b>, 2022–2024</p>
+  <h2>Fighter-jet radar systems.</h2>
+  <p>A real-time application for hardware verification of a new radar SBC.</p>
+  <div class="ctl"></div>
+  <ul class="rows">
+    <li><b>C++</b>the application, and an uplift to a newer C++ version</li>
+    <li><b>VxWorks</b>the real-time operating system under it</li>
+    <li><b>HAL and OS</b>large parts uplifted</li>
+    <li><b>Radar SBC</b>the new single-board computer being verified</li>
+  </ul>
+  <img class="still" src="assets/stills/jet.png" alt="" loading="lazy">
+</section>
+
+<section id="drone" class="device" data-stop="drone" data-name="FPV drone">
+  <p class="who"><b>The lab</b>, built after hours</p>
+  <h2>A flight controller on an ESP32.</h2>
+  <p>An FPV quadcopter flown by its own firmware: one ESP32 reads the sensors, runs the control loop and drives the four motors.</p>
+  <div class="ctl"></div>
+  <ul class="rows">
+    <li><b>ESP32</b>the flight controller</li>
+    <li><b>IMU</b>gyro and accelerometer</li>
+    <li><b>Control loop</b>stabilisation, in real time</li>
+    <li><b>Four motors</b>speed control</li>
+    <li><b>FPV and radio</b>camera, video and control link</li>
+  </ul>
+  <img class="still" src="assets/stills/drone.png" alt="" loading="lazy">
+</section>
+
+<section id="radio" class="device" data-stop="radio" data-name="5G radio">
+  <p class="who"><b>Ericsson via Afry</b>, 2024–2026</p>
+  <h2>5G radio hardware.</h2>
+  <p>Low-level C/C++ for base-station radios, down at the links between the chips.</p>
+  <div class="ctl"></div>
+  <ul class="rows">
+    <li><b>ASIC</b>diagnostics, and test software ported to a new SoC</li>
+    <li><b>SERDES</b>link bring-up and verification</li>
+    <li><b>PCIe, CPRI, Ethernet</b>interface diagnostics</li>
+    <li><b>I2C</b>a new driver for a secondary SoC</li>
+  </ul>
+  <img class="still" src="assets/stills/radio.png" alt="" loading="lazy">
+</section>
+
+<section id="car" class="device" data-stop="car" data-name="Parking camera">
+  <p class="who"><b>The lab</b>, built after hours</p>
+  <h2>A parking camera on the car’s CAN bus.</h2>
+  <p>A Raspberry Pi 4 on the car’s own network, with a camera at the back.</p>
+  <div class="ctl"></div>
+  <ul class="rows">
+    <li><b>CAN bus</b>the network between the car’s control units</li>
+    <li><b>V4L2</b>camera capture</li>
+    <li><b>Raspberry Pi 4</b>the computer behind the camera</li>
+    <li><b>Yocto</b>a Linux image built for the job</li>
+  </ul>
+  <img class="still" src="assets/stills/car.png" alt="" loading="lazy">
+</section>
+
+<section id="speaker" class="device" data-stop="speaker" data-name="Bluetooth speaker">
+  <p class="who"><b>The lab</b>, built after hours</p>
+  <h2>Turn up the bass.</h2>
+  <p>A Bluetooth speaker built round an ESP32: the radio, the audio path and the amplifier in one home-made box.</p>
+  <div class="ctl"></div>
+  <ul class="rows">
+    <li><b>ESP32</b>Bluetooth and control</li>
+    <li><b>Audio</b>from the radio to the amplifier</li>
+    <li><b>Amplifier</b>drives the drivers</li>
+    <li><b>Bass</b>a woofer with room to move</li>
+  </ul>
+  <img class="still" src="assets/stills/speaker.png" alt="" loading="lazy">
+</section>
+
+<section id="services" class="wide" data-stop="chip" data-name="Services">
+  <h2>Four disciplines. One engineer.</h2>
+  <p>Low-level software where timing, hardware and reliability matter more than frameworks.</p>
+  <div class="board">
+    <div class="svc on" data-form="chip"><button type="button" aria-expanded="true"><i aria-hidden="true"></i>Embedded C/C++</button><div><p>Real-time applications and drivers for SoCs and single-board computers.</p><ul><li>Real-time applications</li><li>HALs and BSP work</li><li>I2C and peripheral drivers</li></ul></div></div>
+    <div class="svc" data-form="pulse"><button type="button" aria-expanded="false"><i aria-hidden="true"></i>Hardware verification</button><div><p>Bring-up, stress testing and fault diagnostics on new silicon and boards.</p><ul><li>ASIC and SoC test software</li><li>PCIe, CPRI, Ethernet</li><li>SERDES link init</li></ul></div></div>
+    <div class="svc" data-form="prompt"><button type="button" aria-expanded="false"><i aria-hidden="true"></i>Embedded Linux &amp; RTOS</button><div><p>Builds, boot and platform ports for Linux and real-time systems.</p><ul><li>Yocto images</li><li>VxWorks and U-Boot</li><li>Porting to new SoCs</li></ul></div></div>
+    <div class="svc" data-form="net"><button type="button" aria-expanded="false"><i aria-hidden="true"></i>Networks</button><div><p>Troubleshooting and procedures for enterprise networks.</p><ul><li>Layer 2/3 and routing</li><li>Cisco, Juniper, H3C</li><li>DHCP, DNS, VoIP, IPTV</li></ul></div></div>
+  </div>
+</section>
+
+<section id="process" class="wide" data-stop="four" data-name="Process">
+  <h2>From scope to hand-over.</h2>
+  <ol class="rows steps">
+    <li><b>Scope</b>We go through the hardware, the constraints and what “done” means.</li>
+    <li><b>Build</b>Software written in small, testable steps, on your hardware.</li>
+    <li><b>Verify</b>Stress tests and diagnostics until it holds up in production.</li>
+    <li><b>Hand over</b>Documented code your team can own and keep running.</li>
+  </ol>
+</section>
+
+<section id="record" class="wide" data-stop="stairs" data-name="Track record">
+  <h2>Assignments that had to work.</h2>
+  <p>Through Afry and Nexer, before going independent.</p>
+  <ol class="jobs">
+    <li><p><b>2024–2026</b>Ericsson via Afry</p><div><h3>5G radio SERDES verification</h3><p>Low-level C/C++ for base-station radio hardware: diagnostics of ASICs, PCIe, CPRI, Ethernet and sensors. Ported ASIC test software to a new SoC; new I2C driver for a secondary SoC.</p></div></li>
+    <li><p><b>2022–2024</b>Saab via Nexer</p><div><h3>Fighter-jet radar systems</h3><p>Real-time application for hardware verification of a new radar SBC, on C++ and VxWorks. Uplifted large parts of the HAL, OS and C++ version.</p></div></li>
+    <li><p><b>2013–2019</b>Ownit</p><div><h3>Network technician &amp; enterprise support</h3><p>Second line and NOC for enterprise networks. Built the troubleshooting procedures for a new IPTV platform and trained new team members.</p></div></li>
+  </ol>
+</section>
+
+<section id="lab" class="wide" data-stop="net" data-name="Lab">
+  <h2>Built after hours.</h2>
+  <ul class="rows">
+    <li><b><a href="#drone">FPV drone</a></b>Flight controller on an ESP32.</li>
+    <li><b><a href="#car">Car parking camera</a></b>Raspberry Pi 4 with V4L2, over CAN bus.</li>
+    <li><b><a href="#speaker">Bluetooth speaker</a></b>Turn up the bass.</li>
+    <li><b>Electric skateboard</b>Controller and receiver, 40+ km/h.</li>
+    <li><b>Områdeskollen</b>Compare Swedish neighbourhoods on a map.</li>
+  </ul>
+</section>
+
+<section id="contact" class="wide" data-stop="mark" data-name="Contact">
+  <h2>Got hardware that has to work?</h2>
+  <p>Tell me about the project. I reply within [one working day]. You work directly with the person who writes the code and debugs the board.</p>
+  <form id="contact-form">
+    <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="cf-msg">What has to work?</label><textarea id="cf-msg" name="message" rows="3" required></textarea></div>
+    <button class="sw send" type="submit"><i aria-hidden="true"></i><span>Send message</span></button>
+  </form>
+  <p class="links"><a id="mail-link" href="mailto:name@peaksolutions.se">[name@peaksolutions.se]</a><a href="https://www.linkedin.com/in/andreas-jansson-1b14b6163/">LinkedIn</a><a href="https://github.com/andreas-jansson">GitHub</a></p>
+  <footer>Peak Solutions AB · Org.nr [000000-0000] · [City], Sweden · © <span id="year">2026</span></footer>
+  <img class="still" src="assets/stills/mark.png" alt="" loading="lazy">
+</section>
+</main>
+
+<script src="js/engine.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
