@@ -14,7 +14,7 @@
  */
 (async () => {
   'use strict';
-  const CONTACT_EMAIL = 'name@peaksolutions.se';                           // TODO: the real address (also in index.html)
+  const CONTACT_EMAIL = 'andreas.jansson@peaksolutions.com';
   const SPEED = 0.40;                                                      // stops a second, when flying to the next one
   const GAP = 8.5;                                                         // how far apart the stops lie, scene units
   const RISE = 0.42, WAKE = 0.62;                                          // how fast (per second) the swarm rises as the page opens, and a device comes to life as you reach it

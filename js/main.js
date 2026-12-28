@@ -19,7 +19,7 @@
 (() => {
   'use strict';
 
-  const CONTACT_EMAIL = 'name@peaksolutions.se'; // TODO: real address
+  const CONTACT_EMAIL = 'andreas.jansson@peaksolutions.com';
 
   const NS = 'http://www.w3.org/2000/svg';
   const motionMQ = matchMedia('(prefers-reduced-motion: reduce)');
