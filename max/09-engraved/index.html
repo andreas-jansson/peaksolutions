@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, engraved</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Engraved. Cut like a banknote: tone made of fine curved lines, and the software as guilloche woven round each device. */
+body { font: 400 15px/1.55 "Hanken Grotesk", system-ui, sans-serif; } h1, h2, .choice button, .rows b { font-variation-settings: "opsz" 22; } h1, h2 { font-family: "Bodoni Moda", serif; font-weight: 400; letter-spacing: -.03em; line-height: .98; } b, h3 { font-weight: 600; }
+.edge { position: fixed; inset: 18px; z-index: 2; pointer-events: none; border: 1px solid var(--ink); } .edge::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(11,12,18,.25); } .edge i { position: absolute; width: 34px; height: 34px; background: #fff; } .edge i::before, .edge i::after { content: ""; position: absolute; border: 1px solid var(--ink); border-radius: 50%; } .edge i::before { inset: 3px; } .edge i::after { inset: 9px; border-color: #7d24fa; } .edge i:nth-child(1) { left: -17px; top: -17px; } .edge i:nth-child(2) { right: -17px; top: -17px; } .edge i:nth-child(3) { left: -17px; bottom: -17px; } .edge i:nth-child(4) { right: -17px; bottom: -17px; }
+.top { padding: 40px calc(var(--side) + 14px) 0; } .brand { font: 500 19px "Bodoni Moda", serif; } .top nav { font-size: 14.5px; font-weight: 500; } .top nav a { padding-bottom: 3px; border-bottom: 1px solid transparent; } .top nav a:hover, .top nav a[aria-current] { border-color: var(--ink); } .top .go { padding: 9px 17px; border: 1px solid var(--ink); outline: 1px solid rgba(11,12,18,.25); outline-offset: 3px; background: #fff; } .top .go:hover { background: var(--ink); color: #fff; }
+.route { left: 50%; bottom: 30px; transform: translateX(-50%); display: flex; gap: 2px; background: #fff; padding: 0 12px; } .route a { position: relative; padding: 6px 7px; } .route i { display: block; width: 7px; height: 7px; transform: rotate(45deg); border: 1px solid var(--ink); transition: .3s; } .route a:hover i { background: #b9bdc9; } .route a[aria-current] i { background: var(--ink); scale: 1.35; } .route span { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); font: italic 500 15px "Bodoni Moda", serif; white-space: nowrap; opacity: 0; background: #fff; padding: 2px 8px; pointer-events: none; } .route a:hover span, .route a:focus-visible span { opacity: 1; }
+.tag b { display: block; font: italic 500 21px/1 "Bodoni Moda", serif; transform: translate(-50%, -58px); background: rgba(255,255,255,.94); padding: 6px 12px 8px; border: 1px solid var(--ink); } .tag::after { content: ""; position: absolute; left: 0; top: -20px; width: 1px; height: 20px; background: var(--ink); }
+/* device: headline low in the middle, facts in the two margins */
+section { padding: 100px calc(var(--side) + 14px) 74px; } .device { display: grid; grid-template-columns: 230px 1fr 230px; grid-template-rows: 1fr auto auto; column-gap: 30px; justify-items: center; text-align: center; height: 100vh; } .device h2 { grid-column: 1 / -1; grid-row: 2; font-size: clamp(38px, 4.7vw, 78px); } .device .lede { grid-column: 1 / -1; grid-row: 3; max-width: 38em; margin-top: 12px; } .device .who { grid-column: 1; grid-row: 1; justify-self: start; text-align: left; font-size: 16px; padding-top: 24px; } .who b { display: block; font: italic 500 23px/1.2 "Bodoni Moda", serif; } .device .rows { display: contents; } .device .rows { grid-column: 3; grid-row: 1; display: grid; align-self: center; gap: 13px; text-align: right; justify-self: end; font-size: 14px; line-height: 1.4; } .rows b { display: block; font: 500 19px/1.2 "Bodoni Moda", serif; } .device .ctl { grid-column: 1; grid-row: 1; align-self: center; justify-self: start; } .apart { padding: 10px 17px; border: 1px solid var(--ink); outline: 1px solid rgba(11,12,18,.25); outline-offset: 3px; background: #fff; color: var(--ink); font-weight: 500; } .apart:hover, .apart[aria-pressed=true] { background: var(--ink); color: #fff; }
+#top { height: 100vh; display: grid; grid-template-rows: 1fr auto auto auto; justify-items: center; text-align: center; } h1 { grid-row: 2; font-size: clamp(50px, 7.4vw, 124px); max-width: 11em; } #top .lede { grid-row: 3; max-width: 38em; margin-top: 16px; font-size: 17px; } #top .hint { grid-row: 4; margin-top: 16px; font: italic 500 18px "Bodoni Moda", serif; color: var(--ink); }
+.wide { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .wide > * { max-width: 510px; } .wide h2 { font-size: clamp(40px, 4.5vw, 74px); } .wide .lede { margin-top: 14px; font-size: 16px; } .choice { width: 100%; margin-top: 24px; border-bottom: 1px solid var(--ink); } .choice > li { border-top: 1px solid var(--ink); } .choice button { width: 100%; padding: 11px 0 12px; font: 400 24px/1.1 "Bodoni Moda", serif; letter-spacing: -.02em; color: var(--ink); display: flex; gap: 16px; align-items: baseline; } .choice button b { font-weight: 400; } .choice button span { min-width: 6.2em; font-size: 18px; font-style: italic; letter-spacing: 0; } .choice .on button { font-style: italic; } .choice button:hover { color: #7d24fa; } .choice > li.on > div > div { padding-bottom: 16px; } .choice ul { margin-top: 6px; color: var(--ink); font-weight: 500; } .choice h3 { font-size: 16px; }
+form { width: 100%; margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; } .field:nth-child(3) { grid-column: 1 / -1; } .field label { font: italic 500 17px "Bodoni Moda", serif; color: var(--ink); } .field input, .field textarea { border: 0; border-bottom: 1px solid var(--ink); padding: 8px 0; background: none; color: var(--ink); font-size: 17px; outline: none; } .field :is(input, textarea):focus { box-shadow: 0 2px 0 #7d24fa; } .field textarea { height: 74px; } .send { justify-self: start; padding: 13px 26px; border: 1px solid var(--ink); outline: 1px solid rgba(11,12,18,.25); outline-offset: 3px; background: var(--ink); color: #fff; font-weight: 500; } .send:hover { background: #7d24fa; } .links { display: flex; gap: 22px; margin-top: 22px; color: var(--ink); font-weight: 500; } footer { font-size: 12.5px; margin-top: 8px; }
+@media (max-height: 800px) and (min-width: 901px) { section { padding-top: 84px; padding-bottom: 62px; } .device .rows { gap: 7px; font-size: 13px; } .rows b { font-size: 17px; } .choice button { font-size: 21px; padding: 7px 0 8px; } h1 { font-size: 78px; } .device h2 { font-size: 46px; } .wide h2 { font-size: 44px; } }
+@media (max-width: 900px) { .edge { inset: 8px; } .top { padding: 24px 24px 0; } .route { display: none; } section, .device, #top { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: auto; min-height: 100svh; padding: 45svh 26px 30px; } .device .who { position: absolute; left: 26px; top: 72px; padding: 0; font-size: 13.5px; } .who b { font-size: 19px; } .device .ctl { position: absolute; right: 26px; top: 76px; } .apart { padding: 7px 12px; font-size: 13.5px; } .device h2 { font-size: 34px; } h1 { font-size: 46px; } .device .rows { text-align: left; gap: 4px; margin-top: 12px; width: 100%; font-size: 13.5px; } .rows li { display: grid; grid-template-columns: 9em 1fr; gap: 10px; } .rows b { font-size: 15.5px; } .lede, .wide .lede { font-size: 14.5px; margin-top: 8px; } .wide { align-items: flex-start; padding-top: 54svh; } .wide h2 { font-size: 36px; } .choice { margin-top: 14px; } .choice button { font-size: 20px; } form { grid-template-columns: 1fr; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script src="../shared/list.js"></script>
+<script src="../../styles/shared/content.js"></script>
+<script src="../shared/engine.js"></script>
+<script src="../shared/flight.js"></script>
+<script>
+FLIGHT({
+  setup(a) { a.$('#app').insertAdjacentHTML('afterbegin', '<div class="edge"><i></i><i></i><i></i><i></i></div>'); },
+  dust: 0, faint: .75, fov: 34, kick: 7,
+  ink: { hw: .85, lw: .8, lamp: [-.55, .8, .5],
+    line: 'vec4 line(vec3 c, vec3 w, vec2 m) { return vec4(c, .8); }',
+    skin: `float cut(float x, float w) { float d = abs(fract(x) - .5) * 2., a = fwidth(x) * 1.6; return smoothstep(w + a, w - a, d); }
+      vec3 skin(Bit b) { vec3 r = reflect(-b.v, b.n), h = hue(.5 + (b.w.x - near.x) * .36 - (b.w.y - near.y) * .25); float l = mix(.34, 1., b.sun) * mix(.28, 1., b.ao) * (.60 + .44 * (.5 + .5 * b.n.y)); l = b.mat < .5 ? l * mix(.15, 1., b.tone) : b.mat < 1.5 ? clamp(room(r) * .82, 0., 1.) : b.mat < 2.5 ? .14 + .34 * room(r) : b.mat < 3.5 ? .10 + .62 * room(r) : .34 + .34 * l; float ink = clamp(1. - l, 0., 1.);
+        vec2 q = b.px / px; float bend = b.n.x * 5.5 + b.n.y * 3.5; float a = q.y * .985 + q.x * .17 + bend * 2.6 + sin(q.x * .035) * 1.6, c = q.y * .42 - q.x * .91 + bend * 2.6; float k = cut(a / 3.4, clamp(ink * 1.18 - .06, 0., .96)); k = max(k, cut(c / 3.4, clamp(ink * 1.5 - .78, 0., .92))); vec3 inkC = mix(vec3(.035, .04, .075), h * .8, max(glow * .16, b.picked)); return mix(vec3(1.), inkC, k); }` },
+  view: (i, id, t) => i > 5 ? { x: t ? 0 : .44, y: t ? .48 : .02, size: t ? .34 : id === 'board' ? .50 : .54, wait: { x: t ? .55 : .80, y: .70, size: .09 } } : { x: 0, y: t ? .40 : i ? .20 : .34, size: t ? .34 : { radio: .46, car: .56, drone: .56, speaker: .46 }[id] || (i ? .62 : .54), ry: { jet: i ? -.15 : .1, radio: -.25, speaker: -.1 }[id] || 0, rx: -.05, wait: { x: t ? 0 : .52, y: t ? .70 : .60, size: .09 } },
+  quiet: '(asp < 1. ? smoothstep(.02, -.12, s.y) : max(max(smoothstep(-.12, -.34, s.y), smoothstep(.62, .72, abs(s.x)) * (1. - list)), max(smoothstep(.80, .90, s.y), list * smoothstep(-.06, -.2, s.x))))',
+  aheadLook: 'c = mix(c, vec3(.1), .1);',
+  // guilloche: every thread runs round a rosette; how many petals, and how deep, is the device's own
+  swarm: { trail: 3.0, steps: 40, count: innerWidth < 860 ? 1300 : 3000, size: .5, rest: .0, hush: 1, pool: false,
+    work: `vec3 work(float a, float b, float c, float sd) { float m = float(mode), n = 5. + mod(m * 3., 7.), ring = floor(a * 9.), th = b * 6.28318 + now * .34 * (mod(ring, 2.) < .5 ? 1. : -1.), base = .60 + ring * .052, deep = .070 + .030 * mod(ring, 3.), ph = floor(c * 6.) / 6. * 6.28318; float r = base + deep * sin(n * th + ph) + deep * .35 * sin(n * 3. * th - ph * 2.); return vec3(cos(th) * r * 1.12, sin(th) * r, -.35); }`,
+    move: 'if (mode > 0 && sd > .36) { vec3 g = here + work(a, b, c, sd) * 1.12; p = mix(p, g, on * (1. - trip)); }',
+    look: 'if (mode > 0) { al = run > .5 ? mix(al, .62, on * (1. - trip)) : al; }' },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+/* The ten designs in max/, for the bar that leads from one to the next (styles/shared/content.js draws it). */
+window.PEAK_ALL = [['01-porcelain', 'Porcelain'], ['02-clear', 'Clear'], ['03-working-drawing', 'Working drawing'], ['04-headline', 'Headline'], ['05-workbench', 'Workbench'], ['06-eclipse', 'Eclipse'], ['07-noir', 'Noir'], ['08-pixel', 'Pixel'], ['09-engraved', 'Engraved'], ['10-silk', 'Silk']];

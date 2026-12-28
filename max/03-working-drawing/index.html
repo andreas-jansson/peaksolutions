@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, working drawing</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@300;400;500&family=Chivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Working drawing. The page is a drawing sheet: frame, title block, named parts on leader lines that follow the parts. */
+body { font: 400 13.5px/1.55 "Chivo Mono", ui-monospace, monospace; color: #474b57; } h1, h2 { font-family: Chivo, sans-serif; font-weight: 600; letter-spacing: -.04em; line-height: .98; } b, h3 { font-weight: 500; }
+html { background: #fff; } body::before { content: ""; position: fixed; inset: 0; z-index: 0; background: linear-gradient(#e9ebf2 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, #e9ebf2 1px, transparent 1px) 0 0 / 24px 100%; mask: radial-gradient(ellipse at 66% 50%, #000 20%, transparent 74%); -webkit-mask: radial-gradient(ellipse at 66% 50%, #000 20%, transparent 74%); }
+.frame { position: fixed; inset: 14px; z-index: 3; border: 1.5px solid var(--ink); pointer-events: none; } .frame::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(11,12,18,.28); } 
+.top { inset: 20px 20px auto; padding: 0; border-bottom: 1px solid var(--ink); background: #fff; } .brand { padding: 13px 20px; font: 600 15px Chivo, sans-serif; } .top nav { gap: 0; } .top nav a { padding: 14px 20px; border-left: 1px solid rgba(11,12,18,.28); } .top nav a:hover, .top nav a[aria-current] { background: #eef0f7; } .top .go, .top .go:hover { background: var(--ink) !important; color: #fff; }
+.route { left: 20px; bottom: 20px; display: flex; border-top: 1px solid var(--ink); border-right: 1px solid var(--ink); background: #fff; } .route a { position: relative; width: 34px; height: 34px; display: grid; place-items: center; font-size: 12px; border-right: 1px solid rgba(11,12,18,.2); } .route a:last-child { border: 0; } .route { counter-reset: n; } .route i { font-style: normal; } .route a { counter-increment: n; } .route i::before { content: counter(n); } .route a[aria-current] { background: var(--ink); color: #fff; } .route span { position: absolute; bottom: 42px; left: 0; background: var(--ink); color: #fff; padding: 5px 9px; white-space: nowrap; opacity: 0; pointer-events: none; } .route a:hover span, .route a:focus-visible span { opacity: 1; }
+.block { position: fixed; z-index: 4; right: 20px; bottom: 20px; width: min(430px, 42vw); background: #fff; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); display: grid; grid-template-columns: 1.5fr 1fr .7fr; font-size: 11.5px; pointer-events: none; } .block div { padding: 8px 12px 9px; border-left: 1px solid rgba(11,12,18,.28); } .block div:first-child { border: 0; } .block small { display: block; font-size: 10.5px; color: #7a7e8b; } .block b { font-size: 13px; }
+.leads { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .leads path { fill: none; stroke: var(--ink); stroke-width: 1; } .leads circle { fill: #fff; stroke: var(--ink); stroke-width: 1.2; } .leads text { font: 400 12.5px "Chivo Mono", monospace; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 5px; } .tag { display: none; }
+section { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 96px calc(var(--side) + 20px) 92px; } section > * { max-width: 410px; } h2 { font-size: clamp(34px, 3.7vw, 60px); } h1 { font-size: clamp(46px, 6.2vw, 104px); max-width: 7.4em; } .who { margin-bottom: 14px; } .who b::after { content: ", "; } .lede { margin-top: 16px; } #top .lede { max-width: 34em; } .hint { margin-top: 30px; color: var(--ink); } .hint i::before { content: "↓ "; font-style: normal; }
+.rows { margin-top: 22px; width: 100%; border-bottom: 1px solid var(--ink); } .rows li { display: grid; grid-template-columns: 11em 1fr; border-top: 1px solid rgba(11,12,18,.28); } .rows li:first-child { border-color: var(--ink); } .rows b, .rows span { padding: 7px 0; } .ctl { margin-top: 20px; } .apart { border: 1px solid var(--ink); padding: 9px 16px; background: #fff; color: var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: .15s; } .apart:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); } .apart[aria-pressed=true] { background: var(--ink); color: #fff; }
+.wide > * { max-width: 500px; } .choice { width: 100%; margin-top: 24px; border: 1px solid var(--ink); background: rgba(255,255,255,.9); } .choice > li + li { border-top: 1px solid rgba(11,12,18,.28); } .choice button { width: 100%; padding: 11px 14px; color: var(--ink); font-size: 14.5px; display: flex; gap: 14px; } .choice button b { font-weight: 400; } .choice button i { display: block; flex: none; width: 11px; height: 11px; margin-top: 5px; border: 1.2px solid var(--ink); } .choice .on i { background: var(--ink); box-shadow: inset 0 0 0 2px #fff; } .choice > li > div > div { padding: 0 14px 0 39px; } .choice > li.on > div > div { padding-bottom: 13px; } .choice ul li::before { content: "— "; } .choice ul { margin-top: 5px; color: var(--ink); }
+form { width: 100%; margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); background: #fff; } .field { padding: 8px 12px 0; border-bottom: 1px solid rgba(11,12,18,.28); } .field:nth-child(2) { border-left: 1px solid rgba(11,12,18,.28); } .field:nth-child(3) { grid-column: 1 / -1; } .field label { font-size: 11.5px; } .field input, .field textarea { border: 0; padding: 5px 0 9px; background: none; color: var(--ink); font-size: 15px; outline: none; } .field:focus-within { background: #eef0f7; } .field textarea { height: 70px; } .send { grid-column: 1 / -1; padding: 14px; background: var(--ink); color: #fff; text-align: center; } .send:hover { background: #1f47ff; } .links { display: flex; gap: 20px; margin-top: 16px; } footer { margin-top: 8px; font-size: 11.5px; }
+@media (max-height: 800px) and (min-width: 901px) { section { padding-top: 80px; padding-bottom: 66px; } h2 { font-size: 36px; } .rows { margin-top: 14px; } .rows b, .rows span { padding: 5px 0; } .choice button { padding: 8px 14px; } }
+@media (max-width: 900px) { .frame { inset: 6px; } .top { inset: 12px 12px auto; } .block, .leads text, .leads { display: none; } section { justify-content: flex-end; padding: 47svh 26px 28px; } section > *, .wide > * { max-width: none; } h2 { font-size: 30px; } h1 { font-size: 46px; } .rows { margin-top: 12px; font-size: 12px; } .rows li { grid-template-columns: 9.5em 1fr; } .rows b, .rows span { padding: 5px 0; } .lede { margin-top: 10px; font-size: 13px; } .choice { margin-top: 14px; } .ctl { margin-top: 12px; } .hint { margin-top: 14px; } form { grid-template-columns: 1fr; } .field:nth-child(2) { border-left: 0; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script src="../shared/list.js"></script>
+<script src="../../styles/shared/content.js"></script>
+<script src="../shared/engine.js"></script>
+<script src="../shared/flight.js"></script>
+<script>
+const KEYS = { jet: ['radar', 'avionics', 'canopy', 'engine', 'gun', 'fin'], drone: ['fc', 'esc', 'camera', 'motor_fr', 'vtx', 'battery'], radio: ['array', 'asic', 'heatsink', 'cpri_sfp', 'filter', 'handle'], car: ['camera', 'sbc', 'gateway', 'harness', 'ecu_engine', 'cluster'], speaker: ['main_board', 'amp', 'woofer', 'port', 'battery', 'handle'] };
+let leads = [], svg, block;
+FLIGHT({
+  labels: false, dust: .22, faint: .7,
+  ink: { hw: 1.15, lamp: [-.5, .8, .55],
+    skin: `vec3 skin(Bit b) { float l = mix(.35, 1., b.sun) * mix(.45, 1., b.ao) * (.62 + .38 * (.5 + .5 * b.n.y)); float d = (b.px.x + b.px.y) / px, h = smoothstep(.55, .85, abs(fract(d / 5.) * 2. - 1.)), h2 = smoothstep(.6, .9, abs(fract((b.px.x - b.px.y) / px / 5.) * 2. - 1.)); vec3 paper = vec3(b.mat > 1.5 && b.mat < 2.5 ? .80 : b.mat > 2.5 && b.mat < 3.5 ? .90 : 1.); if (b.tone < .3) return vec3(.05, .055, .08); vec3 c = paper; c = mix(c, vec3(.16, .18, .26), h * smoothstep(.62, .42, l) * .75); c = mix(c, vec3(.16, .18, .26), h2 * smoothstep(.40, .26, l) * .75); return c; }` },
+  view: (i, id, t) => ({ x: t ? 0 : i ? .38 : .42, y: t ? .44 : 0, size: t ? .38 : { radio: .54, car: .60, speaker: .50, board: .54, mark: .54 }[id] || .58, ry: id === 'jet' ? .1 : 0, rx: -.02, reach: .62, wait: { x: t ? .5 : .78, y: .66, size: .11 } }),
+  swarm: { pool: false, rest: .16, size: .85 },
+  setup(a) { document.body.insertAdjacentHTML('beforeend', '<div class="frame"></div><div class="block" aria-hidden="true"><div><small>Subject</small><b></b></div><div><small>Client</small><b></b></div><div><small>Sheet</small><b></b></div></div><svg class="leads" aria-hidden="true"></svg>'); svg = a.$('.leads'); block = a.$$('.block b'); this.arrive(a.cur, a); },
+  arrive(i, a) { if (!block) return; const s = a.secs[i], d = a.P.device[s.id]; block[0].textContent = s.dataset.name === 'Start' ? 'Peak Solutions' : s.dataset.name; block[1].textContent = d ? d.who : 'Peak Solutions AB'; block[2].textContent = `${i + 1} of ${a.n}`; },
+  frame(a) {
+    const d = a.D[a.k], keys = KEYS[a.k], j = Math.max(1, a.stop), show = a.there && d && keys && a.stop > 0 && a.ph !== 0 ? a.words : 0;
+    // the pen: on arrival a device is drawn line by line, in the order it is built
+    for (const q in a.D) a.D[q].U.pen.value = 2; if (d && a.i > 0 && a.u > .5 && a.u < .999 && !a.still) d.U.pen.value = Math.max(0, (a.u - .60) / .36) * 1.02;
+    if (show < .02) { if (svg.innerHTML) svg.innerHTML = ''; return; }
+    const W = innerWidth, H = innerHeight, x0 = W * (a.stop > 5 ? .46 : .375), x1 = W * .955, mid = W * (.5 + .5 * a.W[j].x), ap = a.apartNow[j], v = new a.F.THREE.Vector3(), L = [], Rr = [];
+    keys.forEach((k) => { const q = d.info[k]; if (!q) return; const w = 1 - q.ord, x = a.F.ease((ap - .45 * w) / .55), s = a.project(v.copy(q.mid).addScaledVector(q.off, x).applyMatrix4(a.M[j])); (s.x < mid ? L : Rr).push({ ...s, t: a.naming(k) }); });
+    let out = ''; [[L, x0, 1], [Rr, x1, -1]].forEach(([c, x, dir]) => { c.sort((p, q) => p.y - q.y); const gap = 46, tall = (c.length - 1) * gap; let y = Math.max(120, Math.min(H - 150 - tall, c.reduce((s, p) => s + p.y, 0) / Math.max(1, c.length) - tall / 2)); c.forEach((p) => { p.ly = Math.max(y, Math.min(p.y, H - 130)); y = p.ly + gap; const lx = x + dir * 4; out += `<path d="M${(x - dir * 0).toFixed(1)} ${p.ly.toFixed(1)} H${(x + dir * 118).toFixed(1)} L${p.x.toFixed(1)} ${p.y.toFixed(1)}"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2"/><text x="${lx}" y="${(p.ly - 7).toFixed(1)}" text-anchor="${dir > 0 ? 'start' : 'end'}">${p.t}</text>`; }); });
+    svg.innerHTML = out; svg.style.opacity = show.toFixed(2);
+  },
+});
+</script>
+</body>
+</html>

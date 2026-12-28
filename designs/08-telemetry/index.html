@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions design 08, Telemetry</title>
+<meta name="description" content="Design study 08 for the Peak Solutions site: a head-up display that plays the device sequence by itself, with live read-outs and every command on a key.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Poppins:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root {
+  /* Telemetry: one screen, a head-up display on white. The sequence plays by itself; read-outs in the corners follow it; every command is a key and a button. */
+  --ink: #0A0A0A; --ink-2: #3A3A3A; --mute: #6A6A6A; --line: #D6D6D6; --paper: #FFFFFF;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ps-ink: var(--ink); --ps-mono: var(--mono); --ps-line: var(--line); --ps-mute: var(--mute);
+  --pad: 28px;
+  color-scheme: light;
+}
+html, body { height: 100%; }
+body { background: var(--paper); color: var(--ink); font: 400 12px/1.5 var(--mono); letter-spacing: .04em; overflow: hidden; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.k { color: var(--mute); }
+dt { color: var(--mute); }
+dd, .num { font-variant-numeric: tabular-nums; }
+
+.hud { height: 100%; min-height: 600px; padding: 14px; }
+.frame { position: relative; height: 100%; border: 1px solid var(--ink); }
+.br { position: absolute; z-index: 5; width: 18px; height: 18px; border: 0 solid var(--ink); pointer-events: none; }
+.br.tl { left: -3px; top: -3px; border-width: 3px 0 0 3px; } .br.tr { right: -3px; top: -3px; border-width: 3px 3px 0 0; }
+.br.bl { left: -3px; bottom: -3px; border-width: 0 0 3px 3px; } .br.br2 { right: -3px; bottom: -3px; border-width: 0 3px 3px 0; }
+
+/* ---------- the stage, with a reticle round the model's area ---------- */
+#stage { position: absolute; inset: 0; }
+.reticle { position: absolute; left: 40%; right: 5%; top: max(16%, 150px); bottom: max(21%, 215px); pointer-events: none; }   /* clear of the read-outs above and below it, however low the window */
+.reticle i { position: absolute; width: 22px; height: 22px; border: 0 solid var(--ink); }
+.reticle i:nth-child(1) { left: 0; top: 0; border-width: 1px 0 0 1px; } .reticle i:nth-child(2) { right: 0; top: 0; border-width: 1px 1px 0 0; }
+.reticle i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1px 1px; } .reticle i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1px 1px 0; }
+.reticle b { position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; background: linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat, linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat; }
+
+/* ---------- left: the opening block, the forms, the device on stage ---------- */
+.left { position: absolute; z-index: 3; left: var(--pad); top: 22px; bottom: 112px; width: min(35%, 500px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; pointer-events: none; }
+.left > * { pointer-events: auto; }
+.boot { display: grid; gap: 6px; justify-items: start; }
+.boot .brand { display: flex; align-items: center; gap: 10px; font-weight: 500; letter-spacing: .3em; }
+.boot h1 { font-size: clamp(17px, 1.5vw, 22px); font-weight: 500; line-height: 1.3; letter-spacing: -.01em; margin-top: 4px; }
+.boot h1::before { content: "> "; color: var(--mute); }
+.boot h1::after { content: ""; display: inline-block; width: .55em; height: 1.05em; margin-left: .25em; vertical-align: -.16em; background: var(--ink); animation: blink 1.1s steps(1) infinite; }
+.boot .lede { max-width: 52ch; color: var(--ink-2); }
+.boot .acts { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; }
+.boot > * { animation: boot .01s steps(1) both; animation-delay: calc(var(--i, 0) * 150ms); }
+@keyframes boot { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes blink { 50% { opacity: 0; } }
+.cmdlink { display: inline-flex; align-items: center; min-height: 28px; padding: 0 2px; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.cmdlink::before { content: "[ "; color: var(--mute); } .cmdlink::after { content: " ]"; color: var(--mute); }
+.cmdlink:hover, .cmdlink:focus-visible { background: var(--ink); color: var(--paper); }
+.cmdlink:hover::before, .cmdlink:hover::after, .cmdlink:focus-visible::before, .cmdlink:focus-visible::after { color: var(--paper); }
+
+.forms { display: grid; justify-items: start; }
+.forms button { display: grid; grid-template-columns: 3.4ch 3ch 1fr; align-items: center; gap: 1ch; min-height: 26px; padding: 0 6px 0 0; font: 400 11px/1 var(--mono); letter-spacing: .1em; text-align: left; color: var(--mute); white-space: nowrap; }
+.forms button:hover, .forms button.on { color: var(--ink); }
+.forms button.on { font-weight: 500; }
+.forms .st { white-space: pre; }
+
+.now { display: grid; }
+.now .cap { grid-area: 1 / 1; align-self: end; display: grid; gap: 10px; opacity: 0; visibility: hidden; padding: 10px 12px 0 0; background: rgba(255, 255, 255, .86); }
+.now .cap > .k { font-size: 11px; letter-spacing: .14em; }
+.now h2 { font-size: clamp(26px, min(2.7vw, 5vh), 40px); font-weight: 500; line-height: 1.08; letter-spacing: -.045em; }
+.now .lede { max-width: 54ch; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+.status { border-top: 1px solid var(--ink); }
+.status li { display: grid; grid-template-columns: 3.6ch minmax(9ch, 24ch) 1fr; gap: 1ch; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 11px; line-height: 1.45; color: var(--mute); }
+.status li::before { content: "[ ]"; white-space: pre; }
+.status li.on { color: var(--ink); }
+.status li.on::before { content: "[x]"; }
+.status b { font-weight: 500; letter-spacing: .1em; }
+.status span { color: inherit; }
+.now .ps-wordmark { width: 150px; height: auto; }
+
+/* ---------- right: the read-outs ---------- */
+.ro { position: absolute; z-index: 3; right: calc(var(--pad) - 10px); width: 288px; display: grid; gap: 3px; padding: 8px 10px; background: rgba(255, 255, 255, .9); font-size: 11px; letter-spacing: .1em; pointer-events: none; }   /* (the white backing keeps a read-out legible when a close-up brings the model behind it) */
+.ro-a { top: 14px; }
+.ro-b { bottom: 106px; }
+.ro > div { display: grid; grid-template-columns: 11ch 1fr; gap: 1ch; align-items: center; min-height: 18px; }
+.ro dd { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar { height: 5px; border: 1px solid var(--ink); }
+.bar::before { content: ""; display: block; height: 100%; background: var(--ink); transform: scaleX(var(--f, 0)); transform-origin: 0 50%; }
+.readout { position: absolute; z-index: 3; right: var(--pad); top: 132px; width: 268px; }
+.readout .ps-readout { padding: 12px 14px; background: rgba(255, 255, 255, .92); border: 1px solid var(--ink); gap: 10px; }
+.readout .lanes li { height: 30px; grid-template-columns: 60px 56px 1fr; column-gap: 10px; }
+.readout .eye { width: 56px; height: 22px; }
+.fineprint { position: absolute; z-index: 2; left: 50%; top: 16px; transform: translateX(-50%); padding: 6px 10px; background: rgba(255, 255, 255, .9); font-size: 10px; letter-spacing: .14em; color: var(--mute); white-space: nowrap; }
+.console { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 104px; background: rgba(255, 255, 255, .94); pointer-events: none; }   /* the ruler and the commands stand on this, in front of the model */
+
+/* ---------- bottom: the ruler and the command strip ---------- */
+.ruler { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 62px; height: 34px; cursor: ew-resize; touch-action: none; }
+.ruler .ticks { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; border-bottom: 1px solid var(--ink); background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 1%) 0 100% / 100% 5px no-repeat, repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 10%) 0 100% / 100% 9px no-repeat; }
+.ruler .at { position: absolute; bottom: 0; width: 1px; height: 16px; background: var(--ink); }
+.ruler .at span { position: absolute; left: 5px; bottom: 6px; font-size: 10px; letter-spacing: .1em; color: var(--mute); }
+.ruler .mark { position: absolute; bottom: 0; left: calc(var(--p, 0) * 100%); width: 0; height: 100%; }
+.ruler .mark::before { content: ""; position: absolute; left: -6px; top: 0; border: 6px solid transparent; border-top: 9px solid var(--ink); border-bottom: 0; }
+.ruler .mark::after { content: ""; position: absolute; left: -.5px; top: 8px; bottom: 0; width: 1px; background: var(--ink); }
+.cmd { position: absolute; z-index: 4; left: var(--pad); right: var(--pad); bottom: 12px; display: flex; align-items: center; gap: 18px; height: 38px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line); }
+.cmd::-webkit-scrollbar { display: none; }
+.cmd .grp { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.cmd .grp > span { margin-right: 4px; font-size: 10px; letter-spacing: .14em; color: var(--mute); }
+.key { display: inline-flex; align-items: center; gap: 1ch; min-height: 26px; padding: 0 4px; font: 500 11px/1 var(--mono); letter-spacing: .1em; white-space: nowrap; }
+.key kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border: 1px solid var(--ink); font: inherit; }
+.key:hover kbd, .key:focus-visible kbd, .key.on kbd { background: var(--ink); color: var(--paper); }
+
+/* ---------- a section, as a window over the stage ---------- */
+dialog { width: min(980px, calc(100vw - 40px)); max-height: min(700px, calc(100vh - 40px)); padding: 0; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); box-shadow: 6px 6px 0 var(--ink); font: 400 12px/1.5 var(--mono); letter-spacing: .04em; }
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: rgba(255, 255, 255, .84); }
+.win-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 6px 0 14px; min-height: 36px; background: var(--ink); color: var(--paper); font-weight: 500; letter-spacing: .16em; }
+.win-bar .key { color: var(--paper); } .win-bar .key kbd { border-color: var(--paper); }
+.win-bar .key:hover kbd, .win-bar .key:focus-visible kbd { background: var(--paper); color: var(--ink); }
+.win-bar :focus-visible { outline-color: var(--paper); }
+.win-body { padding: 22px 24px 26px; overflow: auto; }
+.win-body h2 { font-size: clamp(22px, 2.6vw, 34px); font-weight: 500; line-height: 1.1; letter-spacing: -.045em; }
+.win-body > p { max-width: 70ch; margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+table { width: 100%; margin-top: 18px; border-collapse: collapse; }
+th, td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
+thead th { border-bottom: 1px solid var(--ink); font-size: 10px; letter-spacing: .14em; color: var(--mute); white-space: nowrap; }
+tbody th { font-weight: 500; letter-spacing: .06em; white-space: nowrap; }
+td.w { white-space: nowrap; color: var(--mute); font-variant-numeric: tabular-nums; }
+td small { display: block; font-size: 11px; color: var(--mute); }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.field { display: grid; gap: 4px; }
+.field:nth-child(3) { grid-column: 1 / -1; }
+.field label { font-size: 10px; letter-spacing: .14em; color: var(--mute); }
+.field label::before { content: "[ "; } .field label::after { content: " ]"; }
+.field input, .field textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); font: 400 13px/1.4 var(--mono); resize: vertical; }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+form .cmdlink { justify-self: start; }
+.rows { margin-top: 16px; display: grid; gap: 2px; }
+.rows a { text-underline-offset: 3px; }
+.small { margin-top: 18px; font-size: 10px; letter-spacing: .14em; color: var(--mute); }
+
+@media (prefers-reduced-motion: reduce) { .boot > *, .boot h1::after { animation: none; } }
+@media (max-width: 1240px) { .fineprint, .cmd .grp > span { display: none; } .cmd { gap: 10px; } }
+@media (max-height: 800px) and (min-width: 901px) { .boot .lede, .forms { display: none; } .left { bottom: 104px; } }
+@media (max-height: 660px) and (min-width: 901px) { .now .lede { display: none; } }
+
+/* A narrow window: the same pieces in one column. The read-outs are two rows at the top, the commands a row that scrolls. */
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  body { overflow: auto; }
+  .hud { height: auto; min-height: 100vh; padding: 8px 8px 0; }
+  .frame { height: auto; min-height: calc(100vh - 8px); display: flex; flex-direction: column; border-bottom: 0; }
+  .br.bl, .br.br2 { display: none; }
+  .left { display: contents; }
+  .boot { order: 1; padding: 12px 12px 10px; }
+  .boot .lede { font-size: 11px; }
+  .ro { position: static; order: 2; width: auto; display: flex; flex-wrap: wrap; gap: 0 14px; padding: 5px 12px; background: none; border-top: 1px solid var(--line); font-size: 10px; letter-spacing: .06em; }
+  .ro > div { display: flex; gap: .8ch; min-height: 20px; }
+  .ro .wide { display: none; }
+  .ro-b { order: 3; border-bottom: 1px solid var(--line); }
+  #stage { position: relative; order: 4; inset: auto; flex: none; height: 40vh; min-height: 250px; }
+  .reticle { left: 3%; right: 3%; top: 4%; bottom: 4%; }
+  .ruler { position: relative; order: 5; left: auto; right: auto; bottom: auto; margin: 0 12px; height: 26px; }
+  .now { order: 6; padding: 12px 12px 16px; }
+  .now .cap { align-self: start; }
+  .now h2 { font-size: 24px; }
+  .now .lede { font-size: 12px; }
+  .status li { grid-template-columns: 3.6ch minmax(8ch, 15ch) 1fr; }
+  .forms, .readout, .fineprint, .console { display: none; }
+  .cmd { position: sticky; order: 9; left: auto; right: auto; bottom: 0; margin-top: auto; height: 50px; padding: 0 10px; flex-wrap: nowrap; overflow-x: auto; background: var(--paper); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); gap: 14px; -webkit-overflow-scrolling: touch; }
+  .key { min-height: 44px; }
+  dialog { box-shadow: 3px 3px 0 var(--ink); }
+  .win-body { padding: 16px 14px 20px; }
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }
+  tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  th, td { padding: 1px 0; border: 0; }
+  form { grid-template-columns: 1fr; }
+  .field:nth-child(3) { grid-column: 1; }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<main class="hud">
+  <div class="frame">
+    <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br br2"></i>
+    <div id="stage"><div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div></div>
+    <p class="fineprint" id="fineprint"></p>
+    <div class="console" aria-hidden="true"></div>
+
+    <div class="left">
+      <header class="boot" id="boot"></header>
+      <nav class="forms" id="forms" aria-label="Forms"></nav>
+      <section class="now" id="now" aria-label="On stage now"></section>
+    </div>
+
+    <dl class="ro ro-a" aria-label="Form">
+      <div><dt>FORM</dt><dd id="ro-form">—</dd></div>
+      <div class="wide"><dt>NAME</dt><dd id="ro-name">—</dd></div>
+      <div><dt>STATE</dt><dd id="ro-state">—</dd></div>
+      <div><dt>ASSEMBLY</dt><dd id="ro-pct">—</dd></div>
+      <div class="wide"><dt></dt><dd><div class="bar" id="bar-pct"></div></dd></div>
+    </dl>
+    <div class="readout" id="readout"></div>
+    <dl class="ro ro-b" aria-label="Model">
+      <div><dt>PARTS</dt><dd id="ro-parts">—</dd></div>
+      <div class="wide"><dt></dt><dd><div class="bar" id="bar-parts"></div></dd></div>
+      <div><dt>HEADING</dt><dd id="ro-hdg">—</dd></div>
+      <div><dt>PITCH</dt><dd id="ro-pitch">—</dd></div>
+    </dl>
+
+    <div class="ruler" id="ruler" role="slider" tabindex="0" aria-label="Where the sequence is" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ticks"></div><div class="mark"></div></div>
+    <div class="cmd" id="cmd"></div>
+  </div>
+</main>
+
+<dialog id="win" aria-labelledby="win-title">
+  <div class="win-bar"><span id="win-title"></span><button class="key" type="button" id="win-close"><kbd>ESC</kbd>CLOSE</button></div>
+  <div class="win-body" id="win-body" data-ps-scroll></div>
+</dialog>
+
+<script src="../../js/models/jet.js"></script>
+<script src="../../js/models/drone.js"></script>
+<script src="../../js/models/radio.js"></script>
+<script src="../../js/models/car.js"></script>
+<script src="../../js/models/speaker.js"></script>
+<script src="../../js/models/mark.js"></script>
+<script src="../../js/main.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { C, N, CH, esc, two, clamp } = PSKit;
+  const $ = (s) => document.querySelector(s);
+  const up = (s) => esc(String(s).toUpperCase());
+  const wide = () => innerWidth > 900;
+
+  /* ---------- the fixed pieces ---------- */
+  $('#boot').innerHTML = `<p class="brand" style="--i:0">${PSKit.mark(16)}<span>${C.brand}</span></p>
+    <p class="k" style="--i:1">${C.hero.eyebrow}</p>
+    <h1 style="--i:2">${C.hero.title}</h1>
+    <p class="lede" style="--i:4">${C.hero.lede}</p>
+    <p class="acts" style="--i:5"><a class="cmdlink" href="#contact" data-open="contact">${C.hero.cta}</a><a class="cmdlink" href="#record" data-open="record">${C.hero.cta2}</a></p>`;
+  $('#fineprint').textContent = `${C.footer.org} · ${C.footer.place} · © ${new Date().getFullYear()}`;
+  $('#forms').innerHTML = C.devices.map((d, i) => `<button type="button" data-go="${i + 1}"><span class="st">[ ]</span><span class="num">${d.no}</span><span>${d.kind}</span></button>`).join('');
+  $('#now').innerHTML = C.devices.map((d) => `<div class="cap" data-cap="${d.id}"><p class="k">FORM ${d.no}${d.meta ? ` · ${d.meta}` : ''}</p>${d.id === 'mark' ? PSKit.wordmark() : ''}<h2>${esc(d.title)}</h2><p class="lede">${esc(d.lede)}</p>${
+    d.tech.length ? `<ul class="status">${d.tech.map(([b, s, at]) => `<li data-at="${at}"><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('')}</ul>` : `<p class="acts"><a class="cmdlink" href="#contact" data-open="contact">${C.hero.cta}</a><a class="cmdlink" href="#services" data-open="services">Services</a></p>`}</div>`).join('');
+  const WINDOWS = [['s', 'services', 'SERVICES'], ['p', 'process', 'PROCESS'], ['t', 'record', 'TRACK RECORD'], ['l', 'lab', 'LAB'], ['c', 'contact', 'CONTACT']];
+  $('#cmd').innerHTML = `
+    <span class="grp"><span>FORM</span>${C.devices.map((d, i) => `<button class="key" type="button" data-go="${i + 1}" aria-label="Form ${i + 1}: ${d.kind}"><kbd>${i + 1}</kbd></button>`).join('')}</span>
+    <span class="grp"><span>STEP</span><button class="key" type="button" data-do="prev" aria-label="Previous form"><kbd>←</kbd></button><button class="key" type="button" data-do="next" aria-label="Next form"><kbd>→</kbd></button></span>
+    <span class="grp"><button class="key" type="button" data-do="toggle" id="pp"><kbd>SPACE</kbd><span id="pp-word">PAUSE</span></button></span>
+    <span class="grp">${WINDOWS.map(([k, id, name]) => `<button class="key" type="button" data-open="${id}"><kbd>${k.toUpperCase()}</kbd>${name}</button>`).join('')}</span>`;
+  const ruler = $('#ruler');
+  ruler.insertAdjacentHTML('beforeend', C.devices.map((d, i) => `<i class="at" style="left:${(CH[i + 1] * 100).toFixed(2)}%"><span>${d.no}</span></i>`).join(''));
+
+  /* ---------- the sections, as terse tables ---------- */
+  const table = (head, rows) => `<table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  const CONTENT = {
+    services: () => `<h2>${C.services.title}</h2><p>${C.services.lede}</p>${table(['NO', 'DISCIPLINE', 'WHAT', 'INCLUDES'],
+      C.services.items.map((s, i) => `<tr><td class="w">${two(i + 1)}</td><th scope="row">${up(s.title)}</th><td>${s.text}</td><td>${s.list.map((x) => `<small>${x}</small>`).join('')}</td></tr>`))}`,
+    process: () => `<h2>${C.process.title}</h2>${table(['STEP', 'NAME', 'WHAT HAPPENS'],
+      C.process.steps.map(([t, x], i) => `<tr><td class="w">${two(i + 1)}</td><th scope="row">${up(t)}</th><td>${x}</td></tr>`))}`,
+    record: () => `<h2>${C.record.title}</h2><p>${C.record.lede}</p>${table(['WHEN', 'FOR', 'ASSIGNMENT'],
+      C.record.items.map((r) => `<tr><td class="w">${r.when}</td><th scope="row">${r.who}</th><td>${esc(r.title)}<small>${r.text}</small></td></tr>`))}`,
+    lab: () => `<h2>${C.lab.title}</h2>${table(['NO', 'PROJECT', 'TAG', 'WHAT'],
+      C.lab.items.map((l, i) => `<tr><td class="w">${two(i + 1)}</td><th scope="row">${up(l.title)}</th><td class="w">${l.tag}</td><td>${l.text}</td></tr>`))}`,
+    contact: () => `<h2>${C.contact.title}</h2><p>${C.contact.lede}</p><form id="contact-form">${PSKit.fields()}<button class="cmdlink" type="submit">${C.contact.send}</button></form>
+      <p class="rows"><a href="mailto:${C.contact.email}">${C.contact.emailShown}</a>${C.contact.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</p>
+      <p class="small">${C.footer.org} · ${C.footer.place} · © ${new Date().getFullYear()}</p>`,
+  };
+  const win = $('#win');
+  let opened = '';
+  const open = (id) => {
+    const w = WINDOWS.find((x) => x[1] === id);
+    if (!w) return;
+    opened = id;
+    $('#win-title').textContent = w[2];
+    $('#win-body').innerHTML = CONTENT[id]();
+    $('#win-body').scrollTop = 0;
+    if (id === 'contact') PSKit.mailto('#contact-form');
+    if (!win.open) win.showModal();
+  };
+  win.addEventListener('close', () => { opened = ''; });
+  win.addEventListener('click', (e) => { if (e.target === win) win.close(); });
+  $('#win-close').addEventListener('click', () => win.close());
+
+  /* ---------- the stage ---------- */
+  const WHOLE = { x0: 0.04, y0: 0.04, x1: 0.96, y1: 0.96 };
+  const labelled = innerWidth > 1100;                                      // a narrower stage has no room for labels beside the device
+  PSKit.stage({
+    host: '#stage',
+    area: (w, h) => (wide() ? { x0: 0.4, y0: Math.max(0.16, 150 / h), x1: 0.95, y1: 1 - Math.max(0.21, 215 / h) } : WHOLE),   // (the reticle in the stylesheet marks the same rectangle)
+    cloud: (w, h) => (wide() ? { x0: 0.39, y0: Math.max(0.15, 140 / h), x1: 0.97, y1: 1 - Math.max(0.2, 205 / h) } : WHOLE),
+    labels: (w, h) => (wide() ? { x0: 0.37, y0: Math.max(0.15, 140 / h), x1: 0.97, y1: 1 - Math.max(0.19, 200 / h) } : { x0: 0, y0: 0, x1: 1, y1: 1 }),
+    avoid: () => (wide() ? 'left' : 'none'),
+    fill: labelled ? { y: 0.9 } : { x: 0.9, y: 0.86 },                             // (with labels: each device keeps the room beside it that the engine gives it)
+    callouts: labelled,
+    readout: '#readout',
+  });
+
+  /* ---------- it plays by itself; keys and buttons take over ---------- */
+  const keys = { Escape: () => win.close() };
+  WINDOWS.forEach(([k, id]) => { keys[k] = keys[k.toUpperCase()] = () => open(id); });
+  const P = PSKit.player({ autoplay: 'film', loop: true, loopTo: 1, dwell: 3400, wait: 1400, speed: 1.2, film: 1, sway: 0.6 })
+    .keys({ space: 'play', extra: keys, can: () => !opened })
+    .wheel(window, { skip: (e) => !!opened || !wide(), keepFilm: true })
+    .swipe('#stage');
+  PSKit.captions(P, '#now', { shift: 8, adjust: (n, v, S) => (n === 1 && S.p < CH[1] ? 1 : v) });
+
+  document.addEventListener('click', (e) => {
+    const o = e.target.closest('[data-open]');
+    if (o) { e.preventDefault(); open(o.dataset.open); return; }
+    const g = e.target.closest('[data-go]');
+    if (g) { P.go(+g.dataset.go, { cut: true }); return; }
+    const d = e.target.closest('[data-do]');
+    if (d) P[d.dataset.do]();
+  });
+  // The ruler is a scrubber as well: press or drag along it.
+  const scrub = (e) => { const r = ruler.getBoundingClientRect(); P.seek(clamp((e.clientX - r.left) / r.width), true); };
+  ruler.addEventListener('pointerdown', (e) => { ruler.setPointerCapture?.(e.pointerId); ruler.dataset.held = '1'; scrub(e); });
+  ruler.addEventListener('pointermove', (e) => { if (ruler.dataset.held) scrub(e); });
+  ['pointerup', 'pointercancel'].forEach((t) => ruler.addEventListener(t, () => { delete ruler.dataset.held; }));
+  ruler.addEventListener('keydown', (e) => { if (e.key === 'Home') P.go(1, { cut: true }); if (e.key === 'End') P.go(N, { cut: true }); });
+
+  /* ---------- the read-outs, every frame ---------- */
+  const put = (el, v) => { if (el.textContent !== v) el.textContent = v; };
+  const STATE = { scatter: 'EXPLODED', assemble: 'ASSEMBLING', hold: 'ASSEMBLED', explode: 'EXPLODED', morph: 'EXPLODED' };
+  const deg = (rad, wrap) => { let d = rad * 180 / Math.PI; if (wrap) d = ((d % 360) + 360) % 360; return `${(d < 0 ? '-' : '') + Math.abs(d).toFixed(1).padStart(wrap ? 5 : 4, '0')}°`; };
+  const el = { form: $('#ro-form'), name: $('#ro-name'), state: $('#ro-state'), pct: $('#ro-pct'), parts: $('#ro-parts'), hdg: $('#ro-hdg'), pitch: $('#ro-pitch'), barPct: $('#bar-pct'), barParts: $('#bar-parts'), word: $('#pp-word'), pp: $('#pp') };
+  const formBtns = [...document.querySelectorAll('#forms button')], keyBtns = [...document.querySelectorAll('#cmd [data-go]')], mark = ruler.querySelector('.mark');
+  P.on((S) => {
+    const live = window.PS3D && window.PS3D.ready ? window.PS3D.info() : null;
+    const kind = S.reduce ? 'hold' : live ? live.doing : S.kind, t = live ? live.t : S.t, n = Math.max(1, live ? live.k : S.n);
+    const done = kind === 'hold' ? 1 : kind === 'assemble' ? t : kind === 'explode' ? 1 - t : 0;   // how much of the form is together
+    put(el.form, `${two(n)} / ${two(N)}`);
+    put(el.name, C.devices[n - 1].kind);
+    put(el.state, STATE[kind]);
+    put(el.pct, `${String(Math.round(done * 100)).padStart(3, '0')} %`);
+    el.barPct.style.setProperty('--f', done.toFixed(3));
+    put(el.parts, live ? `${two(live.on)} / ${two(live.parts)}` : '—');
+    el.barParts.style.setProperty('--f', live ? (live.on / live.parts).toFixed(3) : '0');
+    put(el.hdg, live ? deg(live.yaw, true) : '—');
+    put(el.pitch, live ? deg(live.pitch, false) : '—');
+    mark.style.setProperty('--p', S.p.toFixed(4));
+    ruler.setAttribute('aria-valuenow', String(Math.round(S.p * 100)));
+    formBtns.forEach((b, i) => {
+      const on = i + 1 === n;
+      if (b.classList.contains('on') !== on) b.classList.toggle('on', on);
+      put(b.firstChild, on ? (kind === 'hold' ? '[x]' : '[>]') : '[ ]');
+    });
+    keyBtns.forEach((b, i) => { const on = i + 1 === n; if (b.classList.contains('on') !== on) b.classList.toggle('on', on); });
+    put(el.word, S.playing ? 'PAUSE' : 'PLAY');
+  });
+  if (new URLSearchParams(location.search).has('open')) addEventListener('load', () => open(new URLSearchParams(location.search).get('open')));   // ?open=services, for pictures
+})();
+</script>
+<script src="../../js/stage3d.js"></script>
+</body>
+</html>

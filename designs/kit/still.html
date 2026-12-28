@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions device stills</title>
+<!-- One finished device on a clear background, for the stills in designs/kit/img/ (the stand-in when 3D cannot
+     run, and the small pictures some studies use). Open with ?c=1 … ?c=6 for the device, and &theme=night or
+     &theme=metal for the other drawing styles; tools/design-stills.mjs takes the pictures. -->
+<link rel="stylesheet" href="kit.css">
+<style>
+  html, body { height: 100%; background: transparent; }
+  #stage { position: fixed; inset: 0; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<script src="../../js/models/jet.js"></script>
+<script src="../../js/models/drone.js"></script>
+<script src="../../js/models/radio.js"></script>
+<script src="../../js/models/car.js"></script>
+<script src="../../js/models/speaker.js"></script>
+<script src="../../js/models/mark.js"></script>
+<script src="../../js/main.js"></script>
+<script src="kit.js"></script>
+<script>
+  PSKit.stage({ host: '#stage', callouts: false, fill: { x: 0.94, y: 0.94 }, theme: new URLSearchParams(location.search).get('theme') || '' });
+  PSKit.player({ sway: 0 });
+</script>
+<script src="../../js/stage3d.js"></script>
+</body>
+</html>

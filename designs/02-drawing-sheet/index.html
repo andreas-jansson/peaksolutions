@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions design 02, Drawing sheet</title>
+<meta name="description" content="Design study 02 for the Peak Solutions site: the site as twelve engineering drawing sheets, with a frame, zone marks and a title block. One gesture turns a sheet.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Poppins:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root {
+  /* Drawing sheet: the site as twelve engineering drawing sheets. One sheet fills the window (frame, zone marks, title block); one gesture turns it. */
+  --ink: #0A0A0B; --ink-2: #3B3B40; --mute: #6C6C73; --line: #D5D5DA; --dot: #D3D3D9; --paper: #FFFFFF;
+  --title: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ps-ink: var(--ink); --ps-mono: var(--mono); --ps-line: var(--line); --ps-mute: var(--mute);
+  --m: 14px;        /* the paper's margin outside the frame */
+  --z: 22px;        /* the strip between the two borders, where the zone marks are */
+  --pad: 26px;      /* from the inner border to the lettering */
+  --left: 66px;     /* …and on the left, past the sheet index */
+  --tb-w: 464px; --tb-h: 148px;
+  color-scheme: light;
+}
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--paper); color: var(--ink); font-family: var(--mono); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- the sheet: frame, zone marks, paper ---------- */
+.sheet { position: fixed; inset: var(--m); border: 2px solid var(--ink); background: var(--paper); }
+.z { position: absolute; display: flex; font: 500 9px/1 var(--mono); color: var(--ink); }
+.z span { flex: 1; display: grid; place-items: center; }
+.z-t, .z-b { left: var(--z); right: var(--z); height: var(--z); }
+.z-t { top: 0; } .z-b { bottom: 0; }
+.z-t span + span, .z-b span + span { border-left: 1px solid var(--ink); }
+.z-l, .z-r { top: var(--z); bottom: var(--z); width: var(--z); flex-direction: column; }
+.z-l { left: 0; } .z-r { right: 0; }
+.z-l span + span, .z-r span + span { border-top: 1px solid var(--ink); }
+.paper { position: absolute; inset: var(--z); border: 1px solid var(--ink); overflow: hidden; background: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.35px) 11px 11px / 24px 24px var(--paper); }
+.drawing, #stage { position: absolute; inset: 0; }
+.drawing, .caps { transition: opacity .35s; }
+[data-mode="content"] .drawing, [data-mode="content"] .caps { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s, visibility 0s .3s; }
+
+/* lettering */
+.lab { font: 500 10px/1.5 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+h1, h2, h3 { font-family: var(--title); font-weight: 600; text-transform: uppercase; letter-spacing: .008em; line-height: .93; }
+.lede { font: 400 12px/1.72 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); max-width: 47ch; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
+.btn:hover, .btn.solid { background: var(--ink); color: var(--paper); }
+.btn.solid:hover { background: var(--paper); color: var(--ink); }
+
+/* ---------- the sheet index, down the left edge ---------- */
+.index { position: absolute; z-index: 6; left: 14px; top: 50%; transform: translateY(-50%); display: grid; gap: 3px; }
+.index button { width: 30px; height: 23px; border: 1px solid var(--ink); background: var(--paper); font: 500 10px/1 var(--mono); transition: background .15s, color .15s; }
+.index button:nth-child(8) { margin-top: 9px; }
+.index button:hover { background: var(--line); }
+.index button[aria-current="true"] { background: var(--ink); color: var(--paper); }
+
+/* ---------- device sheets: title, lede and notes beside the drawing ---------- */
+.caps { position: absolute; z-index: 3; left: var(--left); top: var(--pad); bottom: 44px; width: min(32%, 452px); }
+.cap { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 20px; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.cap-top, .cap-bottom { position: relative; display: grid; gap: 14px; justify-items: start; }
+/* the model may pass behind the lettering (in a close-up it fills the sheet): a soft white veil keeps it readable */
+.cap-top::before, .cap-bottom::before { content: ""; position: absolute; inset: -12px -26px -12px -18px; z-index: -1; background: rgba(255, 255, 255, .9); filter: blur(13px); }
+.cap h1 { font-size: clamp(42px, 5.5vw, 82px); }
+.cap h2 { font-size: clamp(36px, 4.4vw, 66px); }
+.cap .ps-wordmark { width: min(250px, 70%); height: auto; margin: 4px 0 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.hint { margin-top: 4px; }
+.notes { position: relative; width: 100%; }
+.notes ol { counter-reset: note; border-top: 1px solid var(--ink); margin-top: 6px; }
+.notes li { counter-increment: note; display: grid; grid-template-columns: 24px 1fr; padding: 7px 0 8px; border-bottom: 1px solid var(--line); font: 400 11px/1.5 var(--mono); letter-spacing: .05em; text-transform: uppercase; opacity: 0; transform: translateX(-8px); transition: opacity .4s, transform .4s; }
+.notes li.on { opacity: 1; transform: none; }
+.notes li::before { content: counter(note) "."; grid-row: 1 / span 2; font-weight: 500; }
+.notes li b { font-weight: 500; letter-spacing: .1em; }
+.notes li span { color: var(--ink-2); }
+/* while the camera is in close on the radio's board, its lettering makes way for the bring-up read-out */
+#readout { position: absolute; z-index: 2; left: 0; right: 0; top: 46%; transform: translateY(-50%); }
+#readout .ps-readout { padding: 18px 20px; border: 1px solid var(--ink); background: var(--paper); }
+#readout .lanes li { height: clamp(30px, 4.6vh, 40px); }
+
+/* ---------- content sheets ---------- */
+.panels { position: absolute; z-index: 4; left: var(--left); right: var(--pad); top: var(--pad); bottom: calc(var(--tb-h) + 22px); pointer-events: none; }
+.panel { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 22px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .35s, transform .35s, visibility 0s .35s; }
+.panel.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
+.panel > header { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); align-items: end; gap: 8px 44px; }
+.panel > header .lab { grid-column: 1 / -1; }
+.panel h2 { font-size: clamp(34px, 4.7vw, 70px); max-width: 15em; }
+.panel > header .lede { padding-bottom: 5px; }
+.body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+.body > * { flex: 1 0 auto; }
+.boxed { display: grid; grid-template-rows: 1fr auto auto auto; max-height: 560px; border: 1px solid var(--ink); background: var(--paper); }
+.boxed > * { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 4; row-gap: 10px; align-content: start; padding: 0 18px 18px; min-width: 0; }
+.boxed > * + * { border-left: 1px solid var(--ink); }
+.fig { position: relative; display: grid; place-items: center; min-height: 96px; margin: 0 -18px 6px; border-bottom: 1px solid var(--ink); background: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.35px) 5px 5px / 12px 12px var(--paper); }
+.fig .lab { position: absolute; left: 10px; top: 8px; color: var(--ink); }
+.fig .ps-icon { width: clamp(64px, 7.4vw, 112px); height: clamp(64px, 7.4vw, 112px); }
+.fig img { position: absolute; left: 6%; top: 8%; width: 88%; height: 84%; object-fit: contain; }
+.fig b { font: 600 clamp(54px, 7vw, 96px)/1 var(--title); color: var(--mute); }
+.boxed h3 { font-size: clamp(23px, 2.1vw, 30px); }
+.boxed p { font: 400 11px/1.65 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.mini { align-self: end; padding-top: 10px; border-top: 1px solid var(--line); font: 400 10.5px/1.75 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.mini li::before { content: "— "; color: var(--mute); }
+.four { grid-template-columns: repeat(4, 1fr); }
+.five { grid-template-columns: repeat(5, 1fr); }
+/* process: four boxes joined by arrows */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 38px; max-height: 400px; }
+.flow li { position: relative; display: grid; align-content: space-between; gap: 22px; padding: 20px; border: 1px solid var(--ink); background: var(--paper); }
+.flow li + li::before { content: ""; position: absolute; left: -38px; top: 50%; width: 38px; height: 1px; background: var(--ink); }
+.flow li + li::after { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -4px; border: 4px solid transparent; border-left: 8px solid var(--ink); border-right: 0; }
+.flow .n { font: 600 clamp(60px, 8vw, 120px)/.86 var(--title); }
+.flow h3 { font-size: clamp(26px, 2.4vw, 34px); margin-bottom: 8px; }
+.flow p { font: 400 11px/1.65 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+/* track record: a revision table */
+.rev { width: 100%; border-collapse: collapse; background: var(--paper); }
+.rev { flex: none; }
+.rev th, .rev td { border: 1px solid var(--ink); padding: clamp(12px, 2.4vh, 24px) 16px; text-align: left; vertical-align: top; font: 500 11.5px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.rev th { padding: 7px 16px; font-size: 9px; letter-spacing: .18em; color: var(--mute); }
+.rev td:nth-child(1) { width: 64px; font: 600 34px/1 var(--title); text-align: center; }
+.rev td:nth-child(2), .rev td:nth-child(3) { white-space: nowrap; }
+.rev td b { display: block; font: 600 clamp(24px, 2.3vw, 32px)/1 var(--title); letter-spacing: .01em; margin-bottom: 9px; }
+.rev td span { display: block; font-weight: 400; font-size: 11.5px; line-height: 1.7; color: var(--ink-2); max-width: 76ch; }
+/* contact: a form of boxed cells */
+.contact { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 40px; align-items: start; }
+.links { margin-top: 18px; border-top: 1px solid var(--ink); }
+.links a { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font: 500 11.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.links a:hover { border-bottom-color: var(--ink); }
+form { display: grid; grid-template-columns: 1fr 1fr; padding: 1px 0 0 1px; }
+.field { position: relative; margin: -1px 0 0 -1px; border: 1px solid var(--ink); background: var(--paper); }
+.field:nth-child(3) { grid-column: 1 / -1; }
+.field label { position: absolute; left: 12px; top: 8px; font: 500 8.5px/1 var(--mono); letter-spacing: .18em; color: var(--mute); pointer-events: none; }
+.field textarea { min-height: clamp(110px, 30vh, 280px); }
+.field input, .field textarea { display: block; width: 100%; padding: 25px 12px 10px; border: 0; background: transparent; font: 500 13px/1.5 var(--mono); resize: none; }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--ink); outline-offset: -3px; }
+form .btn { grid-column: 2; justify-self: end; margin-top: 12px; }
+.imprint-in { display: none; }
+
+/* ---------- the title block ---------- */
+.tb { position: absolute; z-index: 7; right: -1px; bottom: -1px; width: var(--tb-w); display: grid; grid-template-columns: 1fr 1fr 154px; grid-template-rows: 44px 56px 46px; border: 1px solid var(--ink); background: var(--paper); }
+.tb .c { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; padding: 5px 10px 7px; border-left: 1px solid var(--ink); border-top: 1px solid var(--ink); }
+.tb .c-co, .tb .c-title, .tb .c-client { border-left: 0; }
+.tb .c-co, .tb .c-sheet { border-top: 0; }
+.tb .k { position: absolute; left: 10px; top: 6px; font: 500 8px/1 var(--mono); letter-spacing: .18em; color: var(--mute); white-space: nowrap; }
+.tb .v { font: 500 11px/1.25 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb .c-co { grid-column: span 2; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; padding-bottom: 5px; font: 500 11px/1 "Poppins", var(--mono); letter-spacing: .26em; }
+.tb .c-title { grid-column: span 2; }
+.tb .c-title b { font: 600 27px/1 var(--title); letter-spacing: .012em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.turn { display: flex; align-items: center; justify-content: space-between; margin: 0 -5px -4px; }
+.turn button { display: grid; place-items: center; width: 26px; height: 24px; font-size: 17px; line-height: 1; }
+.turn button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.turn button:disabled { color: var(--line); cursor: default; }
+.turn output { font: 500 11px/1 var(--mono); letter-spacing: .06em; white-space: nowrap; }
+.turn output b { font-weight: 500; }
+.turn output i { font-style: normal; }
+.turn output i::before { content: " OF "; white-space: pre; }
+.tb .k[data-parts]::after { content: " · " attr(data-parts) " PARTS"; }
+.imprint { position: absolute; z-index: 2; left: var(--left); bottom: 12px; font: 400 8.5px/1 var(--mono); letter-spacing: .15em; text-transform: uppercase; color: var(--mute); }
+
+@media (prefers-reduced-motion: reduce) {
+  .drawing, .caps, .panel, .notes li, .btn, .index button { transition: none; }
+  .panel { transform: none; }
+}
+@media (max-height: 700px) and (min-width: 761px) {
+  .cap h1 { font-size: clamp(38px, 4.4vw, 60px); }
+  .cap h2 { font-size: clamp(32px, 3.6vw, 50px); }
+  .cap { gap: 12px; }
+  .cap-top, .cap-bottom { gap: 9px; }
+}
+@media (max-height: 780px) and (min-width: 761px) {
+  .panel { gap: 14px; }
+  .panel h2 { font-size: clamp(30px, 3.7vw, 50px); }
+  .rev th, .rev td { padding: 10px 14px; }
+  .rev th { padding: 6px 14px; }
+  .rev td b { font-size: 23px; margin-bottom: 6px; }
+  .rev td span { font-size: 11px; line-height: 1.55; }
+  .rev td:nth-child(1) { font-size: 28px; }
+  .fig { min-height: 72px; }
+  .flow .n { font-size: clamp(48px, 6vw, 84px); }
+  .field textarea { min-height: 96px; }
+}
+
+/* ---------- phone: a thinner frame, notes under the drawing, the title block across the bottom ---------- */
+@media (max-width: 760px) {
+  :root { --m: 5px; --z: 6px; --pad: 14px; --left: 14px; --tb-h: 124px; }
+  .z, .index, .imprint { display: none; }
+  .caps { right: var(--pad); width: auto; top: 12px; bottom: calc(var(--tb-h) + 10px); }
+  .cap { justify-content: space-between; gap: 10px; }
+  .cap-top, .cap-bottom { gap: 9px; }
+  .cap h1 { font-size: 39px; }
+  .cap h2 { font-size: 31px; }
+  .cap .ps-wordmark { width: 150px; margin: 0; }
+  .lede { font-size: 10.5px; line-height: 1.6; }
+  .notes li { padding: 4px 0 5px; font-size: 10px; grid-template-columns: 20px 1fr; }
+  .notes li span { display: none; }
+  .notes ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  #readout { top: auto; bottom: 0; transform: none; }
+  #readout .ps-readout { padding: 12px 14px; gap: 8px; }
+  #readout .lanes li { height: 28px; }
+  .hint { display: none; }
+  .btn { min-height: 38px; padding: 0 13px; font-size: 10px; }
+  /* (the sheet count and its arrows go to the left: the right-hand end is where the switcher between studies sits) */
+  .tb { left: -1px; width: auto; grid-template-columns: 124px 1fr 1fr; grid-template-rows: 34px 44px 46px; }
+  .tb .c-sheet { grid-column: 1; grid-row: 1; border-left: 0; }
+  .tb .c-co { grid-column: 2 / span 2; grid-row: 1; border-left: 1px solid var(--ink); }
+  .tb .c { padding: 4px 8px 5px; }
+  .tb .k { left: 8px; top: 5px; font-size: 7px; }
+  .tb .v { font-size: 9.5px; white-space: normal; line-height: 1.2; }
+  .tb .c-co { font-size: 9.5px; }
+  .tb .c-title b { font-size: 21px; }
+  .turn output i::before { content: "/"; }
+  .tb .k[data-parts]::after { content: " · " attr(data-parts); }
+  .turn button { width: 34px; height: 30px; margin-top: -8px; }
+  .panels { right: var(--pad); top: 12px; bottom: calc(var(--tb-h) + 8px); }
+  .panel { gap: 12px; }
+  .panel > header { grid-template-columns: 1fr; gap: 6px; }
+  .panel h2 { font-size: 33px; }
+  .four, .five, .flow, .contact, form { grid-template-columns: 1fr; }
+  .boxed > * + * { border-left: 0; border-top: 1px solid var(--ink); }
+  .boxed > * { padding: 0 14px 14px; }
+  .body > * { flex: none; }
+  .boxed, .flow { max-height: none; }
+  .boxed { grid-template-rows: none; }
+  .boxed > * { display: flex; flex-direction: column; grid-row: auto; gap: 8px; }
+  .fig { flex: none; height: 92px; min-height: 0; margin: 0 -14px 4px; }
+  .fig .ps-icon { width: 56px; height: 56px; }
+  .field textarea { min-height: 110px; }
+  .flow { gap: 20px; }
+  .flow li + li::before { left: 50%; top: -20px; width: 1px; height: 20px; }
+  .flow li + li::after { left: 50%; top: -8px; margin: 0 0 0 -4px; border: 4px solid transparent; border-top: 8px solid var(--ink); border-bottom: 0; }
+  .flow li { gap: 8px; padding: 14px; }
+  .flow .n { font-size: 40px; }
+  .rev, .rev tbody, .rev tr, .rev td { display: block; }
+  .rev thead { display: none; }
+  .rev tr { border: 1px solid var(--ink); margin-bottom: -1px; padding: 12px 14px; }
+  .rev td, .rev td:nth-child(1) { border: 0; padding: 0; width: auto; text-align: left; font-size: 10.5px; }
+  .rev td:nth-child(1) { float: right; font-size: 22px; }
+  .rev td:nth-child(4) { margin-top: 8px; }
+  .rev td b { font-size: 21px; }
+  .contact { gap: 18px; }
+  form .btn { grid-column: 1; justify-self: stretch; }
+  .imprint-in { display: block; margin-top: 16px; font: 400 8.5px/1.7 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<main class="sheet" id="sheet" data-mode="drawing">
+  <div id="zones" aria-hidden="true"></div>
+  <div class="paper">
+    <div class="drawing"><div id="stage"></div></div>
+    <nav class="index" id="index" aria-label="Sheets"></nav>
+    <div class="caps" id="caps"></div>
+    <div class="panels" id="panels"></div>
+    <aside class="tb" aria-label="Title block">
+      <div class="c c-co" id="tb-co"></div>
+      <div class="c c-sheet"><span class="k">SHEET</span><div class="turn"><button type="button" id="prev" aria-label="Previous sheet">‹</button><output id="tb-sheet"><b></b><i></i><b></b></output><button type="button" id="next" aria-label="Next sheet">›</button></div></div>
+      <div class="c c-title"><span class="k">TITLE</span><b id="tb-title"></b></div>
+      <div class="c"><span class="k">SCALE</span><span class="v">NTS</span></div>
+      <div class="c c-client"><span class="k">CLIENT</span><span class="v" id="tb-client"></span></div>
+      <div class="c"><span class="k" id="tb-date-k">DATE</span><span class="v" id="tb-date"></span></div>
+      <div class="c"><span class="k" id="tb-status-k">STATUS</span><span class="v" id="tb-status"></span></div>
+    </aside>
+    <p class="imprint" id="imprint"></p>
+  </div>
+</main>
+
+<script src="../../js/models/jet.js"></script>
+<script src="../../js/models/drone.js"></script>
+<script src="../../js/models/radio.js"></script>
+<script src="../../js/models/car.js"></script>
+<script src="../../js/models/speaker.js"></script>
+<script src="../../js/models/mark.js"></script>
+<script src="../../js/main.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { C, N, esc, two, clamp } = PSKit;
+  const $ = (s) => document.querySelector(s);
+  const Q = new URLSearchParams(location.search);
+
+  /* ---------- the twelve sheets ---------- */
+  // 01 the cover (the opening, with the first device exploded), 02 to 07 one
+  // for each device (07: the mark), then one for each section of the site.
+  const SHEETS = [
+    { title: 'COVER SHEET' },
+    ...C.devices.map((d) => ({ title: d.kind, dev: d })),
+    ...C.sections.map(([id, name]) => ({ id, title: name })),
+  ];
+  const TOTAL = SHEETS.length, DRAWN = N + 1;                              // sheets 1…DRAWN have a drawing on them
+  const no = (id) => two(SHEETS.findIndex((s) => s.id === id) + 1);
+  const jump = (to, label, solid) => `<button class="btn${solid ? ' solid' : ''}" type="button" data-sheet="${to}">${label}</button>`;
+
+  /* ---------- frame ---------- */
+  $('#zones').innerHTML = [['z-t', [8, 7, 6, 5, 4, 3, 2, 1]], ['z-b', [8, 7, 6, 5, 4, 3, 2, 1]], ['z-l', ['F', 'E', 'D', 'C', 'B', 'A']], ['z-r', ['F', 'E', 'D', 'C', 'B', 'A']]]
+    .map(([cls, marks]) => `<div class="z ${cls}">${marks.map((m) => `<span>${m}</span>`).join('')}</div>`).join('');
+  $('#index').innerHTML = SHEETS.map((s, i) => `<button type="button" data-sheet="${i + 1}" aria-label="Sheet ${two(i + 1)}, ${esc(s.title.toLowerCase())}">${two(i + 1)}</button>`).join('');
+  $('#tb-co').innerHTML = `${PSKit.mark(16)}<span>${C.company.toUpperCase()}</span>`;
+  const imprint = `${C.footer.org} · ${C.footer.place} · © ${new Date().getFullYear()}`;
+  $('#imprint').textContent = imprint;
+
+  /* ---------- sheets 01 to 07: the lettering beside the drawing ---------- */
+  $('#caps').innerHTML = `
+    <div class="cap" data-cap="hero">
+      <div class="cap-top"><p class="lab">SHEET 01 · ${C.hero.eyebrow}</p><h1>${C.hero.title}</h1></div>
+      <div class="cap-bottom"><p class="lede">${C.hero.lede}</p>
+        <div class="actions">${jump(no('contact'), C.hero.cta, true)}${jump(no('record'), C.hero.cta2)}</div>
+        <p class="lab hint">Wheel, arrow keys or the index turn the sheet</p></div>
+    </div>` + C.devices.map((d, i) => (d.id === 'mark' ? `
+    <div class="cap" data-cap="mark">
+      <div class="cap-top"><p class="lab">SHEET ${two(i + 2)} · FORM ${d.no} · ${d.kind}</p>${PSKit.wordmark()}<h2>${d.title}</h2></div>
+      <div class="cap-bottom"><p class="lede">${d.lede}</p><div class="actions">${jump(no('contact'), C.hero.cta, true)}${jump(no('services'), 'Services')}</div></div>
+    </div>` : `
+    <div class="cap" data-cap="${d.id}">
+      <div class="cap-top"><p class="lab">SHEET ${two(i + 2)} · FORM ${d.no} · ${d.kind}</p><h2>${esc(d.title)}</h2></div>
+      <div class="cap-bottom"><p class="lede">${esc(d.lede)}</p>
+        <div class="notes"><p class="lab">Notes</p>${PSKit.tech(d).replace('<ul class="tech">', '<ol>').replace('</ul>', '</ol>')}</div></div>
+    </div>`)).join('') + '<div id="readout"></div>';
+
+  /* ---------- sheets 08 to 12: tables and notes in the same lettering ---------- */
+  const head = (id, title, lede) => `<header><p class="lab">SHEET ${no(id)} · ${SHEETS[+no(id) - 1].title}</p><h2 id="h-${id}">${title}</h2>${lede ? `<p class="lede">${lede}</p>` : ''}</header>`;
+  const REV = 'ABCDEFGH';                                                  // revisions are lettered oldest first, as on a drawing
+  $('#panels').innerHTML = `
+    <section class="panel" data-panel="services" aria-labelledby="h-services">${head('services', C.services.title, C.services.lede)}
+      <div class="body" data-ps-scroll><div class="boxed four">${C.services.items.map((s, i) => `<article><div class="fig"><span class="lab">${two(i + 1)}</span>${PSKit.icon(i)}</div><h3>${esc(s.title)}</h3><p>${s.text}</p><ul class="mini">${s.list.map((x) => `<li>${x}</li>`).join('')}</ul></article>`).join('')}</div></div>
+    </section>
+    <section class="panel" data-panel="process" aria-labelledby="h-process">${head('process', C.process.title, '')}
+      <div class="body" data-ps-scroll><ol class="flow">${C.process.steps.map(([t, x], i) => `<li><span class="n">${two(i + 1)}</span><div><h3>${t}</h3><p>${x}</p></div></li>`).join('')}</ol></div>
+    </section>
+    <section class="panel" data-panel="record" aria-labelledby="h-record">${head('record', C.record.title, C.record.lede)}
+      <div class="body" data-ps-scroll><table class="rev"><thead><tr><th scope="col">REV</th><th scope="col">DATE</th><th scope="col">FOR</th><th scope="col">DESCRIPTION</th></tr></thead><tbody>${
+        C.record.items.map((r, i, all) => `<tr><td>${REV[all.length - 1 - i]}</td><td>${r.when}</td><td>${r.who}</td><td><b>${esc(r.title)}</b><span>${r.text}</span></td></tr>`).join('')}</tbody></table></div>
+    </section>
+    <section class="panel" data-panel="lab" aria-labelledby="h-lab">${head('lab', C.lab.title, '')}
+      <div class="body" data-ps-scroll><div class="boxed five">${C.lab.items.map((l, i) => `<article><div class="fig"><span class="lab">${two(i + 1)}</span>${l.id ? `<img src="../kit/img/${l.id}.png" alt="">` : `<b>${two(i + 1)}</b>`}</div><p class="lab">${l.tag}</p><h3>${l.title}</h3><p>${l.text}</p></article>`).join('')}</div></div>
+    </section>
+    <section class="panel" data-panel="contact" aria-labelledby="h-contact">${head('contact', C.contact.title, '')}
+      <div class="body" data-ps-scroll><div class="contact">
+        <div><p class="lede">${C.contact.lede}</p><p class="links"><a href="mailto:${C.contact.email}"><span>${C.contact.emailShown}</span><span aria-hidden="true">↗</span></a>${C.contact.links.map(([t, u]) => `<a href="${u}"><span>${t}</span><span aria-hidden="true">↗</span></a>`).join('')}</p><p class="imprint-in">${imprint}</p></div>
+        <form id="contact-form">${PSKit.fields()}<button class="btn solid" type="submit">${C.contact.send}</button></form>
+      </div></div>
+    </section>`;
+  PSKit.mailto('#contact-form');
+
+  /* ---------- the drawing: the model, right of the lettering, above the title block ---------- */
+  const wide = () => innerWidth > 760;                                    // the same break as the stylesheet's
+  PSKit.stage({
+    host: '#stage',
+    area: (w) => (wide(w) ? { x0: 0.38, y0: 0.05, x1: 0.97, y1: 0.81 } : { x0: 0.03, y0: 0.2, x1: 0.97, y1: 0.55 }),
+    cloud: (w) => (wide(w) ? { x0: 0.37, y0: 0.03, x1: 0.99, y1: 0.82 } : { x0: 0, y0: 0.17, x1: 1, y1: 0.57 }),
+    labels: (w) => (wide(w) ? { x0: 0.375, y0: 0.03, x1: 0.99, y1: 0.83 } : { x0: 0, y0: 0.17, x1: 1, y1: 0.58 }),
+    avoid: (w) => (wide(w) ? 'left' : 'bottom'),
+    fill: { y: 0.9 },
+    readout: '#readout',
+  });
+
+  /* ---------- turning sheets ---------- */
+  const frozen = Q.has('p') ? clamp(parseFloat(Q.get('p')) || 0) : null;
+  let sheet = Q.has('sheet') ? clamp(parseInt(Q.get('sheet'), 10) || 1, 1, TOTAL)                 // ?sheet=9 opens at a sheet
+    : Q.has('c') ? clamp((parseInt(Q.get('c'), 10) || 0) + 1, 1, DRAWN)
+    : frozen !== null ? PSKit.deviceAt(frozen) + 1 : 1;
+  const P = PSKit.player({ speed: 1.2, sway: 0.5, start: Math.min(sheet, DRAWN) - 1 });
+  const RADIO = PSKit.DEV.findIndex((d) => d.id === 'radio') + 1;
+  PSKit.captions(P, '#caps', { shift: 18, adjust: (n, v) => (n === RADIO ? v * (1 - ((window.PS3D && window.PS3D.card) || 0)) : v) });
+
+  const el = { sheet: $('#sheet'), caps: $('#caps'), title: $('#tb-title'), n: $('#tb-sheet'), client: $('#tb-client'), date: $('#tb-date'), dateK: $('#tb-date-k'), status: $('#tb-status'), statusK: $('#tb-status-k'), prev: $('#prev'), next: $('#next') };
+  const tabs = [...document.querySelectorAll('#index button')], panels = [...document.querySelectorAll('.panel')];
+  function draw() {
+    const s = SHEETS[sheet - 1], d = s.dev, drawn = sheet <= DRAWN;
+    el.sheet.dataset.mode = drawn ? 'drawing' : 'content';
+    el.caps.inert = !drawn;
+    el.title.textContent = s.title;
+    el.n.firstChild.textContent = two(sheet);
+    el.n.lastChild.textContent = two(TOTAL);
+    el.n.setAttribute('aria-label', `Sheet ${sheet} of ${TOTAL}`);
+    el.client.textContent = (d && d.client) || '—';
+    el.dateK.textContent = d && d.when && !/\d/.test(d.when) ? 'NOTE' : 'DATE';   // the lab's devices carry a note where a client's carries its years
+    el.date.textContent = (d && d.when) || '—';
+    el.prev.disabled = sheet === 1;
+    el.next.disabled = sheet === TOTAL;
+    tabs.forEach((b, i) => { if (i + 1 === sheet) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    panels.forEach((p) => { const on = p.dataset.panel === s.id; p.classList.toggle('on', on); p.inert = !on; });
+  }
+  function turn(to) {
+    to = clamp(Math.round(to), 1, TOTAL);
+    if (to === sheet) return;
+    sheet = to;
+    if (sheet <= DRAWN) P.go(sheet - 1);                                   // the player plays to that device (a quick cut, if it is further off than the next)
+    draw();
+  }
+  draw();
+
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-sheet]'); if (b) turn(+b.dataset.sheet); });
+  el.prev.addEventListener('click', () => turn(sheet - 1));
+  el.next.addEventListener('click', () => turn(sheet + 1));
+  // One gesture of the wheel turns one sheet (a table that is taller than its sheet scrolls first).
+  const canScroll = (e) => {
+    const box = e.target.closest && e.target.closest('[data-ps-scroll]');
+    if (!box || box.scrollHeight <= box.clientHeight + 1) return false;
+    return e.deltaY > 0 ? box.scrollTop + box.clientHeight < box.scrollHeight - 1 : box.scrollTop > 0;
+  };
+  const wheel = PSKit.wheelSteps(window, (dir) => (dir > 0 ? sheet < TOTAL : sheet > 1), (dir) => turn(sheet + dir), { skip: canScroll });
+  addEventListener('keydown', (e) => {
+    if (PSKit.typing(e)) return;
+    const inControl = !!(e.target.closest && e.target.closest('button, a'));
+    let dir = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key] || 0;
+    if (e.key === ' ' && !inControl) dir = e.shiftKey ? -1 : 1;
+    if (e.key === 'Home') { e.preventDefault(); turn(1); } else if (e.key === 'End') { e.preventDefault(); turn(TOTAL); } else if (dir) { e.preventDefault(); turn(sheet + dir); }
+  });
+  // A swipe turns a sheet too: sideways anywhere, up and down where nothing scrolls.
+  let touch = null;
+  addEventListener('touchstart', (e) => { const t = e.touches[0]; touch = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, at: performance.now(), box: e.target.closest && e.target.closest('[data-ps-scroll]') } : null; }, { passive: true });
+  addEventListener('touchend', (e) => {
+    if (!touch) return;
+    const t = e.changedTouches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y, quick = performance.now() - touch.at < 900, box = touch.box;
+    touch = null;
+    if (!quick) return;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) turn(sheet + (dx < 0 ? 1 : -1));
+    else if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx) * 1.4 && !(box && box.scrollHeight > box.clientHeight + 1)) turn(sheet + (dy < 0 ? 1 : -1));
+  }, { passive: true });
+
+  /* ---------- once a frame: the status cell ---------- */
+  const shown = {};
+  const put = (node, key, text) => { if (shown[key] !== text) { shown[key] = text; node.textContent = text; } };
+  P.on((S) => {
+    wheel.poll(S.now);
+    let status = '—', parts = '';
+    if (sheet <= DRAWN) {
+      status = S.reduce || S.kind === 'hold' ? 'ASSEMBLED' : S.kind === 'assemble' ? `ASSEMBLING ${two(Math.round(S.t * 100))} %` : S.kind === 'scatter' ? 'EXPLODED VIEW' : 'EXPLODED';
+      if (window.PS3D && window.PS3D.ready && !S.reduce) { const i = window.PS3D.info(); parts = `${i.on}/${i.parts}`; }
+    }
+    put(el.status, 'status', status);
+    if (shown.parts !== parts) { shown.parts = parts; if (parts) el.statusK.dataset.parts = parts; else delete el.statusK.dataset.parts; }
+  });
+})();
+</script>
+<script src="../../js/stage3d.js"></script>
+</body>
+</html>

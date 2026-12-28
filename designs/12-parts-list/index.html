@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions design 12, Parts list</title>
+<meta name="description" content="Design study 12 for the Peak Solutions site: an engineering parts list that fills in, row by row, as each device is built beside it.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Condensed:wght@400;500;600&amp;family=Poppins:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root {
+  /* Parts list: the site as an engineering document. A ruled parts list on the left fills in as the device is built on the right; everything below is the same kind of table. */
+  --ink: #0A0A0A; --ink-2: #33333A; --mute: #6B6B72; --line: #DADADF; --soft: #F4F4F6; --paper: #FFFFFF;
+  --sans: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ps-ink: var(--ink); --ps-mono: var(--mono); --ps-line: var(--line); --ps-mute: var(--mute);
+  --nav: 48px; --panel: clamp(380px, 36vw, 540px); --pad: clamp(20px, 2.4vw, 34px);
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.label { font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.label b { font-weight: 500; color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 20px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: var(--paper); color: var(--ink); }
+.btn-line { background: var(--paper); color: var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- the strip across the top ---------- */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 40; height: var(--nav); display: flex; align-items: stretch; justify-content: space-between; background: var(--paper); border-bottom: 2px solid var(--ink); }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 var(--pad); text-decoration: none; font: 500 12px/1 "Poppins", var(--sans); letter-spacing: .3em; }
+.nav ul { display: flex; }
+.nav li { display: flex; border-left: 1px solid var(--line); }
+.nav li a { display: flex; align-items: center; padding: 0 clamp(12px, 1.6vw, 22px); font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--ink-2); }
+.nav li a:hover { background: var(--soft); color: var(--ink); }
+.nav li:last-child a { background: var(--ink); color: var(--paper); }
+.nav li:last-child a:hover { background: var(--paper); color: var(--ink); }
+
+/* ---------- the sequence: list on the left, device on the right ---------- */
+.seq { position: relative; }
+.pin { position: sticky; top: 0; height: 100vh; min-height: 600px; overflow: hidden; background: var(--paper); }
+#stage { position: absolute; left: var(--panel); right: 0; top: var(--nav); bottom: 44px; background-image: radial-gradient(circle, #D4D4DA 1px, transparent 1.2px); background-size: 24px 24px; background-position: 12px 12px; }
+.fig { position: absolute; z-index: 3; right: 52px; top: calc(var(--nav) + 18px); text-align: right; pointer-events: none; padding: 2px 0 2px 8px; background: rgba(255, 255, 255, .8); }
+.readout { position: absolute; z-index: 3; left: calc(var(--panel) + 22px); top: calc(var(--nav) + 20px); width: 288px; }
+.readout .ps-readout { padding: 16px 18px; background: rgba(255, 255, 255, .95); border: 1px solid var(--ink); gap: 10px; }
+.readout .lanes li { height: 34px; }
+
+.panel { position: absolute; z-index: 2; left: 0; top: var(--nav); bottom: 0; width: var(--panel); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--paper); border-right: 1px solid var(--ink); }
+.head { position: relative; height: clamp(214px, 31vh, 292px); margin: var(--pad) var(--pad) 0; }
+.cap { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.cap[data-cap="hero"] { opacity: 1; visibility: visible; }
+.cap h1 { font-size: clamp(30px, min(3vw, 5.2vh), 44px); font-weight: 600; line-height: 1.04; letter-spacing: -.012em; }
+.cap h2 { font-size: clamp(28px, min(2.8vw, 4.8vh), 40px); font-weight: 600; line-height: 1.05; letter-spacing: -.01em; }
+.cap .lede { font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; color: var(--ink-2); max-width: 32em; }
+.cap .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.cap .hint { margin-top: auto; padding-bottom: 14px; }
+.cap .who { margin-top: auto; padding-bottom: 14px; }
+.cap .ps-wordmark { width: min(220px, 60%); height: auto; }
+
+/* the parts list */
+.bom { display: flex; flex-direction: column; min-height: 0; border-top: 2px solid var(--ink); }
+.bom-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px var(--pad) 8px; }
+.bom-top .count { font: 500 12px/1.3 var(--mono); letter-spacing: .1em; white-space: nowrap; }
+.bar { height: 3px; margin: 0 var(--pad); background: var(--line); }
+.bar i { display: block; height: 100%; background: var(--ink); transform: scaleX(var(--f, 0)); transform-origin: 0 50%; }
+.cols, .rows li { display: grid; grid-template-columns: 52px 1fr 96px; align-items: center; column-gap: 12px; padding: 0 var(--pad); }
+.cols { height: 30px; margin-top: 8px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.rows { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.rows li { height: 27px; border-bottom: 1px solid var(--line); font: 400 12px/1 var(--mono); letter-spacing: .06em; color: var(--mute); }
+.rows li span:first-child { letter-spacing: .1em; }
+.rows .st { display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .12em; color: transparent; }
+.rows .st::before { content: ""; flex: none; width: 9px; height: 9px; border: 1px solid #9A9AA2; }
+.rows li.on { color: var(--ink); }
+.rows li.on .st { color: var(--ink); }
+.rows li.on .st::before { background: var(--ink); border-color: var(--ink); }
+.rows li.last { background: var(--soft); }
+
+/* the notes under it */
+.notes { padding: 10px var(--pad) 14px; border-top: 2px solid var(--ink); min-height: 58px; }
+.notes.none { display: none; }
+.notes ol { display: none; margin-top: 6px; counter-reset: note; }
+.notes ol.on { display: block; }
+.notes li { display: grid; grid-template-columns: 20px minmax(0, 148px) 1fr; column-gap: 10px; align-items: baseline; padding: 4px 0; border-top: 1px solid var(--line); opacity: .28; transition: opacity .4s; counter-increment: note; }
+.notes li::before { content: counter(note); font: 500 11px/1.4 var(--mono); color: var(--mute); }
+.notes li.on { opacity: 1; }
+.notes b { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; }
+.notes span { font-size: 14px; line-height: 1.3; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .notes li { transition: none; } }
+/* until the model is there (or if it never is) there is no list to fill in: the notes stand alone */
+html:not(.has-bom) .bom > * { display: none; }
+html:not(.has-bom) .bom { border-top: 0; }
+html:not(.has-bom) .panel { grid-template-rows: auto 0 minmax(0, 1fr); }
+
+/* one cell for each device along the foot of the drawing */
+.sheets { position: absolute; z-index: 3; left: var(--panel); right: 0; bottom: 0; height: 44px; display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--ink); background: var(--paper); }
+.sheets button { display: flex; align-items: center; justify-content: center; gap: 10px; border-left: 1px solid var(--line); font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); transition: background .2s, color .2s; }
+.sheets button:first-child { border-left: 0; }
+.sheets button:hover { color: var(--ink); background: var(--soft); }
+.sheets button.on { background: var(--ink); color: var(--paper); }
+
+@media (max-height: 720px) and (min-width: 901px) { .notes { display: none; } .panel { grid-template-rows: auto minmax(0, 1fr); } }
+@media (max-width: 900px) {
+  .nav ul li:not(:last-child) { display: none; }
+  #stage { left: 0; top: var(--nav); bottom: auto; height: 40vh; border-bottom: 1px solid var(--ink); }
+  .fig { right: 12px; top: calc(var(--nav) + 10px); font-size: 10px; }
+  .readout { display: none; }
+  #stage .callout, #stage .callout-lines { display: none; }               /* no room for labels round a model this small */
+  .panel { top: calc(var(--nav) + 40vh); bottom: 40px; width: auto; right: 0; border-right: 0; grid-template-rows: auto minmax(0, 1fr); }
+  .head { height: 132px; margin: 14px 20px 0; }
+  .cap { gap: 8px; }
+  .cap h1 { font-size: 28px; }
+  .cap h2 { font-size: 25px; }
+  .cap .lede, .cap .hint, .cap .who, .cap .actions .btn-line { display: none; }
+  .cap .btn { min-height: 36px; padding: 0 14px; font-size: 11px; }
+  .cap[data-cap="hero"] .label { letter-spacing: .07em; white-space: nowrap; }
+  .cap .ps-wordmark { width: 150px; }
+  .notes { display: none; }
+  html:not(.has-bom) .panel { grid-template-rows: auto 0; }
+  .bom-top, .cols, .rows li { padding-left: 20px; padding-right: 20px; }
+  .bar { margin: 0 20px; }
+  .sheets { left: 0; height: 40px; }
+  .sheets button span { display: none; }
+}
+
+/* ---------- the rest of the document ---------- */
+.doc { padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px) 0; }
+.doc-in { max-width: 1240px; margin: 0 auto; }
+.doc-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px 40px; align-items: end; padding-bottom: 22px; }
+.doc-head .label { grid-column: 1 / -1; }
+.doc-head h2 { font-size: clamp(32px, 4.2vw, 58px); font-weight: 600; line-height: 1.02; letter-spacing: -.015em; }
+.doc-head p:last-child:not(.label) { font-size: 18px; line-height: 1.45; color: var(--ink-2); max-width: 32em; }
+.tbl { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.tr { display: grid; grid-template-columns: var(--cols); column-gap: 28px; align-items: start; padding: 16px 0; border-top: 1px solid var(--line); }
+.tr.th { padding: 9px 0; border-top: 0; border-bottom: 1px solid var(--ink); font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.tr.th + .tr { border-top: 0; }
+.tr > * { min-width: 0; }
+.tr .no, .tr .mono { font: 500 12px/1.5 var(--mono); letter-spacing: .1em; }
+.tr .no { color: var(--mute); }
+.tr h3 { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 600; line-height: 1.15; }
+.tr h3 .ps-icon { width: 26px; height: 26px; flex: none; }
+.tr p { font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.tr ul { font: 400 12px/1.75 var(--mono); letter-spacing: .04em; color: var(--ink-2); }
+.tr ul li::before { content: "— "; color: var(--mute); }
+.tr .pic { width: 84px; height: 62px; border: 1px solid var(--line); display: grid; place-items: center; }
+.tr .pic img { width: 92%; height: 92%; object-fit: contain; }
+
+/* the request form: one ruled box of labelled cells */
+.req { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+form { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); border-top-width: 2px; }
+.field { position: relative; display: grid; border-bottom: 1px solid var(--ink); }
+.field:first-child { border-right: 1px solid var(--ink); }
+.field:nth-child(3) { grid-column: 1 / -1; }
+.field label { position: absolute; left: 14px; top: 10px; font: 500 10px/1 var(--mono); letter-spacing: .14em; color: var(--mute); pointer-events: none; }
+.field input, .field textarea { width: 100%; padding: 30px 14px 12px; border: 0; background: transparent; font: 400 17px/1.4 var(--sans); resize: vertical; border-radius: 0; }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--ink); outline-offset: -2px; background: var(--soft); }
+form .btn { grid-column: 1 / -1; min-height: 50px; border: 0; }
+form .btn:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.reach { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.reach li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.reach li:first-child { border-top: 0; }
+.reach a { font-size: 17px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.reach .two { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; max-width: 1240px; margin: clamp(64px, 8vw, 112px) auto 0; padding: 20px 0 28px; border-top: 2px solid var(--ink); font: 500 11px/1.6 var(--mono); letter-spacing: .12em; color: var(--mute); }
+.foot-wrap { padding: 0 clamp(20px, 4vw, 56px); }
+.foot .ps-wordmark { width: 116px; height: auto; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .doc-head { grid-template-columns: 1fr; }
+  .tr { grid-template-columns: 44px 1fr; column-gap: 12px; row-gap: 8px; }
+  .tr.th { display: none; }
+  .tbl > .tr:nth-child(2) { border-top: 0; }
+  .tr > :nth-child(n+3) { grid-column: 2; }
+  .tr [data-th]::before { content: attr(data-th); display: block; font: 500 10px/1.6 var(--mono); letter-spacing: .14em; color: var(--mute); }
+  .stack .tr { grid-template-columns: 1fr; row-gap: 4px; }
+  .stack .tr > * { grid-column: 1; }
+  .stack .tr p::before { display: none; }
+  .req { grid-template-columns: 1fr; gap: 28px; }
+  form { grid-template-columns: 1fr; }
+  .field:first-child { border-right: 0; }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Peak Solutions, back to top"></a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#record">Track record</a></li>
+    <li><a href="#lab">Lab</a></li>
+    <li><a href="#contact">Start a project</a></li>
+  </ul>
+</header>
+
+<main>
+<section class="seq" id="top" aria-label="Introduction">
+  <div class="pin">
+    <div id="stage"></div>
+    <p class="label fig" id="fig" aria-hidden="true"></p>
+    <div class="readout" id="readout"></div>
+
+    <div class="panel">
+      <div class="head" id="head"></div>
+      <div class="bom" aria-label="Parts list">
+        <div class="bom-top"><p class="label" id="bom-name"></p><p class="count" id="bom-count"></p></div>
+        <div class="bar"><i id="bom-bar"></i></div>
+        <div class="cols label"><span>Item</span><span>Part</span><span>Status</span></div>
+        <ol class="rows" id="rows" data-ps-scroll tabindex="0" aria-label="Parts, in the order they go on"></ol>
+      </div>
+      <div class="notes" id="notes"><p class="label">Notes</p></div>
+    </div>
+
+    <nav class="sheets" id="sheets" data-ps-ui aria-label="Devices"></nav>
+  </div>
+</section>
+
+<section class="doc" id="services"><div class="doc-in"></div></section>
+<section class="doc" id="process"><div class="doc-in"></div></section>
+<section class="doc" id="record"><div class="doc-in"></div></section>
+<section class="doc" id="lab"><div class="doc-in"></div></section>
+<section class="doc" id="contact"><div class="doc-in"></div></section>
+</main>
+<div class="foot-wrap"><footer class="foot" id="foot"></footer></div>
+
+<script src="../../js/models/jet.js"></script>
+<script src="../../js/models/drone.js"></script>
+<script src="../../js/models/radio.js"></script>
+<script src="../../js/models/car.js"></script>
+<script src="../../js/models/speaker.js"></script>
+<script src="../../js/models/mark.js"></script>
+<script src="../../js/main.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { C, N, esc, two, clamp } = PSKit;
+  const $ = (s) => document.querySelector(s);
+  const root = document.documentElement;
+
+  /* ---------- words ---------- */
+  $('.brand').innerHTML = `${PSKit.mark(18)}<span>${C.brand}</span>`;
+  $('#head').innerHTML = `
+    <div class="cap" data-cap="hero">
+      <p class="label">${C.hero.eyebrow}</p>
+      <h1>${C.hero.title}</h1>
+      <p class="lede">${C.hero.lede}</p>
+      <div class="actions"><a class="btn" href="#contact">${C.hero.cta}</a><a class="btn btn-line" href="#record">${C.hero.cta2}</a></div>
+      <p class="label hint">↓ Scroll to go on</p>
+    </div>` + C.devices.map((d) => (d.id === 'mark' ? `
+    <div class="cap" data-cap="mark">
+      <p class="label"><b>${d.no}</b> · ${d.kind}</p>
+      ${PSKit.wordmark()}
+      <p class="lede">${d.title} ${d.lede}</p>
+      <div class="actions"><a class="btn" href="#contact">${C.hero.cta}</a><a class="btn btn-line" href="#services">Services</a></div>
+    </div>` : `
+    <div class="cap" data-cap="${d.id}">
+      <p class="label"><b>${d.no}</b> · ${d.kind}</p>
+      <h2>${esc(d.title)}</h2>
+      <p class="lede">${esc(d.lede)}</p>
+      <p class="label who"><b>${d.client}</b> · ${d.when}</p>
+    </div>`)).join('');
+  $('#notes').insertAdjacentHTML('beforeend', C.devices.map((d) => PSKit.tech(d).replace('<ul class="tech">', `<ol data-id="${d.id}">`).replace('</ul>', '</ol>')).join(''));
+  $('#sheets').innerHTML = C.devices.map((d, i) => `<button type="button" data-go="${i + 1}" aria-label="${d.kind}"><b>${d.no}</b><span>${d.short}</span></button>`).join('');
+
+  const section = (id, label, title, lede, body) => { $(`#${id} .doc-in`).innerHTML = `<header class="doc-head"><p class="label">${label}</p><h2>${title}</h2>${lede ? `<p>${lede}</p>` : ''}</header>${body}`; };
+  const table = (cols, heads, rows, cls = '') => `<div class="tbl ${cls}" style="--cols:${cols}"><div class="tr th">${heads.map((h) => `<span>${h}</span>`).join('')}</div>${rows.join('')}</div>`;
+  section('services', '01 — SERVICES', C.services.title, C.services.lede, table('60px minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.1fr)', ['Item', 'Discipline', 'Scope', 'Includes'],
+    C.services.items.map((s, i) => `<article class="tr"><span class="no">${two(i + 1)}</span><h3>${PSKit.icon(i)}${esc(s.title)}</h3><p data-th="SCOPE">${s.text}</p><ul data-th="INCLUDES">${s.list.map((x) => `<li>${x}</li>`).join('')}</ul></article>`)));
+  section('process', '02 — PROCESS', C.process.title, '', table('60px minmax(0, 1fr) minmax(0, 2.5fr)', ['Step', 'Stage', 'What happens'],
+    C.process.steps.map(([t, x], i) => `<div class="tr"><span class="no">${two(i + 1)}</span><h3>${t}</h3><p data-th="WHAT HAPPENS">${x}</p></div>`)));
+  section('record', '03 — TRACK RECORD', C.record.title, C.record.lede, table('150px minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, 1.9fr)', ['Period', 'Client', 'Assignment', 'Work'],
+    C.record.items.map((r) => `<article class="tr"><span class="mono">${r.when}</span><span class="mono">${r.who}</span><h3>${esc(r.title)}</h3><p data-th="WORK">${r.text}</p></article>`), 'stack'));
+  section('lab', '04 — THE LAB', C.lab.title, '', table('60px 84px minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1.6fr)', ['Item', 'Figure', 'Project', 'Built on', 'Note'],
+    C.lab.items.map((l, i) => `<article class="tr"><span class="no">${two(i + 1)}</span><span class="pic">${l.id ? `<img src="../kit/img/${l.id}.png" alt="" loading="lazy">` : '<span class="no">—</span>'}</span><h3>${l.title}</h3><span class="mono" data-th="BUILT ON">${l.tag}</span><p data-th="NOTE">${l.text}</p></article>`)));
+  section('contact', '05 — CONTACT', C.contact.title, C.contact.lede, `<div class="req"><form id="contact-form">${PSKit.fields()}<button class="btn" type="submit">${C.contact.send}</button></form>
+    <ul class="reach"><li><span class="label">E-mail</span><a href="mailto:${C.contact.email}">${C.contact.emailShown}</a></li><li><span class="label">Links</span><span class="two">${C.contact.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</span></li></ul></div>`);
+  $('#foot').innerHTML = `${PSKit.wordmark()}<span>${C.footer.org}</span><span>${C.footer.place} · © ${new Date().getFullYear()}</span>`;
+  PSKit.mailto('#contact-form');
+
+  /* ---------- the stage: the right-hand side, to itself ---------- */
+  const wide = () => innerWidth > 900;
+  const PARTS = {};                                                        // each device's parts in the order they go on, once the model is there
+  PSKit.stage({
+    host: '#stage',
+    area: () => (wide() ? { x0: 0.07, y0: 0.1, x1: 0.93, y1: 0.88 } : { x0: 0.04, y0: 0.1, x1: 0.96, y1: 0.96 }),
+    cloud: () => (wide() ? { x0: 0.03, y0: 0.07, x1: 0.97, y1: 0.93 } : { x0: 0, y0: 0.06, x1: 1, y1: 1 }),
+    labels: { x0: 0.02, y0: 0.08, x1: 0.95, y1: 0.94 },
+    fill: { x: 0.72, y: 0.92 },
+    readout: '#readout',
+    onReady(api) {
+      C.devices.forEach((d) => { PARTS[d.id] = api.parts(d.id).map((part) => part.name.replace(/_/g, ' ').toUpperCase()); });
+      root.classList.add('has-bom');
+    },
+    onFail() { root.classList.remove('has-bom'); },                        // no model, no parts to fit: the notes stand alone
+  });
+
+  /* ---------- playing it ---------- */
+  // The first device builds by itself on opening; after that one turn of the
+  // wheel, an arrow key or a cell along the foot plays the whole move to the next.
+  const P = PSKit.player({ speed: 1.15 }).pin('#top', { lead: true });
+  PSKit.captions(P, '#head', { shift: 14 });
+
+  const list = $('#rows'), nameEl = $('#bom-name'), countEl = $('#bom-count'), bar = $('#bom-bar'), fig = $('#fig');
+  const cells = [...document.querySelectorAll('#sheets button')], notes = [...document.querySelectorAll('#notes ol')];
+  const noteRows = {};                                                     // by device id (the mark has none)
+  notes.forEach((ol) => { noteRows[ol.dataset.id] = [...ol.querySelectorAll('[data-at]')].map((row) => ({ row, at: parseFloat(row.dataset.at) || 0, on: null })); });
+  cells.forEach((b) => b.addEventListener('click', (e) => { P.go(+b.dataset.go); if (e.detail > 0) b.blur(); }));   // (clicked with the pointer it gives the focus back, so the arrow keys step straight after)
+  let hands = 0;                                                           // the visitor is scrolling the list themselves: leave it be for a moment
+  ['wheel', 'pointerdown', 'touchstart', 'keydown'].forEach((type) => list.addEventListener(type, () => { hands = performance.now() + 2500; }, { passive: true }));
+  // The wheel over the list scrolls the list while there is more of it that way; at either end it steps like anywhere else.
+  list.addEventListener('wheel', (e) => {
+    const more = e.deltaY > 0 ? list.scrollTop < list.scrollHeight - list.clientHeight - 1 : list.scrollTop > 1;
+    list.toggleAttribute('data-ps-scroll', more);
+    if (!more) hands = 0;
+  }, { passive: true });
+
+  // The list's measures: a row's height, how much of the list shows, and how far it can scroll.
+  const size = { row: 27, view: 0, room: 0 };
+  const measure = () => { size.row = list.firstElementChild ? list.firstElementChild.offsetHeight : 27; size.view = list.clientHeight; size.room = Math.max(0, list.scrollHeight - list.clientHeight); };
+  addEventListener('resize', measure);
+  const STATE = { scatter: 'EXPLODED', assemble: 'ASSEMBLING', hold: 'ASSEMBLED', explode: 'EXPLODED', morph: 'EXPLODED' };   // the site's own words for what a device is doing
+  let cur = 0, bound = 0, drawn = '', rows = [], shown = -1, at = 0, figText = '', countText = '';
+  const FROZEN = new URLSearchParams(location.search).has('p');           // (?p= holds the sequence still, for a picture: then the cells show what is on the stage)
+  P.on((S) => {
+    const n = Math.max(1, S.n), d = C.devices[n - 1], names = PARTS[d.id];
+    const to = Math.max(1, FROZEN ? S.n : S.chapter);                      // the device it is at, or on its way to: a cell answers at once
+    if (to !== bound) { bound = to; cells.forEach((b, i) => { b.classList.toggle('on', i + 1 === to); b.setAttribute('aria-current', i + 1 === to ? 'true' : 'false'); }); }
+    if (n !== cur) {
+      cur = n;
+      notes.forEach((ol) => ol.classList.toggle('on', ol.dataset.id === d.id));
+      $('#notes').classList.toggle('none', !d.tech.length);
+      nameEl.innerHTML = `Parts list · <b>${d.kind}</b>`;
+    }
+    if (names && drawn !== d.id) {                                         // a new device (or the model has just arrived): its list, nothing fitted yet
+      drawn = d.id;
+      list.innerHTML = names.map((name, i) => `<li><span>${two(i + 1)}</span><span>${name}</span><span class="st">FITTED</span></li>`).join('');
+      rows = [...list.children];
+      shown = -1; at = 0; list.scrollTop = 0;
+      measure();
+    }
+    // how many parts are on: the stage's own count, and the rows fill in the order the parts go on
+    const info = names && window.PS3D ? window.PS3D.info() : null;
+    const on = !names ? 0 : S.reduce ? names.length : info && info.name === d.id ? info.on : 0;
+    if (names && on !== shown) {
+      rows.forEach((li, i) => { li.classList.toggle('on', i < on); li.classList.toggle('last', i === on - 1 && on < rows.length); });
+      shown = on;
+      bar.style.setProperty('--f', (on / names.length).toFixed(4));
+    }
+    const count = names ? `${two(on)} / ${two(names.length)} FITTED` : '';
+    if (count !== countText) { countText = count; countEl.textContent = count; }
+    // keep the row fitted last in view
+    if (names && S.now > hands) {
+      const want = clamp(on * size.row - size.view * 0.62, 0, size.room);
+      at = S.reduce || Math.abs(want - at) < 0.5 ? want : at + (want - at) * 0.16;
+      if (Math.abs(list.scrollTop - at) >= 1) list.scrollTop = at;
+    } else at = list.scrollTop;
+    // the notes come on as the device is built
+    const built = S.reduce ? 1 : S.n === n ? S.built : 0;
+    (noteRows[d.id] || []).forEach((r) => { const lit = built >= r.at; if (lit !== r.on) { r.on = lit; r.row.classList.toggle('on', lit); } });
+    const text = `<b>FORM ${d.no} / ${two(N)}</b> · ${S.reduce ? 'ASSEMBLED' : `${STATE[S.kind]}${S.kind === 'assemble' ? ` ${String(Math.round(S.built * 100)).padStart(2, '0')} %` : ''}`}`;
+    if (text !== figText) { figText = text; fig.innerHTML = text; }
+  });
+})();
+</script>
+<script src="../../js/stage3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions design 03, Monolith</title>
+<meta name="description" content="Design study 03 for the Peak Solutions site: a black slab that reads, beside a white pane that shows.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root {
+  /* Monolith: a black slab on the left that reads, a white pane on the right that shows. Nothing else: no cards, no shadows, square corners. */
+  --ink: #0A0A0B; --paper: #FFFFFF; --line: #DADADF; --mute: #6B6B72; --ink-2: #3A3A40;
+  --on-ink: #F5F5F7; --on-ink-2: #B9B9C0; --on-ink-mute: #8A8A92; --on-ink-line: rgba(255, 255, 255, .17);
+  --display: "Poppins", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --slab: 36vw;
+  --pad: clamp(26px, 3.3vw, 52px);
+  --h: clamp(30px, min(3.5vw, 6.3vh), 56px);
+  --ps-ink: var(--ink); --ps-mono: var(--mono); --ps-line: var(--line); --ps-mute: var(--mute);
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--display); }
+.label { font: 500 11px/1.5 var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+
+/* ---------- the slab ---------- */
+.slab { position: fixed; z-index: 30; left: 0; top: 0; bottom: 0; width: var(--slab); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 18px; padding: 30px var(--pad) 26px; background: var(--ink); color: var(--on-ink);
+  --ps-ink: var(--on-ink); --ps-line: var(--on-ink-line); --ps-mute: var(--on-ink-mute); }
+.slab :focus-visible { outline: 2px solid var(--on-ink); outline-offset: 3px; }
+.slab .label { color: var(--on-ink-mute); }
+.slab-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 500; letter-spacing: .3em; text-decoration: none; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: 1px solid currentColor; font: 400 14px/1 var(--display); text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
+.slab .btn-solid { background: var(--on-ink); color: var(--ink); border-color: var(--on-ink); }
+.slab .btn-solid:hover { background: transparent; color: var(--on-ink); }
+.slab .btn-line:hover { background: var(--on-ink); color: var(--ink); border-color: var(--on-ink); }
+.slab-top .btn { min-height: 32px; padding: 0 14px; font-size: 12px; }
+
+.reader { position: relative; min-height: 0; }
+.caps, .heads { position: absolute; inset: 0; transition: opacity .35s, visibility .35s; }
+.heads { opacity: 0; visibility: hidden; }
+.slab.in-sections .caps { opacity: 0; visibility: hidden; }
+.slab.in-sections .heads { opacity: 1; visibility: visible; }
+.cap, .head { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: clamp(10px, 2.1vh, 20px); padding-top: clamp(8px, 6.5vh, 76px); overflow: hidden; }
+.cap { opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.cap[data-cap="hero"] { opacity: 1; visibility: visible; }
+.head { opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .35s, visibility .35s, transform .35s; }
+.head.on { opacity: 1; visibility: visible; transform: none; }
+.cap h1, .cap h2, .head h2 { font-size: var(--h); font-weight: 300; line-height: 1.07; letter-spacing: -.035em; }
+.lede { max-width: 31em; font-size: clamp(14px, 1.14vw, 17px); font-weight: 300; line-height: 1.6; color: var(--on-ink-2); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.hint { font: 500 11px/1.5 var(--mono); letter-spacing: .16em; color: var(--on-ink-mute); }
+.slab .ps-wordmark { width: min(230px, 62%); height: auto; margin: 2px 0 6px; }
+.who { font: 500 11px/1.5 var(--mono); letter-spacing: .16em; color: var(--on-ink-mute); }
+
+/* what a device is made of: every row is there from the start, and lights up as its part of the device goes on */
+.techwrap { position: relative; }
+.tech { border-top: 1px solid var(--on-ink); }
+.tech li { display: grid; grid-template-columns: minmax(104px, 38%) minmax(0, 1fr); column-gap: 16px; align-items: baseline; padding: clamp(6px, 1.1vh, 10px) 0; border-bottom: 1px solid var(--on-ink-line); opacity: .36; transition: opacity .45s; }
+.tech li.on { opacity: 1; }
+.tech b { font: 500 11px/1.45 var(--mono); letter-spacing: .13em; }
+.tech b::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border: 1px solid var(--on-ink); vertical-align: 1px; }
+.tech li.on b::before { background: var(--on-ink); }
+.tech span { font-size: 13px; font-weight: 300; line-height: 1.45; color: var(--on-ink-2); }
+/* the SERDES bring-up read-out takes the rows' place while the radio's lanes come up */
+#readout { position: absolute; inset: 0 0 auto 0; }
+#readout .ps-readout { gap: 10px; }
+#readout .ps-readout .eyebrow { display: none; }
+#readout .ps-readout .lanes li { height: clamp(26px, 4vh, 36px); }
+#readout .ps-readout .eye { height: 22px; }
+
+/* the foot: every chapter and every section, and how far down the page you are */
+.slab-foot { display: grid; gap: 14px; }
+.index { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-items: start; }
+.index ol, .index ul { display: grid; }
+.index button, .index a { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 23px; padding: 2px 0; font: 500 11px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; text-align: left; color: var(--on-ink-mute); transition: color .2s; }
+.index button::before, .index a::before { content: ""; flex: none; width: 12px; height: 1px; background: currentColor; transition: width .25s; }
+.index button i { font-style: normal; }
+.index button:hover, .index a:hover, .index .on { color: var(--on-ink); }
+.index .on::before { width: 26px; height: 2px; }
+.progress { position: relative; height: 1px; background: var(--on-ink-line); }
+.progress i { position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--on-ink); transform: scaleX(var(--page, 0)); transform-origin: 0 50%; }
+
+/* ---------- the pane ---------- */
+.right { margin-left: var(--slab); }
+.right :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.seq { position: relative; }
+.pin { position: sticky; top: 0; height: 100vh; min-height: 480px; overflow: hidden; background: var(--paper); }
+#stage { position: absolute; inset: 0; }
+
+.sec { padding: clamp(72px, 13vh, 150px) clamp(24px, 4.6vw, 76px) 0; scroll-margin-top: 0; }
+.band { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rows > li { display: grid; grid-template-columns: clamp(84px, 11vw, 168px) minmax(0, 1.15fr) minmax(0, .85fr); gap: 10px clamp(18px, 2.4vw, 36px); align-items: start; padding: 24px 0 34px; border-top: 1px solid var(--ink); }
+.rows > li:last-child { border-bottom: 1px solid var(--ink); }
+.rows .n { font-size: clamp(54px, 7.2vw, 108px); font-weight: 200; line-height: .84; letter-spacing: -.06em; }
+.rows h3 { font-size: clamp(20px, 1.9vw, 28px); font-weight: 400; line-height: 1.15; letter-spacing: -.02em; }
+.rows p { margin-top: 10px; font-size: 15px; font-weight: 300; line-height: 1.62; color: var(--ink-2); max-width: 34em; }
+.rows .list { font: 500 11px/2.1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); padding-top: 4px; }
+.rows .list li::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; background: var(--ink); vertical-align: 1px; }
+.rows.steps > li { grid-template-columns: clamp(84px, 11vw, 168px) minmax(0, .55fr) minmax(0, 1.45fr); }
+.rows.steps p { margin-top: 2px; }
+.rows.jobs > li { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); }
+.rows .when { font-size: clamp(26px, 2.8vw, 42px); font-weight: 200; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.rows .client { margin-top: 12px; font: 500 11px/1.5 var(--mono); letter-spacing: .16em; color: var(--mute); }
+
+.lab { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.lab article { display: grid; align-content: start; gap: 6px; padding-bottom: 22px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.lab .pic { aspect-ratio: 16 / 10; display: grid; place-items: center; border-bottom: 1px solid var(--line); margin-bottom: 12px; overflow: hidden; }
+.lab .pic img { width: 86%; height: 86%; object-fit: contain; }
+.lab .pic b { font-size: clamp(20px, 2.2vw, 32px); font-weight: 200; letter-spacing: -.02em; color: #A8A8AF; text-align: center; padding: 0 12px; }
+.lab article > :not(.pic) { padding: 0 18px; }
+.lab .tag { font: 500 10px/1.5 var(--mono); letter-spacing: .16em; color: var(--mute); }
+.lab h3 { font-size: 19px; font-weight: 400; letter-spacing: -.015em; }
+.lab p { font-size: 14px; font-weight: 300; line-height: 1.55; color: var(--ink-2); }
+
+.contact form { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(18px, 2.4vw, 36px); padding-top: 26px; border-top: 1px solid var(--ink); }
+.field { display: grid; gap: 6px; }
+.field:nth-child(3) { grid-column: 1 / -1; }
+.field label { font: 500 11px/1.5 var(--mono); letter-spacing: .16em; color: var(--mute); }
+.field input, .field textarea { width: 100%; padding: 8px 0 12px; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: none; font: 300 19px/1.4 var(--display); resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; box-shadow: 0 2px 0 var(--ink); }
+.contact .btn { justify-self: start; min-height: 50px; padding: 0 30px; background: var(--ink); color: var(--paper); border-color: var(--ink); font-size: 15px; cursor: pointer; }
+.contact .btn:hover { background: var(--paper); color: var(--ink); }
+.links { display: grid; margin-top: 56px; border-top: 1px solid var(--ink); }
+.links a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 300; text-decoration: none; }
+.links a:hover { border-bottom-color: var(--ink); }
+.foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 28px; padding: clamp(56px, 10vh, 110px) clamp(24px, 4.6vw, 76px) 30px; font: 500 11px/1.7 var(--mono); letter-spacing: .14em; color: var(--mute); }
+.foot .ps-wordmark { width: 128px; height: auto; color: var(--ink); }
+
+@media (max-height: 800px) and (min-width: 901px) {
+  :root { --h: clamp(28px, min(3.1vw, 5.6vh), 46px); }
+  .slab { padding-top: 22px; padding-bottom: 18px; gap: 12px; }
+  .cap, .head { padding-top: clamp(4px, 3vh, 30px); }
+  .lede { font-size: 14px; line-height: 1.5; }
+  .tech span { font-size: 12px; line-height: 1.35; }
+  .index button, .index a { min-height: 20px; }
+}
+@media (max-height: 640px) and (min-width: 901px) {
+  .cap .lede { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .tech span { display: none; }
+  .tech { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .tech li { grid-template-columns: 1fr; }
+}
+
+/* ---------- narrow: the slab is a band across the top of the sequence, the stage under it ---------- */
+@media (max-width: 900px) {
+  :root { --slab: 0px; --h: clamp(23px, 6.4vw, 34px); }
+  .slab { position: sticky; top: 0; bottom: auto; width: auto; height: 44vh; height: 44svh; min-height: 300px; gap: 8px; padding: 14px 20px 12px; }
+  .pin { top: 44vh; top: max(44svh, 300px); height: 56vh; height: calc(100svh - max(44svh, 300px)); min-height: 0; }
+  .slab-top .btn { min-height: 30px; padding: 0 12px; }
+  .heads { display: none; }
+  .slab.in-sections .caps { opacity: 1; visibility: visible; }
+  .cap { gap: 8px; padding-top: 6px; }
+  .lede { font-size: 13.5px; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .actions .btn { min-height: 38px; padding: 0 16px; font-size: 13px; }
+  .hint, .who { display: none; }
+  .tech { display: flex; flex-wrap: wrap; gap: 4px 14px; border-top: 0; }
+  .tech li { display: block; padding: 0; border: 0; }
+  .tech b { font-size: 10px; letter-spacing: .1em; }
+  .tech b::before { margin-right: 6px; }
+  .tech span { display: none; }
+  #readout, .callout, .callout-lines { display: none; }
+  .index { grid-template-columns: 1fr; }
+  .index ul { display: none; }
+  .index ol { display: flex; gap: 4px; }
+  .index button { width: auto; min-height: 30px; padding: 0 8px 0 0; gap: 6px; }
+  .index button span { display: none; }
+  .right { margin-left: 0; }
+  .sec { padding: 0 20px; }
+  .band { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; display: grid; gap: 12px; margin: 0 -20px 26px; padding: 34px 20px 30px; background: var(--ink); color: var(--on-ink); }
+  .band .label { color: var(--on-ink-mute); }
+  .band h2 { font-size: 30px; font-weight: 300; line-height: 1.08; letter-spacing: -.03em; }
+  .band p:not(.label) { font-size: 15px; font-weight: 300; line-height: 1.55; color: var(--on-ink-2); }
+  .sec + .sec .band { margin-top: 56px; }
+  .rows > li, .rows.steps > li, .rows.jobs > li { grid-template-columns: 64px minmax(0, 1fr); padding: 18px 0 24px; }
+  .rows.jobs > li { grid-template-columns: 1fr; }
+  .rows .n { font-size: 50px; }
+  .rows .list { grid-column: 2; }
+  .lab { grid-template-columns: 1fr 1fr; }
+  .contact form { grid-template-columns: 1fr; border-top: 0; padding-top: 0; }
+  .foot { padding: 56px 20px 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .caps, .heads, .head, .tech li, .btn, .index button::before, .index a::before { transition: none; }
+  .head { transform: none; }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<main class="right">
+  <section class="seq" id="top" aria-label="Introduction">
+    <!-- The slab: fixed for the whole site on a wide window; on a narrow one a band that stays with the sequence. -->
+    <aside class="slab" id="slab" data-ps-ui>
+      <div class="slab-top">
+        <a class="brand" href="#top" aria-label="Peak Solutions, back to top"></a>
+        <a class="btn btn-line" href="#contact">Start a project</a>
+      </div>
+      <div class="reader">
+        <div class="caps" id="caps"></div>
+        <div class="heads" id="heads" aria-hidden="true"></div>
+      </div>
+      <div class="slab-foot">
+        <nav class="index" aria-label="Chapters and sections">
+          <ol id="index-chapters"></ol>
+          <ul id="index-sections"></ul>
+        </nav>
+        <div class="progress" aria-hidden="true"><i></i></div>
+      </div>
+    </aside>
+    <div class="pin"><div id="stage"></div></div>
+  </section>
+
+  <section class="sec" id="services"></section>
+  <section class="sec" id="process"></section>
+  <section class="sec" id="record"></section>
+  <section class="sec" id="lab"></section>
+  <section class="sec contact" id="contact"></section>
+  <footer class="foot"></footer>
+</main>
+
+<script src="../../js/models/jet.js"></script>
+<script src="../../js/models/drone.js"></script>
+<script src="../../js/models/radio.js"></script>
+<script src="../../js/models/car.js"></script>
+<script src="../../js/models/speaker.js"></script>
+<script src="../../js/models/mark.js"></script>
+<script src="../../js/main.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { C, N, esc, two } = PSKit;
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const narrow = matchMedia('(max-width: 900px)');
+  const SECS = [
+    ['services', 'Services', C.services.title, C.services.lede],
+    ['process', 'Process', C.process.title, ''],
+    ['record', 'Track record', C.record.title, C.record.lede],
+    ['lab', 'The lab', C.lab.title, ''],
+    ['contact', 'Contact', C.contact.title, C.contact.lede],
+  ];
+
+  /* ---------- the slab's words ---------- */
+  $('.brand').innerHTML = `${PSKit.mark(18)}<span>${C.brand}</span>`;
+  $('#caps').innerHTML = `
+    <div class="cap" data-cap="hero">
+      <p class="label">${C.hero.eyebrow}</p>
+      <h1>${C.hero.title}</h1>
+      <p class="lede">${C.hero.lede}</p>
+      <div class="actions"><a class="btn btn-solid" href="#contact">${C.hero.cta}</a><a class="btn btn-line" href="#record">${C.hero.cta2}</a></div>
+      <p class="hint">↓ One turn of the wheel, one device</p>
+    </div>` + C.devices.map((d) => (d.id === 'mark' ? `
+    <div class="cap" data-cap="mark">
+      <p class="label">${d.no} · ${d.kind}</p>
+      ${PSKit.wordmark()}
+      <h2>${d.title}</h2>
+      <p class="lede">${d.lede}</p>
+      <div class="actions"><a class="btn btn-solid" href="#contact">${C.hero.cta}</a><a class="btn btn-line" href="#services">Services</a></div>
+    </div>` : `
+    <div class="cap" data-cap="${d.id}">
+      <p class="label">${d.no} · ${d.kind}</p>
+      <h2>${esc(d.title)}</h2>
+      <p class="lede">${esc(d.lede)}</p>
+      <div class="techwrap">${PSKit.tech(d)}${d.id === 'radio' ? '<div id="readout"></div>' : ''}</div>
+      <p class="who">${d.meta}</p>
+    </div>`)).join('');
+  $('#heads').innerHTML = SECS.map(([id, name, title, lede], i) => `<div class="head" data-head="${id}"><p class="label">${two(i + 1)} — ${name}</p><h2>${esc(title)}</h2>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}</div>`).join('');
+  $('#index-chapters').innerHTML = C.devices.map((d, i) => `<li><button type="button" data-go="${i + 1}"><i>${d.no}</i><span>${d.short}</span></button></li>`).join('');
+  $('#index-sections').innerHTML = SECS.map(([id, name]) => `<li><a href="#${id}" data-sec="${id}">${name}</a></li>`).join('');
+
+  /* ---------- the pane's sections (their headings are read on the slab; a narrow window shows them in place) ---------- */
+  const band = (i) => { const [, name, title, lede] = SECS[i]; return `<header class="band"><p class="label">${two(i + 1)} — ${name}</p><h2>${esc(title)}</h2>${lede ? `<p>${esc(lede)}</p>` : ''}</header>`; };
+  $('#services').innerHTML = band(0) + `<ol class="rows">${C.services.items.map((s, i) => `<li><span class="n" aria-hidden="true">${two(i + 1)}</span><div><h3>${esc(s.title)}</h3><p>${s.text}</p></div><ul class="list">${s.list.map((x) => `<li>${x}</li>`).join('')}</ul></li>`).join('')}</ol>`;
+  $('#process').innerHTML = band(1) + `<ol class="rows steps">${C.process.steps.map(([t, x], i) => `<li><span class="n" aria-hidden="true">${two(i + 1)}</span><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>`;
+  $('#record').innerHTML = band(2) + `<ol class="rows jobs">${C.record.items.map((r) => `<li><div><p class="when">${r.when}</p><p class="client">${r.who}</p></div><div><h3>${esc(r.title)}</h3><p>${r.text}</p></div></li>`).join('')}</ol>`;
+  $('#lab').innerHTML = band(3) + `<div class="lab">${C.lab.items.map((l) => `<article><div class="pic">${l.id ? `<img src="../kit/img/${l.id}.png" alt="" loading="lazy">` : `<b>${l.tag}</b>`}</div><span class="tag">${l.tag}</span><h3>${l.title}</h3><p>${l.text}</p></article>`).join('')}</div>`;
+  $('#contact').innerHTML = band(4) + `<form id="contact-form">${PSKit.fields()}<button class="btn" type="submit">${C.contact.send}</button></form>
+    <p class="links"><a href="mailto:${C.contact.email}"><span>${C.contact.emailShown}</span><span aria-hidden="true">↗</span></a>${C.contact.links.map(([t, u]) => `<a href="${u}"><span>${t}</span><span aria-hidden="true">↗</span></a>`).join('')}</p>`;
+  $('.foot').innerHTML = `${PSKit.wordmark()}<span>${C.footer.org}<br>${C.footer.place} · © ${new Date().getFullYear()}</span>`;
+  PSKit.mailto('#contact-form');
+
+  /* ---------- the stage: all of the white pane, and only that, so nothing ever crosses the slab ---------- */
+  PSKit.stage({
+    host: '#stage',
+    // (narrow: no labels, so the model may take the room they would have had: its area is set wider than the canvas)
+    area: () => (narrow.matches ? { x0: -0.13, y0: 0.04, x1: 1.13, y1: 0.95 } : { x0: 0.07, y0: 0.09, x1: 0.93, y1: 0.91 }),
+    cloud: () => (narrow.matches ? { x0: 0.02, y0: 0.04, x1: 0.98, y1: 0.95 } : { x0: 0.07, y0: 0.09, x1: 0.93, y1: 0.91 }),
+    labels: { x0: 0.02, y0: 0.05, x1: 0.95, y1: 0.96 },
+    fill: { y: 0.84 },
+    readout: '#readout',
+  });
+
+  /* ---------- playing it ---------- */
+  // The jet builds by itself on opening. After that one turn of the wheel, an
+  // arrow key or a line of the index plays the whole move to the next device;
+  // past the last one the pane scrolls on through the sections.
+  const P = PSKit.player({ speed: 1.15 }).pin('#top', { lead: true });
+  PSKit.captions(P, '#caps', { shift: 16 });
+
+  const slab = $('#slab'), chapters = $$('#index-chapters button'), links = $$('#index-sections a'), heads = $$('.head');
+  const sections = SECS.map(([id]) => document.getElementById(id));
+  const radioRows = $('[data-cap="radio"] .tech'), radioWho = $('[data-cap="radio"] .who'), readout = $('#readout');
+  chapters.forEach((b) => b.addEventListener('click', () => P.go(+b.dataset.go)));
+  let section = -2, chapter = -1, card = -1, page = -1;
+  P.on((S) => {
+    // which section has reached the middle of the window (none: the sequence is still on)
+    let now = -1;
+    const mid = innerHeight * 0.5;
+    sections.forEach((el, i) => { if (el.getBoundingClientRect().top <= mid) now = i; });
+    if (now !== section) {
+      section = now;
+      slab.classList.toggle('in-sections', now >= 0);
+      heads.forEach((h, i) => h.classList.toggle('on', i === now));
+      links.forEach((a, i) => { a.classList.toggle('on', i === now); if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      chapter = -1;
+    }
+    const ch = now >= 0 ? 0 : S.chapter;
+    if (ch !== chapter) { chapter = ch; chapters.forEach((b, i) => b.classList.toggle('on', i + 1 === ch)); }
+    // the read-out stands in for the radio's rows while its lanes come up
+    const c = readout.offsetParent ? Math.round(((window.PS3D && window.PS3D.card) || 0) * 100) / 100 : 0;
+    if (c !== card) { card = c; radioRows.style.opacity = String(1 - c); radioWho.style.opacity = String(1 - c); }
+    const max = document.documentElement.scrollHeight - innerHeight, at = max > 0 ? Math.round(PSKit.clamp(scrollY / max) * 1000) / 1000 : 0;
+    if (at !== page) { page = at; slab.style.setProperty('--page', String(at)); }
+  });
+})();
+</script>
+<script src="../../js/stage3d.js"></script>
+</body>
+</html>

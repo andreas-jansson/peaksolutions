@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, Ascent</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<style>
+/* Ascent: the name taken at its word. The page is one mountain; going down the page takes you up it, from first light to the stars at the top. */
+:root { --ink: #14203f; }
+* { box-sizing: border-box; margin: 0; } html { background: #cfdcf3; scroll-snap-type: y mandatory; }
+body { font: 400 18px/1.5 Jost, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+ul, ol { list-style: none; padding: 0; } a { color: inherit; } :focus-visible { outline: 1.5px solid currentColor; outline-offset: 5px; }
+h1, h2, h3 { font-weight: 200; letter-spacing: -.02em; line-height: 1.04; text-wrap: balance; } b { font-weight: 500; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; }
+body::before { content: ""; position: fixed; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--veil, #f3d3e6), transparent 52%); opacity: .62; }
+body.late::before { background: linear-gradient(0deg, var(--veil), transparent 75%), linear-gradient(90deg, var(--veil), transparent 55%); opacity: .8; }
+main { position: relative; z-index: 2; }
+.top { position: fixed; z-index: 5; inset: 0 0 auto; padding: 28px clamp(20px, 4vw, 64px); display: flex; gap: 32px; align-items: center; } .top a { text-decoration: none; } .top a:hover { text-decoration: underline; text-underline-offset: 6px; } .top .brand { display: flex; gap: 14px; align-items: center; margin-right: auto; font-weight: 400; }
+/* the route: a line up the edge of the page, with the place you have reached */
+.route { position: fixed; z-index: 5; right: clamp(14px, 2vw, 32px); top: 18vh; bottom: 18vh; width: 26px; } .route::before { content: ""; position: absolute; left: 12.5px; top: 0; bottom: 0; width: 1px; background: currentColor; opacity: .45; } .route a { position: absolute; left: 0; width: 26px; height: 26px; margin-top: -13px; display: grid; place-items: center; } .route a::before { content: ""; width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 9px; background: transparent; transition: .4s; } .route a[aria-current]::before { width: 13px; height: 13px; background: currentColor; }
+section { position: relative; height: 100vh; min-height: 620px; padding: 110px clamp(20px, 4vw, 64px) 80px; scroll-snap-align: start; display: flex; pointer-events: none; opacity: 0; transition: opacity .9s; } section.in { opacity: 1; } section a, section form { pointer-events: auto; }
+.v { width: min(440px, 100%); } .v h2 { font-size: clamp(36px, 3.9vw, 62px); } .v p { margin-top: 18px; } .v ul { margin-top: 22px; display: grid; gap: 7px; } .bot { align-self: flex-end; } .rt { margin-left: auto; margin-right: 50px; } .cen { align-self: center; }
+#top h1 { font-size: clamp(50px, 7.4vw, 124px); max-width: 8.5em; } #top .v { width: auto; align-self: flex-start; margin-top: 3vh; } #top p { max-width: 30em; font-size: 20px; }
+.four { width: 100%; align-self: flex-end; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; padding-right: 50px; } .four h2 { grid-column: 1 / -1; font-size: clamp(36px, 4.6vw, 76px); } .four h3 { font-size: 27px; font-weight: 300; margin-bottom: 8px; } .four ul { margin-top: 10px; font-weight: 400; font-size: 16px; }
+.field { margin-top: 12px; } .field label { font-weight: 400; } .field input, .field textarea { display: block; width: 100%; padding: 10px 14px; margin-top: 3px; border: 1px solid currentColor; background: rgba(255, 255, 255, .08); color: inherit; font: inherit; border-radius: 0; } form button { margin-top: 18px; background: #fff; color: #101a38; border: 0; padding: 14px 26px; font: 400 17px Jost; cursor: pointer; } .links { font-weight: 400; } .links a { margin-right: 20px; }
+#contact { justify-content: space-between; gap: 60px; } #contact form { width: min(400px, 100%); margin-right: 50px; align-self: center; }
+@media (max-width: 860px) { html { scroll-snap-type: y proximity; } .top a:not(.brand):not(:last-child), .route { display: none; } section { min-height: 100svh; height: auto; padding: 90px 20px 70px; } .v h2 { font-size: 32px; } .v ul { gap: 2px; margin-top: 10px; } .v p { margin-top: 10px; } body::before { background: linear-gradient(0deg, var(--veil, #f3d3e6), transparent 58%); opacity: .85; } .rt { margin: 0; } .four { grid-template-columns: 1fr 1fr; gap: 18px; padding: 0; font-size: 15px; } .four ul { display: none; } .four h3 { font-size: 21px; } #contact { flex-direction: column; justify-content: center; gap: 20px; } #contact form { margin: 0; } .v { font-size: 16px; } }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<nav class="top"><a class="brand" href="#top"></a><a href="#services">Services</a><a href="#record">Track record</a><a href="#lab">Lab</a><a href="#contact">Start a project</a></nav><nav class="route" aria-label="The route"></nav>
+<main id="m"></main>
+<script src="../../js/models/jet.js"></script><script src="../../js/models/drone.js"></script><script src="../../js/models/radio.js"></script><script src="../../js/models/car.js"></script><script src="../../js/models/speaker.js"></script><script src="../../js/models/mark.js"></script><script src="../shared/content.js"></script><script src="../shared/three.js"></script>
+<script>
+(async () => {
+  const P = PEAK, $ = (s) => document.querySelector(s);
+  $('.brand').innerHTML = `${P.mark(22)} Peak Solutions`;
+  const dev = (d, c) => `<section id="${d.id}"><div class="v ${c}"><h2>${d.title}</h2><p>${d.lede}</p><ul>${d.tech.map(([a, b]) => `<li><b>${a}</b>, ${b}</li>`).join('')}</ul><p>${d.who}, ${d.work ? d.when : d.when.toLowerCase()}</p></div></section>`, D = P.device;
+  $('#m').innerHTML = `<section id="top"><div class="v"><h1>${P.title}</h1><p>${P.lede}</p></div></section>` + dev(D.jet, 'bot') + dev(D.drone, 'bot') + dev(D.radio, 'bot') + dev(D.car, 'bot') + dev(D.speaker, 'bot') +
+    `<section id="services"><div class="four"><h2>${P.services.title}</h2>${P.services.items.map(([a, b, l]) => `<div><h3>${P.esc(a)}</h3>${b}<ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></section>
+    <section id="process"><div class="four"><h2>${P.process.title}</h2>${P.process.steps.map(([a, b]) => `<div><h3>${a}</h3>${b}</div>`).join('')}</div></section>
+    <section id="record"><div class="v cen" style="width:min(560px,100%)"><h2>${P.record.title}</h2>${P.record.items.map(([y, w, t, x]) => `<p><b>${P.esc(t)}</b><br>${w}, ${y}<br><span style="font-size:16px">${x}</span></p>`).join('')}</div></section>
+    <section id="lab"><div class="v bot"><h2>${P.lab.title}</h2><ul>${P.lab.items.map(([a, b]) => `<li><b>${a}</b><br>${b}</li>`).join('')}</ul></div></section>
+    <section id="contact"><div class="v bot"><h2 style="font-size:clamp(40px,5vw,84px)">${P.contact.title}</h2><p>${P.contact.lede}</p><p class="links"><a href="mailto:${P.contact.email}">${P.contact.shown}</a>${P.contact.links.map(([a, u]) => `<a href="${u}">${a}</a>`).join('')}</p><p style="font-size:14px">${P.footer}</p></div><form>${P.fields()}<button>Send message</button></form></section>`;
+  P.mail($('form')); const secs = [...document.querySelectorAll('section')], n = secs.length;
+  $('.route').innerHTML = secs.map((s, i) => `<a href="#${s.id}" style="top:${100 - i / (n - 1) * 100}%" aria-label="${s.querySelector('h1,h2').textContent}"></a>`).join(''); const dots = [...document.querySelectorAll('.route a')];
+  if (P.query.has('at')) document.getElementById(P.query.get('at')).scrollIntoView({ behavior: 'instant' });
+  const mark = (i) => { secs.forEach((s, k) => s.classList.toggle('in', k === i)); dots.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }; mark(0);
+
+  const { THREE, load } = await PEAK3D(), r = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: true }); r.setPixelRatio(Math.min(1.75, devicePixelRatio));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, .1, 400);
+  // ---- the mountain: ridged noise round one summit
+  const rnd = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }, sm = (t) => t * t * t * (t * (6 * t - 15) + 10);
+  const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = sm(x - i), v = sm(y - j); return (rnd(i, j) * (1 - u) + rnd(i + 1, j) * u) * (1 - v) + (rnd(i, j + 1) * (1 - u) + rnd(i + 1, j + 1) * u) * v; };
+  const ridge = (x, y, o) => { let a = .5, s = 0, w = 1; for (let k = 0; k < o; k++) { let q = 1 - Math.abs(noise(x, y) * 2 - 1); q *= q; s += q * a * w; w = Math.min(1, q * 1.7); a *= .5; const t = x * 1.62 + y * 1.18; y = y * 1.62 - x * 1.18 + 9.2; x = t + 4.1; } return s; };
+  const raw = (x, z) => { const d = Math.hypot(x, z), a = Math.atan2(z, x), arm = .5 + .5 * Math.cos(a * 3 + .9 + d * .07), cone = Math.max(0, 1 - d / (13 + 7 * arm)); return Math.pow(cone, 1.45) * 13.5 + ridge(x * .13 + 3.3, z * .13 + 1.7, 8) * (2.2 + 3.4 * Math.min(1, d / 16) + cone * 2) + Math.min(7, Math.max(0, d - 30) * .16) * ridge(x * .05, z * .05, 4) * 1.7 - 2.4; };
+  const LEDGE = [[1.05, 9.2, 1.7], [1.75, 10.4, 1.9], [2.5, 8.4, 1.6]].map(([a, q, w]) => { const x = Math.cos(a) * q, z = Math.sin(a) * q; return { a, x, z, w, y: raw(x, z) + .3 }; });
+  const H = (x, z) => { let h = raw(x, z); for (const l of LEDGE) { const d = Math.hypot(x - l.x, z - l.z); if (d < l.w * 2) { const k = 1 - sm(Math.max(0, Math.min(1, (d / l.w - .8) / 1.2))); h += (l.y - h) * k; } } return h; };
+  const S = innerWidth < 860 ? 300 : 460, W = 110, warp = (t) => Math.sign(t) * Math.pow(Math.abs(t), 1.75) * W / 2, geo = new THREE.PlaneGeometry(1, 1, S, S), pos = geo.attributes.position, sun = new THREE.Vector3(-.72, .5, .5).normalize(), light = new Float32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) { const x = warp(pos.getX(i) * 2), z = warp(-pos.getY(i) * 2); pos.setXYZ(i, x, H(x, z), z); }
+  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i); let k = 1; if (Math.hypot(x, z) < 34) for (let t = .35; t < 15; t *= 1.32) { const g = y + .05 + sun.y * t - raw(x + sun.x * t, z + sun.z * t); k = Math.min(k, g / t * 5 + .5); if (k <= 0) { k = 0; break; } } light[i] = Math.max(0, k); }
+  geo.setAttribute('sh', new THREE.BufferAttribute(light, 1)); geo.computeVertexNormals();
+  const U = { sunDir: { value: sun }, sunCol: { value: new THREE.Color() }, skyCol: { value: new THREE.Color() }, fogCol: { value: new THREE.Color() }, topCol: { value: new THREE.Color() }, night: { value: 0 }, now: { value: 0 } };
+  const land = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: U,
+    vertexShader: 'attribute float sh; varying float s; varying vec3 n, w; void main() { s = sh; n = normal; w = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `uniform vec3 sunDir, sunCol, skyCol, fogCol; varying float s; varying vec3 n, w;
+      float h(vec3 p) { p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); } float ns(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(mix(h(i), h(i + vec3(1,0,0)), f.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), f.x), f.y), mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), f.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), f.x), f.y), f.z); }
+      float fb(vec3 p) { return ns(p) * .5 + ns(p * 2.1) * .27 + ns(p * 4.3) * .15 + ns(p * 9.1) * .08; }
+      void main() { vec3 q = w * vec3(2.3, 5., 2.3); float e = .06, a = fb(q); vec3 g = vec3(fb(q + vec3(e, 0, 0)) - a, fb(q + vec3(0, e, 0)) - a, fb(q + vec3(0, 0, e)) - a) / e; float dist = length(w - cameraPosition);
+        vec3 m = normalize(normalize(n) - g * .34 * exp(-dist * .03)); float steep = normalize(n).y; float snow = smoothstep(.60, .74, steep + (a - .5) * .5 + clamp(w.y * .012, 0., .16) - .05);
+        vec3 rock = mix(vec3(.20, .23, .33), vec3(.42, .45, .55), fb(w * vec3(.7, 3.4, .7))); vec3 alb = mix(rock, vec3(.93, .96, 1.), snow); m = normalize(mix(m, normalize(n), snow * .72));
+        float d = max(0., dot(m, sunDir)); vec3 c = alb * (sunCol * d * s * 1.32 + skyCol * (.50 + .38 * m.y)); c += snow * sunCol * pow(max(0., dot(reflect(-sunDir, m), normalize(cameraPosition - w))), 24.) * .22 * s;
+        float f = 1. - exp(-pow(dist * .0135, 1.7)); f = max(f, smoothstep(2.6, -1.8, w.y) * .82 * smoothstep(4., 16., dist)); c = mix(c, fogCol, clamp(f, 0., 1.)); gl_FragColor = vec4(pow(clamp(c, 0., 1.), vec3(.4545)), 1.); }` })); scene.add(land);
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 40, 24), new THREE.ShaderMaterial({ uniforms: U, side: THREE.BackSide, depthWrite: false, vertexShader: 'varying vec3 d; void main() { d = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `uniform vec3 sunDir, sunCol, fogCol, topCol; uniform float night, now; varying vec3 d; float h(vec3 p) { return fract(sin(dot(p, vec3(12.99, 78.23, 37.72))) * 43758.5); }
+      void main() { vec3 q = normalize(d); vec3 c = mix(fogCol, topCol, smoothstep(-.03, .62, q.y)); c += sunCol * pow(max(0., dot(q, sunDir)), 9.) * .30 * (1. - night); vec3 sq = q * 150., g = floor(sq); float st = step(.985, h(g)) * h(g + 3.) * smoothstep(.0, .25, q.y) * smoothstep(.16, .0, length(fract(sq) - .5)); c += st * night * 1.6;
+        float x = atan(q.z, q.x), band = sin(x * 3. + now * .05) * .06 + sin(x * 7. - now * .08) * .03 + .34, v = q.y - band; float au = exp(-pow(max(0., v) * 7., 1.2)) * smoothstep(-.03, .02, v) * (.55 + .45 * sin(x * 46. + sin(x * 9.) * 3. + now * .3)); c += night * au * mix(vec3(.05, .55, .42), vec3(.28, .20, .75), clamp(v * 5., 0., 1.)) * .75; gl_FragColor = vec4(pow(clamp(c, 0., 1.), vec3(.4545)), 1.); }` })); scene.add(sky);
+  // ---- the light through the day: horizon, zenith, sun, shadow side, how dark, and the colour of the text
+  const DAY = [['#f3d3e6', '#7fa2e0', '#ffdcea', '#8fa6e0', 0, '#14203f'], ['#dfe4f8', '#6f9fe8', '#fff0f4', '#8fb0ea', 0, '#14203f'], ['#cfe4fb', '#4d8fe6', '#ffffff', '#86b2f0', 0, '#0f2147'], ['#bfdcf8', '#3a80e0', '#ffffff', '#7fb0f0', 0, '#0d1f45'], ['#b9d4f4', '#3b72d2', '#fbf6ff', '#7ba4ea', 0, '#0d1f45'], ['#c9c8f6', '#5468cc', '#f6e2ff', '#8b9ae6', 0, '#14184a'], ['#a48fdc', '#2e3a94', '#efc4f3', '#5f68c4', .25, '#ffffff'], ['#6a66bf', '#1d276f', '#c7a6ea', '#4a53a8', .55, '#ffffff'], ['#34418f', '#0e1650', '#8f96dc', '#3b478f', .8, '#ffffff'], ['#1d2c6b', '#070d36', '#7f97e0', '#2d3b80', 1, '#ffffff'], ['#16275f', '#050a2a', '#8fa8ee', '#2b3a80', 1, '#ffffff']].map(([a, b, c, d, e, f]) => ({ fog: new THREE.Color(a), top: new THREE.Color(b), sun: new THREE.Color(c), sky: new THREE.Color(d), night: e, ink: new THREE.Color(f) }));
+  const peak = (() => { let b = [0, -9, 0]; for (let x = -3; x < 3; x += .06) for (let z = -3; z < 3; z += .06) { const y = H(x, z); if (y > b[1]) b = [x, y, z]; } return new THREE.Vector3(...b); })(), V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const at = (a, q, up) => { const x = Math.cos(a) * q, z = Math.sin(a) * q; return V(x, Math.max(up, H(x, z) + 1.1), z); }, side = (l, out, turn, up) => { const x = l.x + Math.cos(l.a + turn) * out, z = l.z + Math.sin(l.a + turn) * out; return V(x, Math.max(l.y + up, H(x, z) + .8), z); };
+  // where the camera stands at each stop, and what it looks at
+  const top = peak.clone().add(V(0, -2.4, 0)), stop = [[at(.95, 31, 6.4), top.clone().add(V(0, .6, 0))], [at(.72, 24, 8.2), top], [at(.45, 19, 8.6), top.clone().add(V(0, .5, 0))], ...LEDGE.map((l) => [side(l, 6.4, .5, 1.5), V(l.x * .86, l.y + 1.0, l.z * .86)]), [at(3.0, 19, 9.5), top.clone().add(V(0, 1.6, 0))], [at(3.45, 15.5, 11), top.clone().add(V(0, 1.6, 0))], [at(3.95, 12, peak.y - 1.6), peak.clone().add(V(0, -1, 0))], [at(4.5, 8.4, peak.y + .4), peak.clone().add(V(0, -.5, 0))], [at(5.1, 5.6, peak.y + .7), peak.clone().add(V(0, 1.0, 0))]];
+  // ---- the devices, met on the way
+  const navy = new THREE.MeshLambertMaterial({ color: 0x1b2850 }), pale = new THREE.MeshLambertMaterial({ color: 0xf6f8ff }), blue = new THREE.MeshLambertMaterial({ color: 0x3f63ff }), key = new THREE.DirectionalLight(0xffffff, 2.4), amb = new THREE.HemisphereLight(0xffffff, 0x8899cc, 1.5); key.position.copy(sun); scene.add(key, amb);
+  const paint = { jet: (p) => /canopy|windscreen|radome|nozzle|engine/.test(p) ? navy : pale, drone: (p) => /prop/.test(p) ? blue : /battery/.test(p) ? pale : navy, radio: (p) => /array|gasket|port|handle/.test(p) ? navy : pale, car: (p) => /harness|cable|sbc|can|termin/.test(p) ? blue : /body|tailgate|ecu|battery/.test(p) ? pale : navy, speaker: (p) => /cabinet|grille|knob|screws/.test(p) ? pale : navy, mark: (p) => p === 'plinth' ? pale : navy }, M = {};
+  await Promise.all(['jet', 'drone', 'radio', 'car', 'speaker', 'mark'].map(async (id) => { const d = await load(id); d.parts.forEach((p) => { p.mesh.material = paint[id](p.name); }); const g = new THREE.Group(); g.add(d.group); scene.add(g); d.g = g; d.low = new THREE.Box3().setFromObject(d.group).min.y; M[id] = d; }));
+  const face = (g, i, turn) => { g.rotation.y = Math.atan2(stop[i][0].x - g.position.x, stop[i][0].z - g.position.z) + turn; };
+  const ahead = (i, f, rt, up) => { const [c, l] = stop[i], d = l.clone().sub(c).normalize(), s = d.clone().cross(V(0, 1, 0)).normalize(), k = Math.min(1, cam.aspect / 1.3); return c.clone().addScaledVector(d, f).addScaledVector(s, rt * k).add(V(0, up, 0)); };
+  const put = () => { M.jet.g.position.copy(ahead(1, 7, 1.7, .35)); M.jet.g.scale.setScalar(1.55); M.drone.g.position.copy(ahead(2, 5.6, 1.3, .3)); M.drone.g.scale.setScalar(1.0); [['radio', 0, .5, 1.25], ['car', 1, -.75, 1.35], ['speaker', 2, -.25, 1.05]].forEach(([id, k, turn, s]) => { const l = LEDGE[k]; M[id].g.scale.setScalar(s); M[id].g.position.set(l.x, H(l.x, l.z) - M[id].low * s - .04, l.z); face(M[id].g, k + 3, turn); }); M.mark.g.scale.setScalar(.8); M.mark.g.position.copy(peak).add(V(0, -M.mark.low * .8 - .12, 0)); face(M.mark.g, 10, .15); };
+  const size = () => { r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 58 : 38; if (cam.aspect > 1) cam.setViewOffset(innerWidth, innerHeight, -innerWidth * .13, 0, innerWidth, innerHeight); else cam.clearViewOffset(); cam.updateProjectionMatrix(); put(); }; size(); addEventListener('resize', size);
+  const cu = [0, 1].map((k) => new THREE.CatmullRomCurve3(stop.map((s) => s[k]), false, 'centripetal')), T = (f) => { const k = Math.min(n - 1.0001, Math.max(0, f)); return k / (n - 1); }, eye = V(0, 0, 0), look = V(0, 0, 0), ink = new THREE.Color(); let f = null, mx = 0, my = 0, tx = 0, ty = 0, cur = 0, last = 0;
+  addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
+  const ez = (t) => t * t * (3 - 2 * t);
+  r.setAnimationLoop((t) => { const dt = Math.min(.05, (t - last) / 1000); last = t; const want = (() => { let y = scrollY, i = 0; while (i < n - 1 && y >= secs[i].offsetHeight) y -= secs[i++].offsetHeight; return i + Math.min(.999, y / secs[i].offsetHeight) * (i < n - 1 ? 1 : 0); })();
+    if (f === null || P.still || P.query.has('at')) f = want; else f += (want - f) * (1 - Math.exp(-dt * 2.6)); const i = Math.round(want); if (i !== cur) mark(cur = i);
+    const s = Math.floor(f) + ez(f % 1); cu[0].getPoint(T(s), eye); cu[1].getPoint(T(s), look); mx += (tx - mx) * .04; my += (ty - my) * .04; eye.y = Math.max(eye.y, H(eye.x, eye.z) + .75); cam.position.copy(eye); cam.lookAt(look); if (!P.still) { cam.rotateY(-mx * .09); cam.rotateX(-my * .06); } cam.updateMatrixWorld();
+    if (cam.aspect < 1) cam.setViewOffset(innerWidth, innerHeight, 0, innerHeight * (-.1 + .3 * Math.min(1, s)), innerWidth, innerHeight);
+    const a = DAY[Math.floor(s)], b = DAY[Math.min(n - 1, Math.floor(s) + 1)], k = s % 1; U.fogCol.value.lerpColors(a.fog, b.fog, k); U.topCol.value.lerpColors(a.top, b.top, k); U.sunCol.value.lerpColors(a.sun, b.sun, k); U.skyCol.value.lerpColors(a.sky, b.sky, k); U.night.value = a.night + (b.night - a.night) * k; U.now.value = t / 1000; ink.lerpColors(a.ink, b.ink, k); document.body.style.color = `#${ink.getHexString()}`; document.body.style.setProperty('--veil', `#${(s > 5.5 ? U.topCol : U.fogCol).value.getHexString()}`); document.body.classList.toggle('late', s > 5.5);
+    key.color.copy(U.sunCol.value); amb.color.copy(U.skyCol.value).lerp(pale.color, .45); amb.intensity = 1.9 - U.night.value * .9; key.intensity = 2.5 - U.night.value * 1.2; sky.position.copy(cam.position);
+    const w = P.still ? 0 : t / 1000; M.jet.g.rotation.set(.34 + Math.sin(w * .7) * .03, -.62 + stopYaw(1), .1 + Math.sin(w * .9) * .05, 'YXZ'); M.jet.g.position.copy(ahead(1, 7.6, .9 + (s - 1) * 5.5, .35 + Math.sin(w) * .06 + (s - 1) * 1.2)); M.drone.g.position.copy(ahead(2, 5.8, .75 + Math.sin(w * .8) * .08, .3 + Math.sin(w * 1.3) * .07)); M.drone.g.rotation.set(.62 + Math.sin(w * .8) * .05, stopYaw(2) - .6, 0, 'YXZ'); M.drone.parts.forEach((p) => { if (p.name.startsWith('prop_f') || p.name.startsWith('prop_r')) { p.mesh.position.set(0, 0, 0); const q = w * 26 * (/fl|rr/.test(p.name) ? 1 : -1); p.mesh.rotation.y = q; const c = Math.cos(q), z = Math.sin(q); p.mesh.position.set(p.mid.x - (c * p.mid.x + z * p.mid.z), 0, p.mid.z - (-z * p.mid.x + c * p.mid.z)); } });
+    M.jet.g.visible = s > .25 && s < 2; M.drone.g.visible = s > 1.3 && s < 3; ['radio', 'car', 'speaker'].forEach((id, k) => { M[id].g.visible = Math.abs(s - 3 - k) < .95; }); r.render(scene, cam); window.READY = 1; });
+  function stopYaw(i) { const [c, l] = stop[i]; return Math.atan2(c.x - l.x, c.z - l.z); }
+})();
+</script>
+</body>
+</html>

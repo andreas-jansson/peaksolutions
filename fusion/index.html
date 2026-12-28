@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, ink and swarm</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* The board: ten covers, large. */
+:root { --ink: #111216; --soft: #60636e; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; } body { font: 400 17px/1.5 Geologica, system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; } a { color: inherit; } :focus-visible { outline: 3px solid #1f47ff; outline-offset: 5px; border-radius: 6px; }
+header { padding: clamp(36px, 4.6vw, 70px) clamp(20px, 3.4vw, 52px) clamp(28px, 3vw, 44px); display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px 60px; align-items: end; } h1 { font-size: clamp(40px, 5.4vw, 86px); font-weight: 500; letter-spacing: -.05em; line-height: .98; } h1 em { font-style: normal; background: linear-gradient(100deg, #0a9ec7, #1f47ff 34%, #7d24fa 66%, #ff338f); -webkit-background-clip: text; background-clip: text; color: transparent; } header p { color: var(--soft); max-width: 35em; }
+main { padding: 0 clamp(20px, 3.4vw, 52px) 90px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(34px, 3.6vw, 58px) clamp(18px, 2vw, 30px); }
+article a { text-decoration: none; display: block; } .pic { position: relative; aspect-ratio: 1.6; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(17, 18, 22, .14); } .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s; } .pic img + img { opacity: 0; } a:hover .pic img + img, a:focus-visible .pic img + img { opacity: 1; } a:hover .pic { box-shadow: 0 0 0 2px var(--ink); }
+h2 { font-size: 27px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; margin: 18px 0 6px; display: flex; gap: 12px; } h2 span { color: #9a9daa; font-weight: 400; } article p { color: var(--soft); max-width: 40em; } article p + p { margin-top: 5px; color: var(--ink); font-size: 15px; }
+footer { padding: 26px clamp(20px, 3.4vw, 52px) 50px; color: var(--soft); font-size: 14px; border-top: 1px solid #e4e5ea; }
+@media (max-width: 800px) { header, main { grid-template-columns: 1fr; } } @media (prefers-reduced-motion: reduce) { .pic img { transition: none; } }
+</style>
+</head>
+<body>
+<header><h1>Ink and <em>swarm</em></h1><p>The line drawing of the current site and the coloured swarm, made into one thing. The drawing is the hardware, the swarm is the software; each design has its own rule for how one becomes the other. They are about movement, so open them: the pictures only show a moment.</p></header>
+<main id="m"></main>
+<footer>Before this: <a href="../styles/index.html">ten styles</a> and the <a href="../blueprint.html">current page</a>.</footer>
+<script>
+document.getElementById('m').innerHTML = [
+  ['01-condense', 'Condense', 'The swarm condenses into the drawing behind a ragged front that crosses the device, and evaporates again on the way to the next.', 'Scroll; each step plays by itself.'],
+  ['02-loupe', 'Loupe', 'Everything is swarm until you hold a glass over it. Inside the ring the same device is an exact drawing, and the part under it is named.', 'Move the glass, scroll to resize it. The page itself never scrolls.'],
+  ['03-hold', 'Hold', 'You supply the energy. The swarm winds in round your pointer, the parts fly together and turn to ink, and the headline grows heavier as it charges.', 'Press and hold. Let go too soon and it falls apart.'],
+  ['04-power-on', 'Power on', 'Off, the software lies in a pool under a black drawing. On, it climbs in and does what that device does: a beat, downwash, a radar sweep, a radio wave, a camera view.', 'Flip the switch.'],
+  ['05-letters', 'Letters', 'The word becomes the thing. The swarm spells RADAR across the window, then the same points fly into place and set as the jet.', 'Scroll; the button turns it back into the word.'],
+  ['06-comet', 'Comet', 'The swarm is a comet and the comet is the pen: it underlines each heading, then draws each device line by line.', 'Ordinary scrolling. When it has nothing to draw, it follows your pointer.'],
+  ['07-fly-through', 'Fly-through', 'One unbroken flight. A device is a coloured cloud in the distance, turns to ink as you reach it, and comes apart round you as you fly through the middle.', 'Scroll to fly, forwards or back.'],
+  ['08-tide', 'Tide', 'The swarm is a sea. You travel along the shore, and each device rises out of the water: colour where it is wet, ink where it stands clear.', 'Scroll to travel sideways.'],
+  ['09-both-sides', 'Both sides', 'Hardware in black on white, software as light on black, one device across both. Everything on the page changes sides with the line.', 'Drag the line.'],
+  ['10-constellation', 'Constellation', 'The whole site is one galaxy. Fly to a cluster and it settles into an exact drawing; pull back and it is starlight again.', 'Click a name, or drag and scroll.'],
+].map(([s, n, a, b], i) => `<article><a href="${s}/index.html"><div class="pic"><img src="covers/${s.slice(0, 2)}-a.jpg" alt="${n}"><img src="covers/${s.slice(0, 2)}-b.jpg" alt=""></div><h2><span>${i + 1}</span>${n}</h2><p>${a}</p><p>${b}</p></a></article>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, ten styles</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* The board: ten covers, large, and as little as possible round them. */
+:root { --ink: #111216; --soft: #60636e; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; } body { font: 400 17px/1.5 Geologica, system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; } a { color: inherit; } :focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; border-radius: 6px; }
+header { padding: clamp(40px, 5vw, 76px) clamp(20px, 3.4vw, 52px) clamp(30px, 3vw, 46px); display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px 60px; align-items: end; } h1 { font-size: clamp(38px, 5vw, 78px); font-weight: 500; letter-spacing: -.045em; line-height: 1; text-wrap: balance; } header p { color: var(--soft); max-width: 34em; }
+main { padding: 0 clamp(20px, 3.4vw, 52px) 90px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(34px, 3.6vw, 58px) clamp(18px, 2vw, 30px); }
+article a { text-decoration: none; display: block; } .pic { position: relative; aspect-ratio: 1.6; border-radius: 16px; overflow: hidden; background: #eee; box-shadow: 0 0 0 1px rgba(17, 18, 22, .08); } .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s, transform .9s cubic-bezier(.2, .7, .2, 1); } .pic img + img { opacity: 0; } a:hover .pic img + img, a:focus-visible .pic img + img { opacity: 1; } a:hover .pic img { transform: scale(1.02); }
+h2 { font-size: 27px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; margin: 18px 0 6px; display: flex; gap: 12px; align-items: baseline; } h2 span { color: #9a9daa; font-weight: 400; } article p { color: var(--soft); max-width: 38em; } article p + p { margin-top: 5px; color: var(--ink); font-size: 15px; }
+footer { padding: 26px clamp(20px, 3.4vw, 52px) 50px; color: var(--soft); font-size: 14px; border-top: 1px solid #e4e5ea; }
+@media (max-width: 800px) { header, main { grid-template-columns: 1fr; } } @media (prefers-reduced-motion: reduce) { .pic img { transition: none; } }
+</style>
+</head>
+<body>
+<header><h1>Ten styles for Peak Solutions</h1><p>Ten separate looks, each a working page with the whole site in it. Point at a picture for a second view, click to open. Inside a design, the small bar at the bottom goes to the next one and back here.</p></header>
+<main id="m"></main>
+<footer>The earlier boards are still here: <a href="../designs/index.html">twenty layouts</a> and <a href="../mockups/index.html">twenty options</a> on the <a href="../blueprint.html">current page</a>.</footer>
+<script>
+document.getElementById('m').innerHTML = [
+  ['01-blackout', 'Blackout', 'Dark machined metal. Photoreal parts fly together out of black, like a hardware launch page.', 'Each film plays by itself when you reach it.'],
+  ['02-flat-lay', 'Flat lay', 'A blue table seen from above, every part laid out in order. The rest of the site is laid out on the same table.', 'Press and the parts slide together. Point at one to see its name.'],
+  ['03-x-ray', 'X-ray', 'Glowing radiographs you can see right into, then the services as films on a bright light box.', 'The pointer moves the scan; dragging turns the device.'],
+  ['04-swarm', 'Swarm', 'White, with thousands of coloured points as the only picture. They become each device, each service, then the logo.', 'One scroll, one shape. The points part round the pointer.'],
+  ['05-press', 'Press', 'Two-ink posters, blue and pink, with huge type and the devices printed live in halftone.', 'Scroll: the parts come together as each poster arrives.'],
+  ['06-see-through', 'See-through', 'Closed white products with a lens that turns the shell to tinted clear plastic. The sections are cut from the same plastic.', 'Move the lens, or press to clear the whole shell.'],
+  ['07-five-colours', 'Five colours', 'The whole site is one row of stripes, a colour for each device.', 'Open a stripe and it fills the window. Nothing scrolls.'],
+  ['08-ascent', 'Ascent', 'The name taken literally: the page is a mountain, climbed from pink dawn to northern lights.', 'Scrolling flies you up; you meet a device at each stop.'],
+  ['09-close-up', 'Close-up', 'A photography magazine: macro pictures of the hardware, a big masthead, serif headlines and columns.', 'Ordinary scrolling, made for reading.'],
+  ['10-small-world', 'Small world', 'A miniature world of islands joined by cables, with each device at home on its own.', 'Fly from island to island, or drag and zoom the map.'],
+].map(([s, n, a, b], i) => `<article><a href="${s}/index.html"><div class="pic"><img src="covers/${s.slice(0, 2)}-a.jpg" alt="${n}"><img src="covers/${s.slice(0, 2)}-b.jpg" alt=""></div><h2><span>${i + 1}</span>${n}</h2><p>${a}</p><p>${b}</p></a></article>`).join('');
+</script>
+</body>
+</html>

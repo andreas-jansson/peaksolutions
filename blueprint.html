@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions — Embedded software for hardware that has to work</title>
+<meta name="description" content="Peak Solutions is a one-person embedded software consultancy: C/C++, hardware verification, embedded Linux and RTOS, from fighter-jet radar to 5G base stations.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- Design trials: ?try=1,6,15 in the address switches on numbered options from mockups/index.html
+     (css/lab.css, js/lab.js), and ?lab shows the panel of switches. Without them none of this does anything. -->
+<script>
+  (function () {
+    var t = (new URLSearchParams(location.search).get('try') || '').split(',').map(Number).filter(Boolean);
+    window.PS_TRY = new Set(t);
+    t.forEach(function (n) { document.documentElement.classList.add('try-' + n); });
+    if (window.PS_TRY.has(2)) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap';
+      document.head.appendChild(l);
+    }
+  })();
+</script>
+<link rel="stylesheet" href="css/lab.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Peak Solutions, back to top">
+      <svg viewBox="0 0 240 210" width="28" height="25" aria-hidden="true"><path d="M100.8 0H139.2L162.24 48H128.96L120 29.33L111.04 48H77.76Z"/><path d="M71.52 61H104.8L33.28 210H0Z"/><path d="M135.2 61H168.48L240 210H206.72Z"/></svg>
+      <span>PEAK SOLUTIONS</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#experience">Track record</a>
+      <a href="#lab">Lab</a>
+      <a class="btn btn-solid btn-sm" href="#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ ASSEMBLY: scroll-driven blueprint sequence ============ -->
+<section class="assembly" id="top" aria-label="Introduction">
+  <div class="stage-wrap">
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <!-- Parallax background: distant blueprint drawings -->
+    <div class="layer" data-depth="0.12" aria-hidden="true">
+      <svg viewBox="0 0 1440 2200" preserveAspectRatio="xMidYMin slice">
+        <g class="bp far">
+          <circle cx="1180" cy="330" r="120"/><circle cx="1180" cy="330" r="220"/><circle cx="1180" cy="330" r="320"/><circle cx="1180" cy="330" r="420"/>
+          <path d="M1180 330 L1470 120 M760 330 H1600 M1180 -90 V750"/>
+          <path d="M170 760 V1560 M250 760 V1560 M170 800 L250 860 L170 920 L250 980 L170 1040 L250 1100 L170 1160 L250 1220 L170 1280 L250 1340 L170 1400 L250 1460 L170 1520"/>
+          <rect x="120" y="700" width="36" height="120" rx="4"/><rect x="264" y="700" width="36" height="120" rx="4"/><path d="M156 760 H170 M250 760 H264 M150 1560 H270"/>
+          <path d="M1060 1700 A230 230 0 0 1 1400 1480 M1060 1700 L1250 1560 M1400 1480 L1250 1560 M1250 1560 L1330 1650 M1200 1720 V1900 M1130 1900 H1270"/>
+        </g>
+      </svg>
+    </div>
+    <div class="layer" data-depth="0.3" aria-hidden="true">
+      <svg viewBox="0 0 1440 2200" preserveAspectRatio="xMidYMin slice">
+        <g class="bp mid">
+          <circle cx="190" cy="200" r="44"/><circle cx="350" cy="200" r="44"/><circle cx="190" cy="360" r="44"/><circle cx="350" cy="360" r="44"/>
+          <path d="M190 200 L350 360 M350 200 L190 360"/><rect x="240" y="250" width="60" height="60" rx="8"/>
+          <rect x="1200" y="1060" width="140" height="140" rx="6"/><rect x="1225" y="1085" width="90" height="90"/>
+          <path d="M1215 1060 V1040 M1240 1060 V1040 M1265 1060 V1040 M1290 1060 V1040 M1315 1060 V1040 M1215 1200 V1220 M1240 1200 V1220 M1265 1200 V1220 M1290 1200 V1220 M1315 1200 V1220 M1200 1075 H1180 M1200 1100 H1180 M1200 1125 H1180 M1200 1150 H1180 M1200 1175 H1180 M1340 1075 H1360 M1340 1100 H1360 M1340 1125 H1360 M1340 1150 H1360 M1340 1175 H1360"/>
+          <rect x="250" y="1800" width="70" height="90" rx="6"/><rect x="40" y="1815" width="190" height="60"/><rect x="340" y="1815" width="190" height="60"/>
+          <path d="M87 1815 V1875 M135 1815 V1875 M183 1815 V1875 M387 1815 V1875 M435 1815 V1875 M483 1815 V1875 M230 1845 H250 M320 1845 H340 M285 1800 V1770 M270 1770 H300"/>
+        </g>
+      </svg>
+    </div>
+    <div class="layer" data-depth="0.55" aria-hidden="true">
+      <svg viewBox="0 0 1440 2200" preserveAspectRatio="xMidYMin slice">
+        <g class="bp near">
+          <path d="M1290 700 m-10 0 h20 m-10 -10 v20 M120 560 m-10 0 h20 m-10 -10 v20 M700 1400 m-10 0 h20 m-10 -10 v20 M1360 1500 m-10 0 h20 m-10 -10 v20 M420 1180 m-10 0 h20 m-10 -10 v20"/>
+          <circle cx="1310" cy="900" r="16"/>
+          <path d="M1310 884 C1300 820 1330 780 1352 770 C1350 820 1334 860 1310 884 Z M1324 912 C1380 940 1400 990 1396 1012 C1352 990 1330 950 1324 912 Z M1296 912 C1250 950 1206 960 1186 952 C1214 920 1254 906 1296 912 Z"/>
+          <path d="M60 1300 Q100 1240 140 1300 T220 1300 T300 1300 T380 1300"/>
+          <path d="M1020 1000 H1360 M1020 990 V1010 M1360 990 V1010"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- The assembling blueprint: 2D fallback built by js/main.js; js/stage3d.js swaps in the 3D models -->
+    <svg id="stage" class="stage" viewBox="0 0 1000 700" aria-hidden="true"></svg>
+
+    <div class="captions">
+      <div class="cap cap-hero" data-cap="hero">
+        <p class="eyebrow">EMBEDDED SOFTWARE · VERIFICATION · BRING-UP</p>
+        <h1>Software for hardware that has to work.</h1>
+        <p class="lede">Embedded C/C++, bring-up and verification, from fighter-jet radar to 5G base stations. One engineer, start to finish.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#contact">Start a project</a>
+          <a class="btn btn-line" href="#experience">See the track record</a>
+        </div>
+        <p class="scroll-hint"><span aria-hidden="true">↓</span> Scroll to assemble</p>
+      </div>
+
+      <!-- One block for each device (data-cap is its id in js/main.js). The rows of
+           a block come on one by one while the device is built: data-at is how far
+           the build has to have got, from 0 to 1. -->
+      <div class="cap cap-device" data-cap="jet">
+        <p class="eyebrow">FORM 01 · FIGHTER-JET RADAR</p>
+        <h2>Fighter-jet radar systems.</h2>
+        <p class="lede">A real-time application for hardware verification of a new radar SBC.</p>
+        <ul class="tech">
+          <li data-at="0.26"><b>C++</b><span>the application, and an uplift to a newer C++ version</span></li>
+          <li data-at="0.40"><b>VxWorks</b><span>the real-time operating system under it</span></li>
+          <li data-at="0.54"><b>HAL · OS</b><span>large parts uplifted</span></li>
+          <li data-at="0.70"><b>RADAR SBC</b><span>the new single-board computer being verified</span></li>
+        </ul>
+        <p class="meta">SAAB via NEXER · 2022 — 2024</p>
+      </div>
+
+      <div class="cap cap-device" data-cap="drone">
+        <p class="eyebrow">FORM 02 · FPV DRONE</p>
+        <h2>A flight controller on an ESP32.</h2>
+        <p class="lede">An FPV quadcopter flown by its own firmware: one ESP32 reads the sensors, runs the control loop and drives the four motors.</p>
+        <ul class="tech">
+          <li data-at="0.38"><b>ESP32</b><span>the flight controller</span></li>
+          <li data-at="0.45"><b>IMU</b><span>gyro and accelerometer</span></li>
+          <li data-at="0.52"><b>CONTROL LOOP</b><span>stabilisation, in real time</span></li>
+          <li data-at="0.58"><b>MOTORS × 4</b><span>speed control</span></li>
+          <li data-at="0.68"><b>FPV · RADIO</b><span>camera, video and control link</span></li>
+        </ul>
+        <p class="meta">THE LAB · BUILT AFTER HOURS</p>
+      </div>
+
+      <div class="cap cap-device" data-cap="radio">
+        <p class="eyebrow">FORM 03 · 5G RADIO</p>
+        <h2>5G radio hardware.</h2>
+        <p class="lede">Low-level C/C++ for base-station radios, down at the links between the chips.</p>
+        <ul class="tech">
+          <li data-at="0.10"><b>ASIC</b><span>diagnostics, and test software ported to a new SoC</span></li>
+          <li data-at="0.18"><b>SERDES</b><span>link bring-up and verification</span></li>
+          <li data-at="0.26"><b>PCIe · CPRI · ETHERNET</b><span>interface diagnostics</span></li>
+          <li data-at="0.34"><b>I2C</b><span>a new driver for a secondary SoC</span></li>
+        </ul>
+        <p class="meta">ERICSSON via AFRY · 2024 — 2026</p>
+      </div>
+
+      <div class="cap cap-device" data-cap="car">
+        <p class="eyebrow">FORM 04 · CAR PARKING CAMERA</p>
+        <h2>A parking camera on the car&rsquo;s CAN bus.</h2>
+        <p class="lede">A Raspberry Pi 4 on the car&rsquo;s own network, with a camera at the back.</p>
+        <ul class="tech">
+          <li data-at="0.40"><b>CAN BUS</b><span>the network between the car&rsquo;s control units</span></li>
+          <li data-at="0.80"><b>V4L2</b><span>camera capture</span></li>
+          <li data-at="0.88"><b>RASPBERRY PI 4</b><span>the computer behind the camera</span></li>
+          <li data-at="0.94"><b>YOCTO</b><span>a Linux image built for the job</span></li>
+        </ul>
+        <p class="meta">THE LAB · BUILT AFTER HOURS</p>
+      </div>
+
+      <div class="cap cap-device" data-cap="speaker">
+        <p class="eyebrow">FORM 05 · BLUETOOTH SPEAKER</p>
+        <h2>Turn up the bass.</h2>
+        <p class="lede">A Bluetooth speaker built round an ESP32: the radio, the audio path and the amplifier in one home-made box.</p>
+        <ul class="tech">
+          <li data-at="0.32"><b>ESP32</b><span>Bluetooth and control</span></li>
+          <li data-at="0.36"><b>AUDIO</b><span>from the radio to the amplifier</span></li>
+          <li data-at="0.40"><b>AMPLIFIER</b><span>drives the drivers</span></li>
+          <li data-at="0.78"><b>BASS</b><span>a woofer with room to move</span></li>
+        </ul>
+        <p class="meta">THE LAB · BUILT AFTER HOURS</p>
+      </div>
+
+      <div class="cap" data-cap="mark">
+        <p class="eyebrow">FORM 06 · PEAK SOLUTIONS</p>
+        <svg class="cap-wordmark" viewBox="0 0 930 310" role="img" aria-label="Peak Solutions"><path fill-rule="evenodd" d="M0 0H127.5A67.5 67.5 0 0 1 127.5 135H30V210H0Z M30 30V105H127.5A37.5 37.5 0 0 0 127.5 30Z"/><path d="M250 0H440V30H280V90H425L395 120H280V180H440V210H250Z"/><path d="M565.8 0H604.2L627.24 48H593.96L585 29.33L576.04 48H542.76Z"/><path d="M536.52 61H569.8L498.28 210H465Z"/><path d="M600.2 61H633.48L705 210H671.72Z"/><path d="M730 0H760V98.74L882.25 0H930L800 105L930 210H882.25L760 111.26V210H730Z"/><rect x="0" y="288" width="120" height="4"/><rect x="810" y="288" width="120" height="4"/><text x="484" y="310" text-anchor="middle">SOLUTIONS</text></svg>
+        <p class="lede">One engineer. Start to finish. You work directly with the person who writes the code and debugs the board.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#contact">Start a project</a>
+          <a class="btn btn-line" href="#services">Services</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="hud hud-tl" aria-hidden="true">FORM <span id="hud-n">00</span> / <span id="hud-of">06</span> — <span id="hud-name">EXPLODED VIEW</span><i id="hud-state"></i></p>
+    <p class="hud hud-br" aria-hidden="true">ASSEMBLY <span id="hud-pct">000</span>%</p>
+
+    <!-- Chapter buttons: js/main.js fills these in, one for each device -->
+    <nav class="chapters" aria-label="Chapters"></nav>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">01 — SERVICES</p>
+        <h2 class="h2">Four disciplines. One engineer.</h2>
+      </div>
+      <p class="sec-lede">Low-level software where timing, hardware and reliability matter more than frameworks.</p>
+    </div>
+    <div class="services">
+      <article class="svc">
+        <svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="16" width="32" height="32"/><rect x="24" y="24" width="16" height="16"/><path d="M24 6V16M32 6V16M40 6V16M24 48V58M32 48V58M40 48V58M6 24H16M6 32H16M6 40H16M48 24H58M48 32H58M48 40H58"/></svg>
+        <span class="num">/01</span>
+        <h3>Embedded C/C++</h3>
+        <p>Real-time applications and drivers for SoCs and single-board computers.</p>
+        <ul><li>Real-time applications</li><li>HALs and BSP work</li><li>I2C and peripheral drivers</li></ul>
+      </article>
+      <article class="svc">
+        <svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="10" width="56" height="44"/><path d="M10 38H20L24 20L30 46L36 26L40 38H54"/></svg>
+        <span class="num">/02</span>
+        <h3>Hardware verification</h3>
+        <p>Bring-up, stress testing and fault diagnostics on new silicon and boards.</p>
+        <ul><li>ASIC and SoC test software</li><li>PCIe, CPRI, Ethernet</li><li>SERDES link init</li></ul>
+      </article>
+      <article class="svc">
+        <svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="8" width="56" height="48"/><path d="M4 20H60M14 30L22 37L14 44M28 44H42"/></svg>
+        <span class="num">/03</span>
+        <h3>Embedded Linux &amp; RTOS</h3>
+        <p>Builds, boot and platform ports for Linux and real-time systems.</p>
+        <ul><li>Yocto images</li><li>VxWorks and U-Boot</li><li>Porting to new SoCs</li></ul>
+      </article>
+      <article class="svc">
+        <svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="12" r="6"/><circle cx="12" cy="50" r="6"/><circle cx="52" cy="50" r="6"/><path d="M29 17L15 45M35 17L49 45M18 50H46"/></svg>
+        <span class="num">/04</span>
+        <h3>Networks</h3>
+        <p>Troubleshooting and procedures for enterprise networks.</p>
+        <ul><li>Layer 2/3 and routing</li><li>Cisco, Juniper, H3C</li><li>DHCP, DNS, VoIP, IPTV</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section section-soft" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">02 — PROCESS</p>
+        <h2 class="h2">From scope to hand-over.</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><span class="step-n">01</span><h3>Scope</h3><p>We go through the hardware, the constraints and what “done” means.</p></li>
+      <li><span class="step-n">02</span><h3>Build</h3><p>Software written in small, testable steps, on your hardware.</p></li>
+      <li><span class="step-n">03</span><h3>Verify</h3><p>Stress tests and diagnostics until it holds up in production.</p></li>
+      <li><span class="step-n">04</span><h3>Hand over</h3><p>Documented code your team can own and keep running.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section" id="experience">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">03 — TRACK RECORD</p>
+      <h2 class="h2">Assignments that had to work.</h2>
+      <p class="sec-lede">Through Afry and Nexer, before going independent.</p>
+    </div>
+    <ol class="timeline">
+      <li><span class="when">2024 — 2026 · ERICSSON via AFRY</span><h3>5G radio SERDES verification</h3><p>Low-level C/C++ for base-station radio hardware: diagnostics of ASICs, PCIe, CPRI, Ethernet and sensors. Ported ASIC test software to a new SoC; new I2C driver for a secondary SoC.</p></li>
+      <li><span class="when">2022 — 2024 · SAAB via NEXER</span><h3>Fighter-jet radar systems</h3><p>Real-time application for hardware verification of a new radar SBC, on C++ and VxWorks. Uplifted large parts of the HAL, OS and C++ version.</p></li>
+      <li><span class="when">2013 — 2019 · OWNIT</span><h3>Network technician &amp; enterprise support</h3><p>Second line and NOC for enterprise networks. Built the troubleshooting procedures for a new IPTV platform and trained new team members.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section class="section section-soft" id="lab">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">04 — THE LAB</p>
+        <h2 class="h2">Built after hours.</h2>
+      </div>
+    </div>
+    <div class="lab">
+      <article><span class="tag">ESP32</span><h3>FPV drone</h3><p>Flight controller on an ESP32.</p></article>
+      <article><span class="tag">YOCTO · CAN</span><h3>Car parking camera</h3><p>Raspberry Pi 4 with V4L2, over CAN bus.</p></article>
+      <article><span class="tag">ESP32</span><h3>Bluetooth speaker</h3><p>Turn up the bass.</p></article>
+      <article><span class="tag">RADIO LINK</span><h3>Electric skateboard</h3><p>Controller and receiver, 40+ km/h.</p></article>
+      <article><span class="tag">SCB DATA</span><h3>Områdeskollen</h3><p>Compare Swedish neighbourhoods on a map.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="wrap split">
+    <div class="contact-copy">
+      <p class="eyebrow">05 — CONTACT</p>
+      <h2 class="h2 h2-xl">Got hardware that has to work?</h2>
+      <p class="sec-lede">Tell me about the project.</p>
+      <ul class="links">
+        <li><a id="mail-link" href="mailto:andreas.jansson@peaksolutions.com"><span>andreas.jansson@peaksolutions.com</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/andreas-jansson-1b14b6163/"><span>LinkedIn</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/andreas-jansson"><span>GitHub</span><span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+    <form class="form" id="contact-form">
+      <div class="field"><label for="cf-name">NAME</label><input id="cf-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="cf-email">EMAIL</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="cf-msg">WHAT HAS TO WORK?</label><textarea id="cf-msg" name="message" rows="5" required></textarea></div>
+      <button class="btn btn-solid" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <svg class="footer-mark" viewBox="0 0 930 310" role="img" aria-label="Peak Solutions"><path fill-rule="evenodd" d="M0 0H127.5A67.5 67.5 0 0 1 127.5 135H30V210H0Z M30 30V105H127.5A37.5 37.5 0 0 0 127.5 30Z"/><path d="M250 0H440V30H280V90H425L395 120H280V180H440V210H250Z"/><path d="M565.8 0H604.2L627.24 48H593.96L585 29.33L576.04 48H542.76Z"/><path d="M536.52 61H569.8L498.28 210H465Z"/><path d="M600.2 61H633.48L705 210H671.72Z"/><path d="M730 0H760V98.74L882.25 0H930L800 105L930 210H882.25L760 111.26V210H730Z"/><rect x="0" y="288" width="120" height="4"/><rect x="810" y="288" width="120" height="4"/><text x="484" y="310" text-anchor="middle">SOLUTIONS</text></svg>
+    <div class="footer-meta">
+      <span>PEAK SOLUTIONS AB · ORG.NR 559575-8383</span>
+      <span>POSTILJONSVÄGEN 31, 122 47 ENSKEDE, SWEDEN · © <span id="year">2026</span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- The models, one file per device, generated by tools/build-models.sh -->
+<script src="js/models/jet.js"></script>
+<script src="js/models/drone.js"></script>
+<script src="js/models/radio.js"></script>
+<script src="js/models/car.js"></script>
+<script src="js/models/speaker.js"></script>
+<script src="js/models/mark.js"></script>
+<script src="js/main.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/stage3d.js"></script>
+</body>
+</html>

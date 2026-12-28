@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, porcelain</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Porcelain. A studio shot: white glaze, dark chrome, one lamp, a soft shadow. The software glows out of the joints. */
+body { font: 400 16px/1.5 Figtree, system-ui, sans-serif; } h1, h2 { font-weight: 500; letter-spacing: -.035em; line-height: 1.02; } b, h3 { font-weight: 600; }
+.brand { font-weight: 600; letter-spacing: -.02em; } .top nav { font-size: 14.5px; font-weight: 500; } .top nav a[aria-current] { color: #1f47ff; } .top .go { padding: 10px 18px; border-radius: 99px; background: var(--ink); color: #fff !important; }
+.route { left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 7px; padding: 9px 12px; border-radius: 99px; background: rgba(255,255,255,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); } .route a { position: relative; display: block; padding: 6px 0; } .route i { display: block; width: 8px; height: 8px; border-radius: 9px; background: #c5c8d2; transition: width .5s cubic-bezier(.3,.8,.2,1), background .3s; } .route a[aria-current] i { width: 34px; background: var(--run); } .route span { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none; white-space: nowrap; transition: opacity .2s; } .route a:hover span, .route a:focus-visible span { opacity: 1; }
+.tag { font-size: 14px; } .tag b { display: block; transform: translate(-50%, -46px); padding: 7px 13px; border-radius: 99px; background: rgba(255,255,255,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 6px 24px rgba(20,24,50,.14), 0 0 0 1px rgba(20,24,50,.06); }
+/* devices: words above, facts along the foot, the object between them */
+section { display: grid; grid-template-rows: auto auto auto 1fr auto; justify-items: center; text-align: center; padding: clamp(84px, 12vh, 124px) var(--side) 84px; } h2 { font-size: clamp(34px, 4.1vw, 66px); max-width: 15em; } .who { font-size: 15px; margin-bottom: 10px; } .who b::after { content: "·"; margin: 0 8px; color: #a9adba; } .lede { max-width: 35em; margin-top: 12px; font-size: clamp(16px, 1.2vw, 19px); }
+.device .rows { grid-row: 5; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 28px; width: min(100%, 1180px); text-align: left; font-size: 14.5px; line-height: 1.4; } .rows b { display: block; font-size: 16px; } .device .ctl { grid-row: 4; align-self: start; margin-top: 16px; } .apart { padding: 9px 18px; border-radius: 99px; font-size: 14.5px; font-weight: 500; color: var(--ink); background: rgba(240,241,245,.86); transition: background .2s; } .apart:hover { background: #e2e4eb; }
+#top { grid-template-rows: auto auto 1fr auto; } h1 { font-size: clamp(42px, 6.3vw, 104px); max-width: 11em; line-height: .98; } #top .lede { margin-top: 18px; } #top .hint { grid-row: 4; font-size: 14px; } .hint i { display: block; width: 1px; height: 34px; margin: 0 auto 8px; background: linear-gradient(var(--ink), transparent); animation: fall 1.8s ease-in-out infinite; transform-origin: top; } @keyframes fall { from { transform: scaleY(0); } 60%, to { transform: scaleY(1); opacity: 0; } }
+.device .rows li { transition: opacity .7s, transform .7s; } .ready .device:not(.in) .rows li { opacity: 0; transform: translateY(14px); } .in .rows li:nth-child(2) { transition-delay: .08s; } .in .rows li:nth-child(3) { transition-delay: .16s; } .in .rows li:nth-child(4) { transition-delay: .24s; } .in .rows li:nth-child(5) { transition-delay: .32s; }
+/* the company: one card of words, the object beside it */
+.wide { display: block; justify-items: stretch; text-align: left; padding-top: clamp(96px, 16vh, 170px); } .wide > * { max-width: 520px; } .wide h2 { font-size: clamp(34px, 3.7vw, 58px); }
+.choice { margin-top: 28px; } .choice > li { border-radius: 20px; transition: background .4s; } .choice > li.on { background: rgba(243,244,248,.9); } .choice button { width: 100%; display: flex; align-items: baseline; gap: 14px; padding: 13px 20px; font-size: 20px; font-weight: 500; letter-spacing: -.02em; color: #7b7f8c; transition: color .2s; } .choice button b { font-weight: 500; color: inherit; } .choice .on button, .choice button:hover { color: var(--ink); } .choice button span { font-size: 15px; letter-spacing: 0; min-width: 5.6em; } .choice > li > div > div { padding: 0 20px; } .choice > li.on > div > div { padding-bottom: 18px; } .choice ul { margin-top: 8px; color: var(--ink); font-size: 15px; } .choice h3 { font-size: 17px; margin-bottom: 4px; }
+form { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .field label { font-size: 14px; font-weight: 500; margin-bottom: 6px; color: var(--ink); } .field input, .field textarea { padding: 13px 16px; border: 1px solid #d5d8e1; border-radius: 14px; background: rgba(255,255,255,.9); } .field textarea { height: 96px; } .field:nth-child(3) { grid-column: 1 / -1; } .send { justify-self: start; padding: 14px 26px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; } .send:hover { background: #1f47ff; } .links { margin-top: 20px; display: flex; gap: 22px; color: var(--ink); } footer { margin-top: 14px; font-size: 13px; }
+@media (max-height: 800px) and (min-width: 901px) { section { padding-top: 78px; padding-bottom: 74px; } h2 { font-size: 40px; } h1 { font-size: 66px; } .wide { padding-top: 90px; } .choice button { padding: 10px 18px; font-size: 18px; } }
+@media (max-width: 900px) { section { padding: 84px var(--side) 30px; } h2 { font-size: 33px; } .device .rows { grid-auto-flow: row; gap: 7px; font-size: 13.5px; } .rows li { display: grid; grid-template-columns: 8.2em 1fr; gap: 10px; } .rows b { font-size: 13.5px; } .wide { padding-top: 46svh; } #top { grid-template-rows: auto auto 1fr auto; } form { grid-template-columns: 1fr; } .choice { margin-top: 16px; } .choice button { font-size: 17px; padding: 10px 16px; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script src="../shared/list.js"></script>
+<script src="../../styles/shared/content.js"></script>
+<script src="../shared/engine.js"></script>
+<script src="../shared/flight.js"></script>
+<script>
+FLIGHT({
+  ink: { hw: 0, lamp: [-.35, 1, .42],
+    line: 'vec4 line(vec3 c, vec3 w, vec2 m) { float own = step(.25, max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b))); return vec4(mix(vec3(.20, .22, .30), c, own), mix(.26, 1., own)); }',
+    skin: `vec3 skin(Bit b) {
+      vec3 r = reflect(-b.v, b.n), c, h = hue(.5 + (b.w.x - near.x) * .36 - (b.w.y - near.y) * .25); float f = pow(1. - max(dot(b.n, b.v), 0.), 4.), up = .5 + .5 * b.n.y, lit = mix(.74, 1., b.sun), e = room(r);
+      if (b.mat < .5) c = vec3(.955, .96, .975) * (.76 + .26 * up) * lit * mix(.86, 1., b.tone) + (.035 + .42 * f) * e * .55;
+      else if (b.mat < 1.5) c = vec3(.80, .82, .87) * (e * .92 + .05) * mix(.8, 1., b.sun);
+      else if (b.mat < 2.5) c = vec3(.050, .054, .068) + (.05 + .3 * f) * e;
+      else if (b.mat < 3.5) c = vec3(.035, .04, .06) + (.13 + .7 * f) * e;
+      else c = vec3(.075, .085, .13) * (.6 + .6 * lit) + (.06 + .3 * f) * e;
+      c *= mix(vec3(.40, .45, .60), vec3(1.), b.ao); float gap = smoothstep(.12, .75, 1. - b.ao);
+      c = mix(c, h * 1.15, gap * glow * .85); return mix(c, h, b.picked * .55 * (.5 + f)); }` },
+  view: (i, id, t) => i > 5 ? { x: t ? 0 : .46, y: t ? .5 : -.02, size: t ? .34 : id === 'board' ? .50 : .58, ry: i === 10 ? -.1 : 0, wait: { x: t ? .6 : .84, y: t ? .8 : .56, size: .11 } }
+    : { x: 0, y: t ? .06 : i ? -.10 : -.26, size: t ? .46 : { radio: .50, car: .60, drone: .62, speaker: .50, jet: i ? .66 : .60 }[id], ry: { jet: i ? .05 : .1, car: .2, drone: 0, radio: -.25, speaker: .1 }[id] || 0, rx: id === 'jet' ? (i ? .02 : -.2) : -.06, reach: .62, wait: { x: t ? .55 : .66, y: t ? .36 : .30, size: .12 } },
+  quiet: 'smoothstep(-.42, -.62, s.y)', swarm: { rest: .12, hush: 1 }, dust: .5, faint: .5,
+  setup(a) { a.floor = a.F.floor([.10, .12, .24], .42); },
+  frame(a) { const s = Math.max(1, a.stop), d = a.D[a.k]; a.floor.visible = !!d; a.floor.position.set(a.pos[s].x, a.pos[s].y - (a.k === 'jet' ? .82 : a.k === 'drone' ? .72 : Math.max(.36, -(d?.low ?? -.6)) + .02), a.pos[s].z); a.floor.material.uniforms.strength.value = .42 * (1 - a.trip) * (1 - a.open * .5); },
+});
+</script>
+</body>
+</html>

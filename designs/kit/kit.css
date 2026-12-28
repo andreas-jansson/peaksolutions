@@ -1,0 +1,71 @@
+/* Peak Solutions — what every design study in designs/ needs, and nothing of
+   its look: a reset, the 3D stage's own pieces (canvas, labels, read-out,
+   stills), and the tab that leads from one study to the next. A study sets
+   these to make the stage's pieces its own:
+     --ps-ink         labels and their lines
+     --ps-paper-rgb   what is behind a label (r, g, b)
+     --ps-mono        the face labels are set in
+     --ps-line        hairlines in the read-out
+     --ps-mute        quiet text in the read-out */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3 { text-wrap: balance; }
+[inert] { pointer-events: none; }
+.ps-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ps-mark, .ps-wordmark { fill: currentColor; }
+.ps-wordmark text { font-family: "Poppins", system-ui, sans-serif; font-weight: 500; font-size: 57.39px; letter-spacing: 37.88px; }
+.ps-icon { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ps-icon * { vector-effect: non-scaling-stroke; }
+
+/* ---------- the stage ---------- */
+.ps-host { position: relative; }
+.ps-host > canvas.stage3d { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; opacity: var(--ps-fade, 1); }
+.callout-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; opacity: var(--ps-fade, 1); }
+.callout-lines polyline { fill: none; stroke: var(--ps-ink, #0A0A0A); stroke-width: 1; }
+.callout-lines circle { fill: var(--ps-ink, #0A0A0A); }
+.callout { position: absolute; left: 0; top: 0; z-index: 1; font: 500 11px/1.4 var(--ps-mono, "JetBrains Mono", ui-monospace, monospace); letter-spacing: .12em; color: var(--ps-ink, #0A0A0A); white-space: nowrap; pointer-events: none; padding: 2px 0; background: rgba(var(--ps-paper-rgb, 255, 255, 255), .72); will-change: transform, opacity; }
+.ps-cut .callout { opacity: 0 !important; }
+@media (max-width: 900px) { .callout { font-size: 9px; } }
+.hover-tip { position: absolute; left: 0; top: 0; z-index: 4; padding: 6px 10px; font: 500 11px/1.4 var(--ps-mono, "JetBrains Mono", ui-monospace, monospace); letter-spacing: .12em; color: rgb(var(--ps-paper-rgb, 255, 255, 255)); background: var(--ps-ink, #0A0A0A); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.hover-tip.on { opacity: 1; }
+.hover-tip small { display: block; font-size: 10px; opacity: .7; letter-spacing: .1em; }
+
+/* Stills, for when 3D cannot run: one picture of each finished device, in the model's area. */
+.ps-stills { position: absolute; pointer-events: none; }
+.ps-stills img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; opacity: 0; transition: opacity .5s; }
+.ps-stills img.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ps-stills img { transition: none; } }
+
+/* ---------- the SERDES bring-up read-out (js/stage3d.js fills it in) ----------
+   Each row carries its lane's colour (--lane, and --bar for a group of lanes)
+   and how much of the lane has been routed (--grown, 0 to 1). */
+.ps-readout { display: grid; gap: 14px; pointer-events: none; }
+.ps-readout .eyebrow { font: 500 11px/1.3 var(--ps-mono, "JetBrains Mono", ui-monospace, monospace); letter-spacing: .18em; color: var(--ps-mute, #666); }
+.ps-readout .lanes { border-top: 1px solid var(--ps-ink, #0A0A0A); }
+.ps-readout .lanes li { position: relative; display: grid; grid-template-columns: 70px 64px 1fr; align-items: center; column-gap: 16px; height: 40px; border-bottom: 1px solid var(--ps-line, #E3E3E3); font: 500 11px/1 var(--ps-mono, "JetBrains Mono", ui-monospace, monospace); letter-spacing: .14em; color: var(--ps-mute, #666); }
+.ps-readout .lanes li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--bar, var(--ps-ink, #0A0A0A)); transform: scaleX(var(--grown, 0)); transform-origin: 0 50%; }
+.ps-readout .lanes li.up { color: var(--ps-ink, #0A0A0A); }
+.ps-readout .eye { width: 64px; height: 28px; overflow: visible; }
+.ps-readout .eye path { fill: none; stroke: var(--lane, var(--ps-ink, #0A0A0A)); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+.ps-readout .lane-count { font-size: 10px; }
+.ps-readout .lane-state::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; border: 1px solid currentColor; }
+.ps-readout .lanes li.up .lane-state::before { background: var(--lane, var(--ps-ink, #0A0A0A)); border-color: var(--lane, var(--ps-ink, #0A0A0A)); }
+.ps-readout .meta { font: 500 11px/1.3 var(--ps-mono, "JetBrains Mono", ui-monospace, monospace); letter-spacing: .14em; color: var(--ps-mute, #666); }
+
+/* ---------- from one study to the next ---------- */
+.ps-switch { position: fixed; z-index: 2147483000; right: 0; top: 50%; transform: translateY(-50%); display: grid; justify-items: stretch; width: 34px; font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .08em; color: #F4F4F4; background: #0A0A0A; border-radius: 8px 0 0 8px; overflow: hidden; box-shadow: 0 2px 14px rgba(0, 0, 0, .18); opacity: .9; }
+.ps-switch:hover, .ps-switch:focus-within { opacity: 1; }
+.ps-switch a { display: grid; place-items: center; min-height: 34px; text-decoration: none; color: inherit; }
+.ps-switch a:hover, .ps-switch a:focus-visible { background: #FFFFFF; color: #0A0A0A; outline: none; }
+.ps-switch > a:first-child, .ps-switch > a:last-child { font-size: 16px; transform: rotate(90deg); }
+.ps-switch-all { padding: 10px 0; gap: 8px; border-block: 1px solid rgba(255, 255, 255, .22); }
+.ps-switch-all span { writing-mode: vertical-rl; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 700px) { .ps-switch { top: auto; bottom: 84px; transform: none; width: 30px; } .ps-switch-all span { display: none; } }
+@media print { .ps-switch { display: none; } }

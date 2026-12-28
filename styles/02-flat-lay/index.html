@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, Flat lay</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Flat lay: a blue table seen from above. Every part laid out in order; press and it assembles itself. The rest of the site is laid out on the same table. */
+:root { --table: #a7bfd3; --plate: #f6f8f9; --ink: #16222d; --soft: #486073; --shade: rgba(24, 52, 78, .28); color-scheme: light; }
+* { box-sizing: border-box; margin: 0; } html { background: var(--table); scroll-behavior: smooth; }
+body { font: 400 17px/1.45 "Familjen Grotesk", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+ul, ol { list-style: none; padding: 0; } a { color: inherit; } button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; } :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1; text-wrap: balance; }
+.table { position: relative; height: 100vh; min-height: 600px; overflow: hidden; }
+.table canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.head { position: absolute; z-index: 2; inset: 22px 28px auto; display: flex; align-items: flex-start; gap: 24px; pointer-events: none; } .head > * { pointer-events: auto; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; font-size: 18px; margin-right: auto; } .head nav { display: flex; gap: 22px; } .head nav a { text-decoration: none; font-weight: 500; } .head nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.plate { background: var(--plate); border-radius: 10px; box-shadow: 10px 12px 18px var(--shade), 2px 2px 3px rgba(24, 52, 78, .18); }
+.card { position: absolute; z-index: 2; left: 28px; bottom: 28px; width: min(372px, calc(100vw - 40px)); padding: 20px 22px; }
+.card h1, .card h2 { font-size: clamp(26px, 2.2vw, 34px); } .card p { margin: 9px 0 0; color: var(--soft); font-size: 16px; line-height: 1.38; } .card .by { margin: 0 0 8px; font-weight: 500; }
+.card ul { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; } .card li { padding: 4px 10px; border-radius: 6px; background: #dde7ee; font-weight: 500; font-size: 15px; }
+.go { margin-top: 18px; padding: 12px 18px; background: var(--ink); color: #fff; border-radius: 8px; font-weight: 600; } .go:hover { background: #2c4256; }
+.tray { position: absolute; z-index: 2; right: 28px; bottom: 28px; display: flex; gap: 8px; } .tray button { padding: 12px 16px; font-weight: 600; transition: transform .25s, box-shadow .25s; } .tray button:hover { transform: translate(-2px, -3px); } .tray button[aria-current] { background: var(--ink); color: #fff; }
+.tag { position: absolute; z-index: 3; left: 0; top: 0; padding: 5px 10px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; pointer-events: none; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+.box { position: absolute; z-index: 1; border: 2px solid #fff; border-radius: 8px; pointer-events: none; opacity: 0; transition: all .18s; }
+.lay { padding: clamp(50px, 7vw, 110px) 28px 120px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; background: linear-gradient(120deg, #bcd2e3, #a3bbcf 60%, #93acc1); }
+.lay .plate { padding: 26px; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; } .lay .plate:hover { transform: translate(-3px, -5px); box-shadow: 18px 22px 30px var(--shade), 3px 3px 4px rgba(24, 52, 78, .14); }
+.t { grid-column: span 5; font-size: clamp(38px, 5vw, 78px); align-self: center; padding-right: 20px; } .t small { display: block; font-size: 18px; letter-spacing: 0; font-weight: 400; line-height: 1.4; margin-top: 14px; max-width: 24em; }
+.s { grid-column: span 7; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .s h3 { font-size: 30px; } .s p { color: var(--soft); margin-top: 10px; } .s li { padding: 7px 0; border-top: 2px solid #dbe4ea; font-weight: 500; } .s ~ .s { grid-column: span 4; grid-template-columns: 1fr; align-content: space-between; }
+.p { grid-column: span 3; min-height: 230px; display: flex; flex-direction: column; } .p b { font-size: 70px; line-height: .8; font-weight: 700; letter-spacing: -.06em; color: #b8cad8; margin-bottom: auto; } .p h3 { font-size: 24px; margin: 22px 0 6px; }
+.j { grid-column: span 4; } .j .y { font-size: clamp(30px, 3vw, 46px); font-weight: 700; letter-spacing: -.05em; } .j h3 { font-size: 22px; margin: 26px 0 8px; } .j p { color: var(--soft); }
+.l { grid-column: span 4; display: flex; align-items: center; gap: 16px; padding: 14px !important; } .l img { width: 128px; aspect-ratio: 1.2; object-fit: cover; border-radius: 6px; } .l h3 { font-size: 21px; margin-bottom: 5px; } .l.n { padding: 26px !important; }
+.c { grid-column: span 7; } .field { margin-bottom: 14px; } .field label { font-weight: 600; } .field input, .field textarea { display: block; width: 100%; margin-top: 5px; padding: 12px; border: 2px solid #cbd8e1; border-radius: 8px; font: inherit; background: #fff; color: inherit; }
+.links { grid-column: span 12; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-weight: 500; } .links .word { height: 22px; margin-right: auto; }
+@media (max-width: 860px) { .table { background: linear-gradient(#b9d0e1, #93acc1); } .table canvas { top: 64px; height: 50vh; -webkit-mask: linear-gradient(transparent, #000 8%, #000 84%, transparent); mask: linear-gradient(transparent, #000 8%, #000 84%, transparent); } .head nav { display: none; } .tray { left: 0; right: 0; bottom: 48px; overflow-x: auto; padding: 0 16px 10px; } .tray button { white-space: nowrap; } .card { left: 16px; bottom: 122px; padding: 18px; } .card ul { display: none; } .lay { padding-inline: 16px; gap: 14px; } .lay > * { grid-column: 1 / -1 !important; } .s { grid-template-columns: 1fr; } .p { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .lay .plate, .box { transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<section class="table" id="top"><canvas aria-label="The parts of a device laid out on a table" role="img"></canvas><div class="box"></div><div class="tag"></div>
+  <header class="head"><a class="brand" href="#top"></a><nav><a href="#services">Services</a><a href="#record">Track record</a><a href="#lab">Lab</a><a href="#contact">Start a project</a></nav></header>
+  <div class="card plate" id="card" aria-live="polite"></div><div class="tray" id="tray"></div></section>
+<main class="lay" id="lay"></main>
+<script src="../shared/content.js"></script><script src="img/parts.js"></script>
+<script>
+(() => {
+  const P = PEAK, $ = (s) => document.querySelector(s), N = 40, cv = $('.table canvas'), phone = innerWidth < 860;
+  $('.brand').innerHTML = `${P.mark(22)} Peak Solutions`;
+  $('#tray').innerHTML = P.devices.map((d) => `<button class="plate" data-id="${d.id}">${d.name.replace('Fighter-jet radar', 'Jet').replace('Car parking camera', 'Car').replace('Bluetooth speaker', 'Speaker').replace('FPV drone', 'Drone')}</button>`).join('');
+  $('#lay').innerHTML = `<h2 class="t" id="services">${P.services.title}<small>${P.services.lede}</small></h2>` + P.services.items.map(([a, b, l]) => `<article class="s plate"><div><h3>${P.esc(a)}</h3><p>${b}</p></div><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></article>`).join('') +
+    `<h2 class="t" style="grid-column:span 12;padding-top:50px" id="process">${P.process.title}</h2>` + P.process.steps.map(([a, b], i) => `<article class="p plate"><b>${i + 1}</b><h3>${a}</h3>${b}</article>`).join('') +
+    `<h2 class="t" style="grid-column:span 12;padding-top:50px" id="record">${P.record.title}<small>${P.record.lede}</small></h2>` + P.record.items.map(([y, w, t, x]) => `<article class="j plate"><div class="y">${y}</div>${w}<h3>${P.esc(t)}</h3><p>${x}</p></article>`).join('') +
+    `<h2 class="t" style="grid-column:span 4;padding-top:50px" id="lab">${P.lab.title}</h2>` + P.lab.items.map(([a, b], i) => { const id = ['drone', 'car', 'speaker'][i]; return `<article class="l plate ${id ? '' : 'n'}">${id ? `<img src="img/${id}/39.webp" alt="" loading="lazy">` : ''}<div><h3>${a}</h3>${b}</div></article>`; }).join('') +
+    `<h2 class="t" id="contact">${P.contact.title}<small>${P.contact.lede}</small></h2><form class="c plate">${P.fields()}<button class="go">Send message</button></form><p class="links">${P.word()}<a href="mailto:${P.contact.email}">${P.contact.shown}</a>${P.contact.links.map(([a, u]) => `<a href="${u}">${a}</a>`).join('')}<span>${P.footer}</span></p>`;
+  P.mail($('form'));
+
+  const films = {}, film = (id) => films[id] ||= P.strip(cv, (i) => `img/${id}/${String(i).padStart(2, '0')}.webp`, N, { x: .5 });
+  let id = P.query.get('d') || 'jet', built = false, busy = false, first = true;
+  const say = () => {
+    const d = P.device[id]; document.querySelectorAll('#tray button').forEach((b) => b.toggleAttribute('aria-current', b.dataset.id === id));
+    $('#card').innerHTML = (first ? `<h1>${P.title}</h1><p>${P.lede}</p>` : `<p class="by">${d.who}, ${d.work ? d.when : d.when.toLowerCase()}</p><h2>${d.title}</h2><p>${d.lede}</p><ul>${d.tech.map(([a]) => `<li>${a}</li>`).join('')}</ul>`) + `<button class="go">${built ? 'Take it apart' : 'Put it together'}</button>`;
+    $('#card .go').onclick = toggle;
+  };
+  const off = () => { $('.tag').style.opacity = $('.box').style.opacity = 0; };
+  async function toggle() { if (busy) return; busy = true; first = false; built = !built; say(); off(); await film(id).play(built ? 1 : 0, 3400, (t) => t); busy = false; }
+  async function show(next) {
+    if (busy || (next === id && !first)) return; busy = true; off(); first = false;
+    if (next !== id) { if (built) { await film(id).play(0, 1500, (t) => t); } cv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220 }); await new Promise((r) => setTimeout(r, 200)); id = next; built = false; film(id).show(0); cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320 }); await new Promise((r) => setTimeout(r, 900)); }
+    busy = false; if (!built) toggle();
+  }
+  $('#tray').onclick = (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.id); }; cv.onclick = toggle;
+  // Laid out, each part can be pointed at. The picture covers the window, so its boxes are scaled the same way.
+  cv.onpointermove = (e) => {
+    if (built || busy) return off(); const r = cv.getBoundingClientRect(), k = Math.max(r.width / 1.6, r.height), w = k * 1.6, h = k, ox = (r.width - w) * (.5), oy = (r.height - h) / 2, x = (e.clientX - r.left - ox) / w, y = (e.clientY - r.top - oy) / h;
+    const hit = (window.PARTS || {})[id]?.filter(([, a, b, c, d]) => x > a - .004 && x < a + c + .004 && y > b - .006 && y < b + d + .006).sort((p, q) => p[3] * p[4] - q[3] * q[4])[0];
+    if (!hit) return off(); const [n, a, b, c, d] = hit, long = { l: 'left', r: 'right', fl: 'front left', fr: 'front right', rl: 'rear left', rr: 'rear right', fwd: 'forward', mid: 'middle' };
+    const name = n.split('_').map((s) => long[s] || s).join(' '), bx = $('.box').style, tg = $('.tag');
+    bx.left = `${ox + a * w - 7}px`; bx.top = `${oy + b * h - 7}px`; bx.width = `${c * w + 14}px`; bx.height = `${d * h + 14}px`; bx.opacity = 1; tg.textContent = name[0].toUpperCase() + name.slice(1); tg.style.opacity = 1; tg.style.transform = `translate(${ox + a * w - 7}px, ${Math.max(70, oy + b * h - 42)}px)`;
+  };
+  cv.onpointerleave = off;
+  film(id).show(P.query.has('built') ? 1 : 0); built = P.query.has('built'); if (P.query.has('d')) first = false; say();
+  if (!P.still && !P.query.has('bare')) setTimeout(() => { if (first) { const f = first; toggle(); } }, 2600);
+})();
+</script>
+</body>
+</html>

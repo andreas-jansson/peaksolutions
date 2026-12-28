@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, noir</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Noir. A film in two tones: hard light, solid shadow, real cuts between close-ups. The words live in the black bars. */
+body { font: 400 15.5px/1.48 Barlow, system-ui, sans-serif; } h1, h2 { font: 600 40px/.94 "Barlow Condensed", sans-serif; letter-spacing: -.015em; } b, h3 { font-weight: 600; } :root { --bar: 27vh; --lid: 64px; }
+.lid, .foot { position: fixed; z-index: 1; left: 0; right: 0; background: #050609; pointer-events: none; } .lid { top: 0; height: var(--lid); } .foot { bottom: 0; height: var(--bar); transition: height .7s cubic-bezier(.6, 0, .2, 1); } [data-at=services] .foot, [data-at=process] .foot, [data-at=record] .foot, [data-at=lab] .foot, [data-at=contact] .foot { height: 64px; }
+.top { height: var(--lid); padding: 0 var(--side); } .top a { color: #fff; } .brand { font-weight: 600; } .top nav { font-size: 15px; font-weight: 500; } .top nav a { opacity: .74; } .top nav a:hover, .top nav a[aria-current] { opacity: 1; } .top .go { opacity: 1; background: #fff; color: #000 !important; padding: 8px 15px; }
+.route { left: var(--side); right: var(--side); bottom: 14px; display: flex; gap: 5px; } .route a { flex: 1; position: relative; padding: 12px 0; } .route i { display: block; height: 3px; background: rgba(255,255,255,.26); overflow: hidden; position: relative; } .route i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #22b8e0, #5b7cff 34%, #a45cff 66%, #ff5ba6); transform: scaleX(0); transform-origin: left; } .route a.past i { background: #fff; } .route a[aria-current] i::after { transform: scaleX(var(--film, 1)); } .route a:hover i { background: #fff; } .route span { position: absolute; left: 0; bottom: 28px; color: #fff; font-size: 13px; font-weight: 500; opacity: 0; white-space: nowrap; background: #050609; padding: 3px 8px 3px 0; pointer-events: none; } .route a:last-child span { left: auto; right: 0; } .route a:hover span, .route a:focus-visible span { opacity: 1; }
+.tag { display: none; } .sub { position: fixed; z-index: 4; left: 0; right: 0; bottom: calc(var(--bar) + 26px); text-align: center; pointer-events: none; opacity: 0; transition: opacity .25s; } .sub.on { opacity: 1; } .sub b { font: 600 27px/1 "Barlow Condensed", sans-serif; padding: 7px 14px 9px; background: #050609; color: #fff; } 
+section { padding: 0 var(--side); } .device, #top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.25fr); column-gap: 6vw; align-content: start; height: 100vh; padding-top: calc(100vh - var(--bar) + 22px); padding-bottom: 0; } .device > *, #top > * { color: #b9bcc8; } .device h2, #top h1 { color: #fff; font-size: clamp(34px, 3.2vw, 54px); grid-column: 1; grid-row: 2; } .device .who { grid-column: 1; grid-row: 1; margin-bottom: 8px; } .device b { color: #fff; } .who b::after { content: ", "; } .device .lede { grid-column: 1; grid-row: 3; margin-top: 8px; font-size: 15px; } .device .rows { grid-column: 2; grid-row: 1 / 4; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 34px; font-size: 14.5px; line-height: 1.35; align-self: start; } .rows b { display: block; } .device .ctl { position: absolute; right: var(--side); top: 84px; } .apart { color: #fff; background: #050609; padding: 10px 16px; font-weight: 600; } .apart:hover { background: #1f47ff; }
+#top { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } #top h1 { font-size: clamp(46px, 5.2vw, 90px); grid-row: 1; margin-top: 4px; } #top .lede { grid-column: 2; grid-row: 1; margin-top: 12px; max-width: 32em; font-size: 18px; } #top .hint { position: absolute; right: var(--side); top: 88px; color: var(--ink); font-weight: 600; } .hint i::before { content: "▶ "; font-style: normal; font-size: 12px; }
+.wide { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 88px; padding-bottom: 90px; } .wide > * { max-width: 470px; } .wide h2 { font-size: clamp(40px, 4.6vw, 78px); } .wide .lede { margin-top: 12px; font-size: 16px; } .choice { width: 100%; margin-top: 24px; } .choice > li { border-top: 2px solid #050609; } .choice button { width: 100%; padding: 9px 0 10px; font: 600 25px/1.1 "Barlow Condensed", sans-serif; color: var(--ink); display: flex; gap: 16px; align-items: baseline; } .choice button b { font-weight: 600; } .choice button span { min-width: 4.6em; font-size: 20px; font-weight: 500; } .choice > li:not(.on) button:hover { background: #050609; color: #fff; padding-left: 12px; } .choice > li:not(.on) button:hover b { color: #fff; } .choice button { transition: padding .2s; } .choice > li.on { background: #050609; } .choice > li.on > * { color: #c2c5d0; } .choice > li.on button, .choice > li.on b, .choice > li.on h3, .choice > li.on ul { color: #fff; } .choice > li.on button, .choice > li.on > div > div { padding-left: 16px; padding-right: 16px; } .choice > li.on > div > div { padding-bottom: 15px; } .choice ul { margin-top: 6px; font-weight: 500; }
+form { width: 100%; margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .field:nth-child(3) { grid-column: 1 / -1; } .field label { font-weight: 600; color: var(--ink); font-size: 14px; margin-bottom: 4px; } .field input, .field textarea { padding: 11px 12px; border: 2px solid #050609; background: #fff; color: var(--ink); } .field textarea { height: 86px; } .send { grid-column: 1 / -1; padding: 12px; background: #050609; color: #fff; text-align: center; font: 600 25px/1.1 "Barlow Condensed", sans-serif; } .send:hover { background: #1f47ff; } .links { display: flex; gap: 20px; margin-top: 15px; font-weight: 600; color: var(--ink); } footer { margin-top: 8px; font-size: 12.5px; }
+@media (max-height: 800px) and (min-width: 901px) { :root { --bar: 30vh; } .device .rows { font-size: 13.5px; gap: 5px 30px; } .choice button { font-size: 22px; padding: 7px 0; } .wide h2 { font-size: 44px; } #top h1 { font-size: 66px; } .device h2 { font-size: 36px; } }
+@media (max-width: 900px) { :root { --bar: 53svh; --lid: 58px; } .device, #top { display: flex; flex-direction: column; justify-content: flex-start; height: 100svh; min-height: 0; padding: calc(47svh + 18px) var(--side) 40px; } .device h2 { font-size: 34px; } #top h1 { font-size: 50px; align-self: flex-start; margin: 10px 0 0; } #top .lede { margin: 14px 0 0; align-self: flex-start; font-size: 16px; } .device .rows { margin-top: 12px; grid-template-columns: 1fr; gap: 5px; align-self: stretch; font-size: 13.5px; } .rows li { display: grid; grid-template-columns: 8.6em 1fr; gap: 10px; } .device .lede { min-height: 0; font-size: 14.5px; } .device .ctl { top: 70px; } #top .hint { top: 76px; } .wide { justify-content: flex-start; padding-top: 47svh; } :is([data-at=services], [data-at=process], [data-at=record], [data-at=lab], [data-at=contact]) .foot { height: 0; } .sub { bottom: calc(var(--bar) + 12px); } .sub b { font-size: 20px; } form { grid-template-columns: 1fr; } .choice { margin-top: 14px; } .wide h2 { font-size: 38px; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script src="../shared/list.js"></script>
+<script src="../../styles/shared/content.js"></script>
+<script src="../shared/engine.js"></script>
+<script src="../shared/flight.js"></script>
+<script>
+// The shots at each device: the whole of it, then its parts, one after the other. [part, how close, from where]
+const SHOTS = { jet: [['radar', 1.15, .5, .2], ['engine', 1.3, -.35, .25], ['canopy', 1.1, .3, .4]], drone: [['fc', .95, .25, .3], ['camera', .85, .2, .1], ['motor_fl', .9, -.3, .25]], radio: [['asic', 1.2, .3, .1], ['heatsink', 1.35, -.5, .15], ['rf_connectors', 1.0, .2, -.2]], car: [['camera', 1.0, -.4, .2], ['sbc', 1.1, .2, .3], ['ecu_engine', 1.2, .4, .3]], speaker: [['woofer', 1.05, .25, .05], ['driver_r', .9, .5, .1], ['knob', .85, .1, .4]] };
+let since = 0, shot = -1, last = -1, sub, film = 0, idle = 9;
+FLIGHT({
+  labels: false, dust: .25, faint: .0, fov: 32, kick: 12,
+  ink: { hw: 1.2, hull: [.02, .022, .03], lamp: [-.78, .55, .30], lw: .9,
+    line: 'vec4 line(vec3 c, vec3 w, vec2 m) { return vec4(c, .55); }',
+    skin: `vec3 skin(Bit b) { vec3 h = hue(.5 + (b.w.x - near.x) * .36 - (b.w.y - near.y) * .25), r = reflect(-b.v, b.n); float l = b.sun * (.42 + .58 * b.ao), grain = fract(sin(dot(floor(b.px / 1.6), vec2(12.9898, 78.233))) * 43758.5453); float up = smoothstep(.55, .9, b.n.y) * .4; float v = max(l, up * b.ao); if (b.mat > .5 && b.mat < 1.5) v = max(v * .7, smoothstep(.80, 1.0, room(r))); if (b.mat > 1.5 && b.mat < 3.5) v = smoothstep(.95, 1.25, room(r)) * .9 + v * .10; if (b.tone < .3) v *= .15; float t = smoothstep(.30, .46, v + (grain - .5) * .20); float rim = smoothstep(.62, .74, 1. - max(dot(b.n, b.v), 0.)) * step(b.ao, 1.) * smoothstep(.45, .8, b.ao); vec3 c = mix(vec3(.018, .02, .03), vec3(1.), max(t, rim * .85)); return mix(c, h, (1. - t) * rim * glow * .85); }` },
+  view: (i, id, t) => i > 5 ? { x: t ? 0 : .42, y: t ? .52 : 0, size: t ? .32 : .62 } : { x: t ? 0 : i ? .02 : .06, y: t ? .52 : i ? .22 : .24, size: t ? .34 : { radio: .52, car: .62, speaker: .50 }[id] || (i ? .74 : .72), ry: { jet: i ? .0 : .3, radio: -.3, speaker: -.2 }[id] || 0, rx: id === 'jet' ? -.05 : 0, reach: .85 },
+  quiet: '(asp < 1. ? smoothstep(-.02, -.06, s.y) : smoothstep(-.42, -.47, s.y))', swarm: { rest: .16, pool: false, size: 1.1 },
+  setup(a) { document.body.insertAdjacentHTML('beforeend', '<div class="lid"></div><div class="foot"></div><p class="sub" aria-hidden="true"><b></b></p>'); sub = a.$('.sub'); a.dots = a.$$('.route a'); addEventListener('pointerdown', () => { idle = 0; }); addEventListener('click', (e) => { if (e.target.closest?.('.apart')) idle = 0; }); },
+  arrive(i, a) { since = 0; (a.dots || a.$$('.route a')).forEach((d, k) => d.classList.toggle('past', k < i)); },
+  camera(c) {
+    const list = SHOTS[c.stops[c.stop]], ok = c.there && list && c.stop > 0 && !c.still && idle > 3 && !c.root.classList.contains('dragging'); idle += c.dt; if (c.there) since += c.dt; else { since = 0; idle = 9; }
+    const WHOLE = 5.2, EACH = 3.4, total = WHOLE + EACH * 3, t = since % total, s = ok && t > WHOLE && !document.querySelector('.apart[aria-pressed=true]') ? Math.floor((t - WHOLE) / EACH) : -1; film = c.there ? (list && c.stop ? t / total : 1) : 0; c.root.style.setProperty('--film', film.toFixed(3));
+    if (s !== shot || c.stop !== last) { shot = s; last = c.stop; const q = s >= 0 && c.D[c.stops[c.stop]]?.info[list[s][0]]; sub.classList.toggle('on', !!q); if (q) sub.firstElementChild.textContent = c.naming(q.name); }
+    if (s < 0) return; const d = c.D[c.stops[c.stop]], [k, far, dx, dy] = list[s], q = d.info[k], V = c.F.V, at = q.mid.clone().applyMatrix4(c.M[c.stop]), x = (t - WHOLE - s * EACH) / EACH, away = far * (1.12 - x * .22), cam = c.F.cam, low = c.tall() ? .28 : .10;
+    cam.position.set(at.x + dx * away * (.8 + x * .5), at.y + dy * away, at.z + away); cam.up.set(0, 1, 0); cam.lookAt(at); const h = away * Math.tan(cam.fov * Math.PI / 360); cam.translateY(-h * low * 1.6);
+  },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+/* What all ten share: the bones. How it looks is each design's own. */
+:root { --ink: #0b0c12; --soft: #565a66; --line: #dfe1e8; --run: linear-gradient(90deg, #0a9ec7, #1f47ff 34%, #7d24fa 66%, #ff338f); --side: clamp(20px, 2.8vw, 48px); color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; } html { scroll-snap-type: y mandatory; background: #fff; } html.stepping { scroll-snap-type: none; } body { color: var(--soft); background: #fff; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+ul, ol { list-style: none; } button, input, textarea { font: inherit; color: inherit; } button { background: none; border: 0; cursor: pointer; text-align: inherit; } a { color: inherit; } h1, h2, h3, b { color: var(--ink); font-weight: inherit; } h1, h2, h3, p { text-wrap: balance; } svg { display: block; }
+:focus-visible { outline: 3px solid #1f47ff; outline-offset: 4px; border-radius: 4px; } ::selection { background: #1f47ff; color: #fff; }
+#stage { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: 1; touch-action: pan-y; cursor: grab; } .dragging #stage, .dragging main { cursor: grabbing; } .dragging { user-select: none; -webkit-user-select: none; }
+.top { position: fixed; z-index: 20; inset: 0 0 auto; padding: 22px var(--side); display: flex; justify-content: space-between; align-items: center; pointer-events: none; } .top a { pointer-events: auto; text-decoration: none; color: var(--ink); } .brand { display: flex; gap: 11px; align-items: center; } .top nav { display: flex; gap: 30px; align-items: center; }
+.route { position: fixed; z-index: 20; } .route a { text-decoration: none; color: var(--ink); } .tag { position: fixed; z-index: 15; left: 0; top: 0; pointer-events: none; opacity: 0; white-space: nowrap; color: var(--ink); }
+main { position: relative; z-index: 2; pointer-events: none; } section { position: relative; min-height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; } section :is(a, button, form, .choice) { pointer-events: auto; } section :is(h1, h2, h3, p, li, footer) { pointer-events: auto; }
+.ready section > * { opacity: 0; transition: opacity .28s, transform .28s; } .ready section.in > * { opacity: 1; transform: none; transition: opacity .7s .08s, transform .9s .08s cubic-bezier(.2, .7, .2, 1); }
+.choice > li > div { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.3, .7, .2, 1); } .choice > li > div > div { overflow: hidden; min-height: 0; } .choice > li.on > div { grid-template-rows: 1fr; }
+.choice button i { display: none; }
+.field label { display: block; } .field input, .field textarea { display: block; width: 100%; resize: none; }
+.flat #stage, .flat .hint, .flat .ctl { display: none; }
+@media (max-width: 900px) { .route, .top nav a:not(.go) { display: none !important; } section { min-height: 100svh; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; animation: none !important; } }

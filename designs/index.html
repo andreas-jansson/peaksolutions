@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions site designs</title>
+<meta name="description" content="Twenty whole-site designs for Peak Solutions, side by side. Each opens as a working page.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  /* The board: a plain white sheet, one row for each study (two pictures, then a few lines beside them), filters by how each is driven. */
+  --ink: #0A0A0B; --ink-2: #3C3C43; --mute: #6B6B73; --line: #DCDCE1; --soft: #F4F4F6; --paper: #FFFFFF;
+  --display: "Poppins", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --gutter: clamp(20px, 4vw, 56px);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--display); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.mono { font: 500 11px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 0 var(--gutter); }
+
+.top { padding: clamp(28px, 4vw, 56px) 0 clamp(20px, 2.4vw, 32px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 96px); align-items: end; }
+.brand { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 500; letter-spacing: .3em; }
+.brand svg { fill: var(--ink); }
+h1 { font-size: clamp(34px, 4.4vw, 64px); font-weight: 600; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+.top .lede { font-size: clamp(15px, 1.15vw, 17px); font-weight: 300; line-height: 1.55; color: var(--ink-2); max-width: 38em; }
+.top .lede + .lede { margin-top: 12px; }
+kbd { font: 500 12px/1 var(--mono); padding: 3px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; }
+
+.bar { position: sticky; top: 0; z-index: 5; background: rgba(255, 255, 255, .9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-block: 1px solid var(--ink); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-block: 10px; }
+.bar .mono { margin-right: 8px; }
+.bar button { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); font-size: 13px; transition: background .2s, color .2s, border-color .2s; }
+.bar button span { margin-left: 8px; font: 500 11px/1 var(--mono); color: var(--mute); }
+.bar button:hover { border-color: var(--ink); }
+.bar button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.bar button[aria-pressed="true"] span { color: #B9B9C0; }
+
+.picks { padding: clamp(24px, 3vw, 40px) 0 0; display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 20px clamp(24px, 3vw, 48px); }
+.picks h2 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.picks ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 24px; counter-reset: none; padding: 0; margin: 0; list-style: none; }
+.picks li { padding: 14px 0; border-top: 1px solid var(--ink); font-size: 14px; font-weight: 300; line-height: 1.5; color: var(--ink-2); }
+.picks li a { display: block; margin-bottom: 4px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+.picks li a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.picks li a b { font: 500 11px/1 var(--mono); letter-spacing: .1em; margin-right: 8px; color: var(--mute); }
+
+.grid { padding: clamp(28px, 3.4vw, 48px) 0 clamp(48px, 7vw, 110px); display: grid; gap: clamp(32px, 3.6vw, 56px); }
+.card { display: grid; grid-template-columns: minmax(0, 2.45fr) minmax(260px, 1fr); grid-template-rows: auto auto 1fr; gap: 14px clamp(20px, 2.6vw, 40px); align-items: start; padding-top: clamp(32px, 3.6vw, 56px); border-top: 1px solid var(--line); }
+.card:first-child { padding-top: 0; border-top: 0; }
+.card[hidden] { display: none; }
+.shots { grid-column: 1; grid-row: 1 / span 3; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-decoration: none; }
+.shots img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 0 0; background: var(--soft); border: 1px solid var(--line); transition: border-color .2s; }
+.shots:hover img, .shots:focus-visible img { border-color: var(--ink); }
+.card > :not(.shots) { grid-column: 2; }
+.card header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+.card header .no { font: 500 13px/1 var(--mono); letter-spacing: .1em; color: var(--mute); }
+.card h3 { flex: 1; font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; line-height: 1.05; letter-spacing: -.035em; white-space: nowrap; }
+.card .open { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 16px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 500; text-decoration: none; transition: background .2s, color .2s; }
+.card .open:hover { background: var(--paper); color: var(--ink); }
+.card .what { font-size: 15px; font-weight: 300; line-height: 1.55; color: var(--ink-2); max-width: 40em; }
+.card dl { display: grid; grid-template-columns: 68px 1fr; gap: 0; border-top: 1px solid var(--line); }
+.card dt, .card dd { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.card dt { font: 500 11px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.card dd { font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.card dd.note { color: var(--ink); font-weight: 500; }
+
+.foot { border-top: 1px solid var(--ink); padding: 22px 0 44px; display: flex; flex-wrap: wrap; gap: 10px 32px; justify-content: space-between; }
+.foot p { max-width: 62em; font-size: 13px; font-weight: 300; line-height: 1.6; color: var(--ink-2); }
+.foot a { text-underline-offset: 4px; }
+
+@media (max-width: 1060px) {
+  .top { grid-template-columns: 1fr; }
+  .picks { grid-template-columns: 1fr; }
+  .card { grid-template-columns: 1fr; grid-template-rows: none; }
+  .shots, .card > :not(.shots) { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 520px) {
+  .shots { grid-template-columns: 1fr; }
+  .shots img + img { display: none; }
+  .bar .mono { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <p class="brand"><svg viewBox="0 0 240 210" width="24" height="21" aria-hidden="true"><path d="M100.8 0H139.2L162.24 48H128.96L120 29.33L111.04 48H77.76Z"/><path d="M71.52 61H104.8L33.28 210H0Z"/><path d="M135.2 61H168.48L240 210H206.72Z"/></svg><span>PEAK SOLUTIONS</span></p>
+    <h1>Twenty designs for the whole site.</h1>
+    <div>
+      <p class="lede">Each one is the complete site as a working page: the devices coming together in 3D, services, process, track record, lab and contact. They share the words and the models, and differ in everything else: the layout, the type, and how the page is driven.</p>
+      <p class="lede">Open one and use it. Inside a design, <kbd>[</kbd> and <kbd>]</kbd> go to the one before and after, and the tab on the right-hand edge comes back here.</p>
+    </div>
+  </header>
+</div>
+
+<div class="bar">
+  <div class="wrap" id="filters" role="group" aria-label="Show designs by how they are driven">
+    <span class="mono">Driven by</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="picks" id="picks" aria-labelledby="picks-title" hidden></section>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="wrap">
+  <div class="foot">
+    <p>All twenty run on one kit (<a href="kit/README.md">designs/kit</a>), so the one you choose can become the site without rebuilding the 3D sequence, and one design can borrow another’s type or controls. The earlier set of small switches on the current page is still at <a href="../mockups/index.html">mockups/</a>, and the current page itself at <a href="../blueprint.html">index.html</a>.</p>
+    <p class="mono">Pictures: software rendering, 1440 × 900</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  // How each design is driven: the filters, in this order.
+  const DRIVES = {
+    step: 'One gesture per device',
+    auto: 'Plays itself',
+    pick: 'You pick, it builds',
+    hand: 'Under your hand',
+  };
+  // The twenty. `drive` is one of the above; `still` marks the ones with no page to scroll at all.
+  const DESIGNS = [
+    { slug: '01-keynote', name: 'Keynote', drive: 'step',
+      what: 'One centred column. The headline on top, the device under it as the product shot, a pill that plays the sequence, and tiles below.',
+      how: 'The jet builds by itself on opening. After that one turn of the wheel, an arrow key or a segment of the pill plays the whole move to the next device.',
+      type: 'Poppins, JetBrains Mono (the logo’s own faces)' },
+    { slug: '02-drawing-sheet', name: 'Drawing sheet', drive: 'step', still: true,
+      what: 'The site as twelve engineering drawing sheets with a border, zone marks and a title block. The devices are the drawings; the track record is the revision table.',
+      how: 'One turn of the wheel, an arrow key or a swipe turns one sheet. Nothing scrolls.',
+      type: 'JetBrains Mono, Barlow Condensed' },
+    { slug: '03-monolith', name: 'Monolith', drive: 'step',
+      what: 'A black slab that reads beside a white stage that shows. The slab stays for the whole site and carries the words for whatever is on the right.',
+      how: 'One gesture per device, then ordinary scrolling for the sections.',
+      type: 'Poppins light, JetBrains Mono' },
+    { slug: '04-reel', name: 'Reel', drive: 'hand', still: true,
+      what: 'The whole site on an editor’s timeline along the bottom. Devices and sections are clips; the view above follows the playhead.',
+      how: 'Drag the playhead and the device comes apart and together under your hand; one gesture moves one clip. Nothing scrolls.',
+      type: 'Geist, Geist Mono' },
+    { slug: '05-bento', name: 'Bento', drive: 'auto', still: true,
+      what: 'Everything on one screen as a wall of tiles. The largest plays the devices; the others summarise a section each and open in place.',
+      how: 'It plays by itself, round and round. Pick a device from the strip, or turn the wheel over the stage. Nothing scrolls.',
+      type: 'Manrope, JetBrains Mono' },
+    { slug: '06-picker', name: 'Picker', drive: 'pick',
+      what: 'A product configurator. The model in a sticky gallery on the left; on the right the site as option groups, starting with which device to show.',
+      how: 'Pick a device and it builds; switch it between assembled and exploded; drag to turn it. The column scrolls normally.',
+      type: 'System UI (San Francisco on a Mac)' },
+    { slug: '07-monograph', name: 'Monograph', drive: 'pick',
+      what: 'An illustrated technical monograph: serif titles, numbered chapters, and a framed plate with a figure caption.',
+      how: 'Read down the page: the plate builds the figure for the chapter you have reached. Ordinary scrolling, nothing pinned.',
+      type: 'Instrument Serif, IBM Plex Sans and Mono' },
+    { slug: '08-telemetry', name: 'Telemetry', drive: 'auto', still: true,
+      what: 'A head-up display in a single typeface, with live read-outs of the model: what it is doing, parts fitted, heading and pitch.',
+      how: 'It plays by itself in a loop; the keys shown along the bottom take over, and each is also a button. Sections open as windows. Nothing scrolls.',
+      type: 'JetBrains Mono only' },
+    { slug: '09-obsidian', name: 'Obsidian', drive: 'step',
+      what: 'The dark one. Light drawings on near-black, very large thin type, almost no chrome.',
+      how: 'One gesture per device, or press play; ordinary scrolling for the sections.',
+      type: 'Poppins extra-light, JetBrains Mono',
+      note: 'Dark on purpose: this one leaves “white with black accents”.' },
+    { slug: '10-machined', name: 'Machined', drive: 'step',
+      what: 'The devices as machined metal on a studio floor, set like a hardware product page with a spec bar and tech-spec tables.',
+      how: 'One gesture per device; it also moves on by itself after a pause.',
+      type: 'Archivo (wide capitals), JetBrains Mono' },
+    { slug: '11-index', name: 'Index', drive: 'pick',
+      what: 'A Swiss typographic index. Six very large rows are the table of contents and the navigation at once; the rest of the site continues as the same index.',
+      how: 'Point at a row and that device builds; left alone, the index walks itself. Ordinary scrolling.',
+      type: 'Schibsted Grotesk, JetBrains Mono' },
+    { slug: '12-parts-list', name: 'Parts list', drive: 'step',
+      what: 'An engineering document. Every part of the device is a row in a parts list beside the model, and the rows read FITTED one by one as the parts go on.',
+      how: 'One gesture per device; the table follows the build by itself.',
+      type: 'IBM Plex Mono, IBM Plex Sans Condensed' },
+    { slug: '13-cinema', name: 'Cinema', drive: 'auto',
+      what: 'A letterboxed film: black bars, a transport, titles as lower-thirds and the lede as subtitles. The rest of the site runs as end credits.',
+      how: 'The film plays by itself; scrub or jump by chapter. Ordinary scrolling below.',
+      type: 'Poppins, JetBrains Mono' },
+    { slug: '14-deck', name: 'Deck', drive: 'step',
+      what: 'Index cards with tabs and cut corners on a grey table. The cards stack as you go, and the row of tabs is the navigation.',
+      how: 'One gesture per card for the devices, then the section cards stack with ordinary scrolling.',
+      type: 'Poppins, JetBrains Mono' },
+    { slug: '15-spatial', name: 'Spatial', drive: 'step',
+      what: 'Frosted-glass panels floating in front of the model in a bright room; loose parts blur as they pass behind the glass.',
+      how: 'One gesture per device; panels and model lean to the pointer.',
+      type: 'System UI (San Francisco on a Mac)' },
+    { slug: '16-headline', name: 'Headline', drive: 'step',
+      what: 'A poster. One giant condensed word behind the model for each device, with small precise text in the corners.',
+      how: 'One gesture per device; the word changes with it.',
+      type: 'Big Shoulders Display, Poppins' },
+    { slug: '17-workbench', name: 'Workbench', drive: 'pick', still: true,
+      what: 'The site as a desktop tool: a sidebar of devices and sections, a viewport, and an inspector that names the part under the pointer.',
+      how: 'Select in the sidebar; switch between assembled and exploded; point at a part to lift it off. Nothing scrolls.',
+      type: 'System UI, JetBrains Mono' },
+    { slug: '18-dial', name: 'Dial', drive: 'hand',
+      what: 'An instrument. A large engraved dial rises from the bottom edge with a detent for each device.',
+      how: 'Turn the dial and the device comes apart and together, both ways; left alone it clicks on by itself. Ordinary scrolling below.',
+      type: 'Michroma, Poppins' },
+    { slug: '19-signal-path', name: 'Signal path', drive: 'pick',
+      what: 'One circuit trace routed through the whole page, from the logo to the contact form, with a via at every block.',
+      how: 'Scroll normally: the trace is routed as you go, and the device for the block you have reached builds itself.',
+      type: 'JetBrains Mono headings, Poppins' },
+    { slug: '20-quiet', name: 'Quiet', drive: 'auto',
+      what: 'Almost nothing. The model, one line of text, a hairline with six ticks, and a great deal of white.',
+      how: 'It plays by itself, slowly. The rest is one narrow column you scroll.',
+      type: 'Poppins light, JetBrains Mono' },
+  ];
+  // Where I would start, if asked (shown above the grid once filled in).
+  const PICKS = [
+    [3, 'Closest to what you have asked for all along: the words on the left, the model on the right, white with black. The calmest to read.'],
+    [10, 'The most Apple of the set, and the one where the devices look like products. It trades the line drawing for metal.'],
+    [2, 'The most industrial, and unlike any other company site. It speaks the language of the people you sell to.'],
+    [16, 'The strongest first impression of the twenty.'],
+  ];
+
+  const two = (n) => String(n).padStart(2, '0');
+  const grid = document.getElementById('grid');
+  grid.innerHTML = DESIGNS.map((d, i) => {
+    const n = two(i + 1), href = `${d.slug}/index.html`;
+    return `<article class="card" id="d${n}" data-drive="${d.drive}"${d.still ? ' data-still' : ''}>
+      <a class="shots" href="${href}" aria-label="Open design ${n}, ${d.name}"><img src="thumbs/${n}-a.png" width="720" height="450" alt="" loading="lazy"><img src="thumbs/${n}-b.png" width="720" height="450" alt="" loading="lazy"></a>
+      <header><span class="no">${n}</span><h3>${d.name}</h3><a class="open" href="${href}">Open <span aria-hidden="true">↗</span></a></header>
+      <p class="what">${d.what}</p>
+      <dl><dt>Driven</dt><dd>${d.how}</dd><dt>Type</dt><dd>${d.type}</dd>${d.note ? `<dt>Note</dt><dd class="note">${d.note}</dd>` : ''}</dl>
+    </article>`;
+  }).join('');
+
+  if (PICKS.length) {
+    const picks = document.getElementById('picks');
+    picks.hidden = false;
+    picks.innerHTML = `<div><p class="mono">My view, not a decision</p><h2 id="picks-title">Where I would start.</h2></div><ol>${
+      PICKS.map(([n, why]) => `<li><a href="#d${two(n)}"><b>${two(n)}</b>${DESIGNS[n - 1].name}</a>${why}</li>`).join('')}</ol>`;
+  }
+
+  // filters: by how a design is driven, and the ones with nothing to scroll
+  const bar = document.getElementById('filters');
+  const count = (test) => DESIGNS.filter(test).length;
+  const FILTERS = [['all', 'All', () => true], ...Object.entries(DRIVES).map(([k, label]) => [k, label, (d) => d.drive === k]), ['still', 'Nothing to scroll', (d) => !!d.still]];
+  bar.insertAdjacentHTML('beforeend', FILTERS.map(([k, label, test], i) => `<button type="button" data-filter="${k}" aria-pressed="${i === 0}">${label}<span>${count(test)}</span></button>`).join(''));
+  bar.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const test = FILTERS.find(([k]) => k === b.dataset.filter)[2];
+    bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    [...grid.children].forEach((card, i) => { card.hidden = !test(DESIGNS[i]); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions design 13, Cinema</title>
+<meta name="description" content="Design study 13 for the Peak Solutions site: the opening screen is a film that plays itself, and the rest of the site runs under it as the end credits.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root {
+  /* Cinema: the opening screen is a letterboxed film that plays itself (black bars, a white picture, titles and subtitles). The rest of the site runs under it, set as the end credits. */
+  --ink: #0A0A0B; --ink-2: #34343A; --mute: #6C6C74; --line: #D8D8DE; --paper: #FFFFFF;
+  --on-bar: #F5F5F7; --on-bar-mute: #9A9AA2; --on-bar-line: rgba(255, 255, 255, .26);
+  --display: "Poppins", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --top: 56px; --bottom: 78px;
+  --edge: clamp(20px, 4vw, 56px);
+  --ps-ink: var(--ink); --ps-mono: var(--mono); --ps-line: var(--line); --ps-mute: var(--mute);
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; scroll-padding-top: var(--top); }
+body { background: var(--paper); color: var(--ink); font-family: var(--display); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.bar :focus-visible, .transport :focus-visible { outline-color: var(--on-bar); }
+.label { font: 500 11px/1.5 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border: 1px solid var(--ink); font: 400 14px/1 var(--display); text-decoration: none; background: var(--ink); color: var(--paper); cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: var(--paper); color: var(--ink); }
+.btn-line { background: transparent; color: var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- the top bar ---------- */
+.bar { position: fixed; z-index: 40; inset: 0 0 auto 0; height: var(--top); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 var(--edge); background: var(--ink); color: var(--on-bar); }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 500; letter-spacing: .3em; text-decoration: none; white-space: nowrap; }
+.bar ul { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); font-size: 13px; font-weight: 300; }
+.bar ul a { text-decoration: none; color: var(--on-bar-mute); padding: 12px 0; transition: color .2s; }
+.bar ul a:hover { color: var(--on-bar); }
+.bar ul a.cta { color: var(--on-bar); padding: 7px 14px; border: 1px solid var(--on-bar-line); }
+.bar ul a.cta:hover { background: var(--on-bar); color: var(--ink); }
+
+/* ---------- the player ---------- */
+.player { height: 100vh; height: 100svh; min-height: 520px; padding-top: var(--top); display: grid; grid-template-rows: minmax(0, 1fr) var(--bottom); background: var(--ink); }
+.picture { position: relative; overflow: hidden; background: var(--paper); }
+#stage { position: absolute; inset: 0; cursor: pointer; transition: transform 1.2s cubic-bezier(.4, 0, .2, 1); }
+#stage.up { transform: translateY(-9%); }   /* the mark sits higher, clear of the last card */
+.veil { position: relative; }
+.veil::before { content: ""; position: absolute; inset: -22px -40px; z-index: -1; background: rgba(255, 255, 255, .9); filter: blur(18px); }
+
+/* the opening title card, centred in the picture */
+.titles { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; padding: 0 var(--edge); pointer-events: none; }
+.card { display: grid; justify-items: center; gap: 16px; max-width: 900px; text-align: center; }
+.card h1 { font-size: clamp(34px, min(5vw, 8.6vh), 76px); font-weight: 300; line-height: 1.04; letter-spacing: -.04em; }
+.card .lede { max-width: 33em; font-size: clamp(15px, 1.4vw, 19px); font-weight: 300; line-height: 1.55; color: var(--ink-2); }
+
+/* with reduced motion nothing plays by itself: the opening card stands beside the finished jet, not over it */
+.no-motion .titles { place-items: end start; padding-bottom: 7%; }
+.no-motion .card { justify-items: start; text-align: left; max-width: min(500px, 34vw); }
+.no-motion .card h1 { font-size: clamp(28px, min(3.4vw, 6vh), 50px); }
+
+/* each device's title: a lower third */
+.thirds { position: absolute; z-index: 2; left: var(--edge); bottom: 21%; width: min(380px, 27vw); pointer-events: none; }
+.third { position: absolute; left: 0; bottom: 0; width: 100%; display: grid; justify-items: start; gap: 10px; opacity: 0; visibility: hidden; }
+.third .tag { padding: 5px 10px 4px; background: var(--ink); color: var(--paper); font: 500 11px/1.4 var(--mono); letter-spacing: .18em; }
+.third h2 { font-size: clamp(22px, min(2.5vw, 4.6vh), 38px); font-weight: 500; line-height: 1.08; letter-spacing: -.03em; }
+.third .who { font: 500 11px/1.5 var(--mono); letter-spacing: .16em; color: var(--mute); }
+
+/* each device's lede: a subtitle */
+.subs { position: absolute; z-index: 2; left: 50%; bottom: 5.5%; width: min(760px, 58vw); transform: translateX(-50%); pointer-events: none; }
+.sub { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: clamp(15px, min(1.4vw, 2.5vh), 20px); line-height: 1.55; opacity: 0; visibility: hidden; }
+.sub span { padding: 3px 10px; background: rgba(255, 255, 255, .9); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* what it is made of: a short credits list at the right edge, each line coming on as that part of the device does */
+.credits { position: absolute; z-index: 2; right: var(--edge); top: 46%; width: min(280px, 22vw); pointer-events: none; }
+.credits ul { position: absolute; right: 0; top: 0; width: 100%; transform: translateY(-50%); display: grid; gap: 14px; text-align: right; opacity: 0; visibility: hidden; }
+.credits li { opacity: 0; transform: translateX(10px); transition: opacity .5s, transform .5s; }
+.credits li.on { opacity: 1; transform: none; }
+.credits b { display: block; font: 500 12px/1.4 var(--mono); letter-spacing: .14em; }
+.credits span { display: block; margin-top: 2px; font-size: 13px; font-weight: 300; line-height: 1.4; color: var(--mute); }
+.insert { position: absolute; z-index: 3; right: var(--edge); top: 46%; width: min(290px, 24vw); transform: translateY(-50%); pointer-events: none; }
+.insert .ps-readout { padding: 16px 18px; background: rgba(255, 255, 255, .92); border: 1px solid var(--ink); gap: 10px; }
+.insert .ps-readout .lanes li { height: 32px; grid-template-columns: 58px 56px 1fr; column-gap: 12px; }
+.insert .ps-readout .eye { width: 56px; height: 22px; }
+
+/* the last card: the mark */
+.ends { position: absolute; z-index: 2; left: 0; right: 0; bottom: 5%; display: grid; justify-items: center; padding: 0 var(--edge); }
+.end { display: grid; justify-items: center; gap: 10px; text-align: center; opacity: 0; visibility: hidden; }
+.end h2 { font-size: clamp(24px, min(3.2vw, 5.4vh), 46px); font-weight: 300; line-height: 1.06; letter-spacing: -.035em; }
+.end .lede { max-width: 32em; font-size: clamp(14px, 1.2vw, 17px); font-weight: 300; line-height: 1.5; color: var(--ink-2); }
+.end .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+
+/* ---------- the transport ---------- */
+.transport { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(14px, 2vw, 28px); padding: 0 var(--edge); background: var(--ink); color: var(--on-bar); }
+.transport > button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--on-bar-line); border-radius: 50%; transition: background .2s, color .2s; }
+.transport > button:hover { background: var(--on-bar); color: var(--ink); }
+.transport > button svg { width: 14px; height: 14px; fill: currentColor; }
+.scrub { position: relative; height: 44px; cursor: pointer; touch-action: none; }
+.scrub .track { position: absolute; left: 0; right: 0; top: 15px; height: 2px; background: var(--on-bar-line); }
+.scrub .track i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--on-bar); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+.scrub .head { position: absolute; top: 10px; left: calc(var(--p, 0) * 100%); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--on-bar); }
+.scrub ol { position: absolute; inset: 0; }
+.scrub li { position: absolute; top: 0; bottom: 0; transform: translateX(-50%); }
+.scrub li button { position: relative; height: 100%; padding: 26px 6px 0; font: 500 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--on-bar-mute); transition: color .2s; }
+.scrub li button::before { content: ""; position: absolute; left: 50%; top: 10px; width: 2px; height: 12px; margin-left: -1px; background: var(--on-bar-mute); }
+.scrub li button:hover, .scrub li button.on { color: var(--on-bar); }
+.scrub li button.on::before, .scrub li button.past::before { background: var(--on-bar); }
+.where { display: grid; justify-items: end; gap: 5px; min-width: 132px; font: 500 11px/1 var(--mono); letter-spacing: .16em; white-space: nowrap; }
+.where span { color: var(--on-bar-mute); }
+
+/* ---------- the credits ---------- */
+.roll-page { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.reel { padding-top: clamp(96px, 15vh, 180px); text-align: center; }
+.reel > h2 { margin-top: 18px; font-size: clamp(30px, 4.3vw, 60px); font-weight: 300; line-height: 1.07; letter-spacing: -.04em; }
+.reel > .lede { max-width: 34em; margin: 18px auto 0; font-size: clamp(16px, 1.4vw, 19px); font-weight: 300; line-height: 1.6; color: var(--ink-2); }
+.roll { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px clamp(24px, 4vw, 52px); margin-top: clamp(40px, 6vh, 68px); text-align: left; }
+.roll dt { text-align: right; font-size: clamp(18px, 1.9vw, 25px); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+.roll dt small { display: block; margin-bottom: 4px; font: 500 10px/1.5 var(--mono); letter-spacing: .2em; color: var(--mute); }
+.roll dd { font-size: 16px; font-weight: 300; line-height: 1.6; color: var(--ink-2); max-width: 30em; padding-top: 2px; }
+.roll dd small { display: block; margin-top: 8px; font: 500 11px/1.8 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.jobs { display: grid; justify-items: center; gap: clamp(44px, 7vh, 76px); margin-top: clamp(40px, 6vh, 68px); }
+.job { display: grid; justify-items: center; gap: 8px; max-width: 37em; }
+.job + .job::before { content: ""; width: 44px; height: 1px; background: var(--ink); margin-bottom: clamp(36px, 6vh, 64px); }
+.job .years { font-size: clamp(40px, 5.6vw, 76px); font-weight: 200; line-height: 1; letter-spacing: -.05em; }
+.job h3 { margin-top: 8px; font-size: clamp(19px, 1.9vw, 25px); font-weight: 500; letter-spacing: -.02em; }
+.job p:not(.years):not(.label) { font-size: 16px; font-weight: 300; line-height: 1.6; color: var(--ink-2); }
+.contact form { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; max-width: 660px; margin: clamp(36px, 6vh, 60px) auto 0; text-align: left; }
+.field { display: grid; gap: 6px; }
+.field:nth-child(3) { grid-column: 1 / -1; }
+.field label { font: 500 11px/1.5 var(--mono); letter-spacing: .16em; color: var(--mute); }
+.field input, .field textarea { width: 100%; padding: 8px 0 12px; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: none; font: 300 18px/1.4 var(--display); resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; box-shadow: 0 2px 0 var(--ink); }
+.contact form .btn { grid-column: 1 / -1; justify-self: center; min-width: 200px; min-height: 50px; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 30px; margin-top: 36px; font-size: 16px; font-weight: 300; }
+.links a { text-underline-offset: 6px; }
+.fin { display: grid; justify-items: center; gap: 22px; padding: clamp(96px, 16vh, 190px) 24px 44px; text-align: center; font: 500 11px/1.8 var(--mono); letter-spacing: .16em; color: var(--mute); }
+.fin .ps-wordmark { width: min(220px, 56vw); height: auto; color: var(--ink); }
+.fin a { color: var(--ink); text-underline-offset: 5px; }
+
+@media (max-height: 700px) and (min-width: 761px) {
+  .card .lede, .end .lede { display: none; }
+  .credits span { display: none; }
+  .thirds { bottom: 24%; }
+}
+@media (max-width: 760px) {
+  :root { --top: 48px; --bottom: 66px; }
+  .bar ul li:not(:last-child) { display: none; }
+  .titles { place-items: end start; padding-bottom: 28px; }
+  .card { justify-items: start; text-align: left; gap: 12px; }
+  .card h1, .no-motion .card h1 { font-size: clamp(30px, 8.4vw, 40px); }
+  .no-motion .card { max-width: none; }
+  .thirds { left: 20px; right: 20px; width: auto; bottom: auto; top: 57%; }
+  .third { bottom: auto; top: 0; gap: 8px; }
+  .third h2 { font-size: clamp(22px, 6.2vw, 30px); }
+  .subs { left: 20px; right: 44px; width: auto; bottom: 16px; transform: none; }   /* (the right-hand margin keeps clear of the tab between studies) */
+  .sub { text-align: left; font-size: 14.5px; line-height: 1.5; }
+  .sub span { padding: 0; background: none; }
+  .credits, .insert { display: none; }
+  .ends { bottom: 20px; }
+  .transport { gap: 12px; padding: 0 16px; }
+  .transport > button { width: 40px; height: 40px; }
+  .scrub li button { font-size: 0; padding-left: 9px; padding-right: 9px; }
+  .where { min-width: 0; }
+  .where span { display: none; }
+  .roll { grid-template-columns: 1fr; gap: 6px; }
+  .roll dt { text-align: left; margin-top: 22px; }
+  .contact form { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .credits li, .btn, .transport > button, #stage { transition: none; }
+  .credits li { transform: none; }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Peak Solutions, back to the film"></a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#record">Track record</a></li>
+    <li><a href="#lab">Lab</a></li>
+    <li><a class="cta" href="#contact">Start a project</a></li>
+  </ul>
+</header>
+
+<main>
+<section class="player" id="top" aria-label="Introduction">
+  <div class="picture" id="picture">
+    <div id="stage"></div>
+    <div class="titles" id="titles"></div>
+    <div class="thirds" id="thirds"></div>
+    <div class="subs" id="subs"></div>
+    <div class="credits" id="credits" aria-hidden="true"></div>
+    <div class="insert" id="readout"></div>
+    <div class="ends" id="ends"></div>
+  </div>
+  <div class="transport" data-ps-ui>
+    <button type="button" id="pp" aria-label="Play the film"><svg viewBox="0 0 14 14"><path d="M2 0 L14 7 L2 14 Z"/></svg></button>
+    <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="track"><i></i></div>
+      <span class="head"></span>
+      <ol id="marks"></ol>
+    </div>
+    <p class="where" aria-live="off"><b id="where-n"></b><span id="where-name"></span></p>
+  </div>
+</section>
+
+<div class="roll-page">
+  <section class="reel" id="services"></section>
+  <section class="reel" id="process"></section>
+  <section class="reel" id="record"></section>
+  <section class="reel" id="lab"></section>
+  <section class="reel contact" id="contact"></section>
+</div>
+</main>
+<footer class="fin"></footer>
+
+<script src="../../js/models/jet.js"></script>
+<script src="../../js/models/drone.js"></script>
+<script src="../../js/models/radio.js"></script>
+<script src="../../js/models/car.js"></script>
+<script src="../../js/models/speaker.js"></script>
+<script src="../../js/models/mark.js"></script>
+<script src="../../js/main.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { C, N, CH, BUILD, esc, two, clamp, smooth } = PSKit;
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const narrow = matchMedia('(max-width: 760px)');
+  const devices = C.devices.filter((d) => d.id !== 'mark'), last = C.devices[N - 1];
+
+  /* ---------- the film's titles ---------- */
+  $('.brand').innerHTML = `${PSKit.mark(18)}<span>${C.brand}</span>`;
+  $('#titles').innerHTML = `<div class="card veil" data-cap="hero"><p class="label">${C.hero.eyebrow}</p><h1>${C.hero.title}</h1><p class="lede">${C.hero.lede}</p></div>`;
+  $('#thirds').innerHTML = devices.map((d) => `<div class="third veil" data-cap="${d.id}"><p class="tag">${d.no} · ${d.kind}</p><h2>${esc(d.title)}</h2><p class="who">${d.meta}</p></div>`).join('');
+  $('#subs').innerHTML = devices.map((d) => `<p class="sub" data-cap="${d.id}"><span>${esc(d.lede)}</span></p>`).join('');
+  $('#credits').innerHTML = devices.map((d) => PSKit.tech(d).replace('<ul class="tech">', `<ul data-cap="${d.id}">`)).join('');
+  $('#ends').innerHTML = `<div class="end veil" data-cap="mark"><p class="label">${last.no} · ${last.kind}</p><h2>${last.title}</h2><p class="lede">${last.lede}</p>
+    <div class="actions"><a class="btn" href="#contact">${C.hero.cta}</a><button class="btn btn-line" type="button" id="again">Play again</button></div></div>`;
+  $('#marks').innerHTML = C.devices.map((d, i) => `<li style="left:${(CH[i + 1] * 100).toFixed(2)}%"><button type="button" data-go="${i + 1}" aria-label="${d.no} ${esc(d.kind)}">${d.short}</button></li>`).join('');
+
+  /* ---------- the credits ---------- */
+  const head = (label, title, lede) => `<p class="label">${label}</p><h2>${esc(title)}</h2>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}`;
+  $('#services').innerHTML = head('Services', C.services.title, C.services.lede) + `<dl class="roll">${C.services.items.map((s, i) => `<dt><small>${two(i + 1)}</small>${esc(s.title)}</dt><dd>${s.text}<small>${s.list.join(' · ')}</small></dd>`).join('')}</dl>`;
+  $('#process').innerHTML = head('Process', C.process.title, '') + `<dl class="roll">${C.process.steps.map(([t, x], i) => `<dt><small>${two(i + 1)}</small>${t}</dt><dd>${x}</dd>`).join('')}</dl>`;
+  $('#record').innerHTML = head('Track record', C.record.title, C.record.lede) + `<div class="jobs">${C.record.items.map((r) => `<article class="job"><p class="years">${r.when}</p><p class="label">${r.who}</p><h3>${esc(r.title)}</h3><p>${r.text}</p></article>`).join('')}</div>`;
+  $('#lab').innerHTML = head('The lab', C.lab.title, '') + `<dl class="roll">${C.lab.items.map((l) => `<dt>${l.title}</dt><dd>${l.text}<small>${l.tag}</small></dd>`).join('')}</dl>`;
+  $('#contact').innerHTML = head('Contact', C.contact.title, C.contact.lede) + `<form id="contact-form">${PSKit.fields()}<button class="btn" type="submit">${C.contact.send}</button></form>
+    <p class="links"><a href="mailto:${C.contact.email}">${C.contact.emailShown}</a>${C.contact.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</p>`;
+  $('.fin').innerHTML = `${PSKit.wordmark()}<span>${C.footer.org}<br>${C.footer.place} · © ${new Date().getFullYear()}</span><a href="#top">↑ Back to the film</a>`;
+  PSKit.mailto('#contact-form');
+
+  if (PSKit.reduce) document.documentElement.classList.add('no-motion');
+
+  /* ---------- the picture ---------- */
+  PSKit.stage({
+    host: '#stage',
+    area: () => (narrow.matches ? { x0: 0.02, y0: 0.03, x1: 0.98, y1: 0.55 } : { x0: 0.26, y0: 0.04, x1: 0.76, y1: 0.83 }),
+    cloud: () => (narrow.matches ? { x0: 0, y0: 0.02, x1: 1, y1: 0.56 } : { x0: 0.3, y0: 0.05, x1: 0.78, y1: 0.8 }),
+    avoid: 'bottom',
+    callouts: false,
+    fill: { x: 0.92, y: 0.9 },
+    readout: '#readout',
+  });
+
+  /* ---------- the film ---------- */
+  // It plays by itself on opening and rests on each finished device. The space
+  // bar (or a click on the picture) pauses and plays; the bar under the
+  // picture seeks; the arrow keys step a device at a time. With reduced motion
+  // nothing plays by itself: the marks on the bar and the arrow keys change the device.
+  const P = PSKit.player({ autoplay: PSKit.reduce ? '' : 'film', film: 0.9, speed: 1.3, dwell: 2800, wait: 3400, sway: 0.5 }).keys({ space: 'play' });
+  const first = BUILD[0], len = first.to - first.from;
+  let card = 0;
+  // (the opening card stays a little longer than the site's own rule gives it, and the jet's titles follow it)
+  PSKit.captions(P, '#titles', { shift: 14, adjust: (n, v, S) => 1 - smooth(first.from + 0.1 * len, first.from + 0.24 * len, S.p) });
+  const late = (n, v, S) => (n === 1 ? v * smooth(first.from + 0.26 * len, first.from + 0.36 * len, S.p) : v);
+  PSKit.captions(P, '#thirds', { shift: 18, adjust: late });
+  PSKit.captions(P, '#subs', { shift: 8, adjust: late });
+  PSKit.captions(P, '#credits', { shift: 0, adjust: (n, v, S) => late(n, v, S) * (n === 3 ? 1 - card : 1) });
+  PSKit.captions(P, '#ends', { shift: 14 });
+
+  const pp = $('#pp'), scrub = $('#scrub'), marks = $$('#marks button'), whereN = $('#where-n'), whereName = $('#where-name');
+  const ICON = { play: 'M2 0 L14 7 L2 14 Z', pause: 'M2 0 H6 V14 H2 Z M8 0 H12 V14 H8 Z', again: 'M7 1.6 A5.4 5.4 0 1 0 12.4 7 H10.6 A3.6 3.6 0 1 1 7 3.4 V6 L11 2.6 L7 0 Z' };
+  pp.addEventListener('click', () => P.toggle());
+  $('#again').addEventListener('click', () => P.play());                     // (at the end, playing starts over from the opening)
+  $('#stage').addEventListener('click', () => P.toggle());
+  marks.forEach((b) => b.addEventListener('click', () => { P.pause(); P.go(+b.dataset.go); }));
+  // dragging along the bar seeks
+  let dragging = false;
+  const seekTo = (e) => { const r = scrub.getBoundingClientRect(); P.seek(clamp((e.clientX - r.left) / r.width), true); };
+  scrub.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('button')) return; dragging = true; scrub.setPointerCapture?.(e.pointerId); seekTo(e); });
+  scrub.addEventListener('pointermove', (e) => { if (dragging) seekTo(e); });
+  ['pointerup', 'pointercancel'].forEach((type) => scrub.addEventListener(type, () => { dragging = false; }));
+
+  let state = '', where = '', pct = -1, up = null;
+  const stageEl = $('#stage');
+  P.on((S) => {
+    if ((S.n === N) !== up) { up = S.n === N; stageEl.classList.toggle('up', up && !narrow.matches); }
+    card = (window.PS3D && window.PS3D.card) || 0;
+    const p100 = Math.round(S.p * 1000) / 10;
+    if (p100 !== pct) {
+      pct = p100;
+      scrub.style.setProperty('--p', (S.p).toFixed(4));
+      scrub.setAttribute('aria-valuenow', String(Math.round(S.p * 100)));
+    }
+    const text = `${two(S.n)} / ${two(N)} · ${Math.round(S.p * 100)} %|${S.n ? C.devices[S.n - 1].kind : 'OPENING'}`;
+    if (text !== where) {
+      where = text;
+      [whereN.textContent, whereName.textContent] = text.split('|');
+      scrub.setAttribute('aria-valuetext', `${whereName.textContent}, ${Math.round(S.p * 100)} %`);
+      marks.forEach((b, i) => { b.classList.toggle('on', i + 1 === S.n); b.classList.toggle('past', CH[i + 1] <= S.p + 1e-4); });
+    }
+    const now = S.playing ? 'pause' : S.chapter >= N && !S.moving ? 'again' : 'play';
+    if (now !== state) {
+      state = now;
+      pp.querySelector('path').setAttribute('d', ICON[now]);
+      pp.setAttribute('aria-label', now === 'pause' ? 'Pause the film' : now === 'again' ? 'Play the film again' : 'Play the film');
+    }
+  });
+})();
+</script>
+<script src="../../js/stage3d.js"></script>
+</body>
+</html>

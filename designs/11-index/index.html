@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions design 11, Index</title>
+<meta name="description" content="Design study 11 for the Peak Solutions site: a typographic index in the Swiss manner. The list of work is the navigation, and pointing at a row plays its device.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&amp;family=JetBrains+Mono:wght@400;500&amp;family=Poppins:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root {
+  /* Index: a typographic index on a strict 12-column grid, flush left. The list is the navigation: the type keeps the left, the model the right. */
+  --ink: #0A0A0A; --ink-2: #303030; --mute: #6A6A6A; --hair: #D9D9D9; --paper: #FFFFFF;
+  --display: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ps-ink: var(--ink); --ps-mono: var(--mono);
+  --pad: clamp(18px, 2.8vw, 40px);
+  --gut: clamp(10px, 1.4vw, 20px);
+  --bar: 44px;
+  --row: clamp(30px, min(3.9vw, 6.3vh), 70px);       /* the size of an entry's name */
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; scroll-padding-top: var(--bar); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.45 var(--display); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.mono { font: 500 11px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); padding-inline: var(--pad); }
+
+/* ---------- the bar ---------- */
+.bar { position: sticky; top: 0; z-index: 30; height: var(--bar); display: flex; align-items: stretch; justify-content: space-between; gap: 20px; padding-left: var(--pad); background: var(--paper); border-bottom: 1px solid var(--ink); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 500 11px/1 "Poppins", var(--display); letter-spacing: .3em; white-space: nowrap; }
+.bar nav { display: flex; align-items: stretch; gap: clamp(14px, 2vw, 30px); }
+.bar nav a { display: flex; align-items: center; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.bar nav a.cta { padding: 0 var(--pad) 0 18px; background: var(--ink); color: var(--paper); }
+.bar nav a.cta:hover { text-decoration: none; background: var(--paper); color: var(--ink); box-shadow: inset 1px 0 0 var(--ink); }
+
+/* ---------- the first screen: the entries, and the stage to their right ---------- */
+.first { position: relative; min-height: calc(100vh - var(--bar)); padding-bottom: 28px; }
+#stage { position: absolute; z-index: 2; right: 0; top: 0; width: 44%; height: calc(100vh - var(--bar)); min-height: 460px; pointer-events: none; }
+.fig { position: absolute; z-index: 2; left: 7%; top: clamp(14px, 3vh, 30px); color: var(--mute); white-space: nowrap; }
+.fig b { font-weight: 500; color: var(--ink); }
+.intro { padding-top: clamp(14px, 3vh, 30px); padding-bottom: clamp(12px, 2.4vh, 24px); row-gap: clamp(6px, 1.1vh, 10px); }
+.intro > * { grid-column: 1 / span 7; }
+.intro .mono { color: var(--mute); }
+.intro h1 { font-size: clamp(24px, min(2.55vw, 4.6vh), 42px); font-weight: 800; line-height: 1.04; letter-spacing: -.035em; }
+.intro .lede { grid-column: 1 / span 5; max-width: 36em; font-size: clamp(14px, 1.08vw, 16px); color: var(--ink-2); }
+.go a::after { content: " →"; }
+
+.index { position: relative; border-top: 2px solid var(--ink); }
+.row { position: relative; border-bottom: 1px solid var(--ink); }
+/* the entry being shown: a black bar at its left, its number filled, and a line along its foot that counts down to the next */
+.row::before { content: ""; position: absolute; left: calc(var(--pad) - 14px); top: 0; bottom: 0; width: 6px; background: var(--ink); transform: scaleY(0); transform-origin: 50% 0; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.row.open::before { transform: none; }
+.row.open::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 3px; background: var(--ink); transform: scaleX(var(--idle, 0)); transform-origin: 0 50%; }
+.head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; width: 100%; padding: clamp(5px, 1vh, 10px) var(--pad) clamp(7px, 1.25vh, 12px); text-align: left; }
+.no { grid-column: 1; justify-self: start; margin-top: calc(var(--row) * .2); padding: 5px 7px; border: 1px solid var(--ink); font: 500 11px/1 var(--mono); letter-spacing: .08em; }
+.row.open .no { background: var(--ink); color: var(--paper); }
+.name { grid-column: 2 / span 5; font-size: var(--row); font-weight: 800; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.meta { grid-column: 7; justify-self: end; display: grid; gap: 1px; margin-top: calc(var(--row) * .16); text-align: right; font: 500 10px/1.45 var(--mono); letter-spacing: .08em; white-space: nowrap; }
+.meta span + span { color: var(--mute); }
+.more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2, .7, .2, 1); }
+.row.open .more { grid-template-rows: 1fr; }
+.more-in { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s .5s; }
+.row.open .more-in { visibility: visible; transition-delay: 0s; }
+.more-grid { padding-top: 2px; padding-bottom: clamp(10px, 1.8vh, 18px); align-items: start; row-gap: 10px; }
+.more .lede { grid-column: 2 / span 3; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.more .lede b { display: block; margin-bottom: 4px; font-size: 19px; font-weight: 800; line-height: 1.1; letter-spacing: -.025em; color: var(--ink); }
+.more .tech, .more .go { grid-column: 5 / span 3; }
+.more .go { display: grid; gap: 0; }
+.more .go a { padding: 7px 0; border-top: 1px solid var(--hair); text-decoration: none; }
+.more .go a:hover { text-decoration: underline; }
+.tech li { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); column-gap: 12px; padding: 4px 0 5px; border-top: 1px solid var(--hair); opacity: .3; transition: opacity .45s; }
+.tech li.on { opacity: 1; }
+.tech b { font: 500 10px/1.5 var(--mono); letter-spacing: .08em; padding-top: 1px; }
+.tech span { font-size: 12.5px; line-height: 1.35; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .row::before, .more, .more-in, .tech li { transition: none; } }
+
+/* ---------- the index goes on: one section after the other, in the same rows ---------- */
+.sec { border-top: 2px solid var(--ink); padding-bottom: clamp(44px, 6.5vw, 92px); }
+.sec-top { padding-top: 14px; padding-bottom: clamp(18px, 3vw, 40px); align-items: start; row-gap: 10px; }
+.sec-top .mono { grid-column: 1 / span 2; }
+.sec-top .mono span { color: var(--mute); }
+.sec-top h2 { grid-column: 3 / span 6; font-size: clamp(22px, 2.5vw, 36px); font-weight: 800; line-height: 1.05; letter-spacing: -.035em; }
+.sec-top .lede { grid-column: 9 / span 4; font-size: 15px; color: var(--ink-2); }
+/* a row starts at the third column (the first two are the section's label), and keeps to the same twelve */
+.item { grid-template-columns: repeat(10, minmax(0, 1fr)); margin-left: calc(var(--pad) + (100% - 2 * var(--pad) + var(--gut)) / 6); padding: clamp(10px, 1.3vw, 18px) var(--pad) clamp(12px, 1.5vw, 20px) 0; align-items: start; row-gap: 8px; border-top: 1px solid var(--ink); }
+.item:last-child { border-bottom: 1px solid var(--ink); }
+.item .key { grid-column: 1; padding-top: .95em; white-space: nowrap; }
+.item h3 { grid-column: 2 / span 5; font-size: clamp(26px, 3.1vw, 48px); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+.item .detail { grid-column: 7 / span 4; display: grid; gap: 8px; padding-top: 7px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.item .detail .mono { color: var(--ink); }
+.item .detail ul { font: 500 10.5px/1.75 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+
+.contact { align-items: start; row-gap: 28px; }
+.contact form { grid-column: 3 / span 6; }
+.field { display: grid; grid-template-columns: 11em minmax(0, 1fr); column-gap: var(--gut); align-items: start; border-top: 1px solid var(--ink); }
+.field label { padding-top: 15px; font: 500 11px/1.5 var(--mono); letter-spacing: .1em; }
+.field input, .field textarea { width: 100%; padding: 11px 0 12px; border: 0; border-radius: 0; background: none; font: 500 19px/1.35 var(--display); letter-spacing: -.01em; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; }
+.field:focus-within { box-shadow: inset 6px 0 0 var(--ink); }
+.field:focus-within label { padding-left: 16px; }
+.send { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 16px 18px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); transition: background .2s, color .2s; }
+.send::after { content: "→"; font-size: 15px; }
+.send:hover { background: var(--paper); color: var(--ink); }
+.links { grid-column: 9 / span 4; border-bottom: 1px solid var(--ink); }
+.links a { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-top: 1px solid var(--ink); text-decoration: none; font-weight: 500; }
+.links a::after { content: "↗"; }
+.links a:hover { box-shadow: inset 6px 0 0 var(--ink); padding-left: 16px; }
+
+.foot { border-top: 2px solid var(--ink); padding-block: 18px 26px; align-items: end; row-gap: 12px; color: var(--mute); }
+.foot .ps-wordmark { grid-column: 1 / span 2; width: 118px; height: auto; color: var(--ink); }
+.foot span:nth-of-type(1) { grid-column: 3 / span 6; }
+.foot span:nth-of-type(2) { grid-column: 9 / span 4; }
+
+@media (max-width: 1100px) {
+  .more .lede { grid-column: 2 / span 6; }
+  .more .tech, .more .go { grid-column: 2 / span 6; }
+  .meta { display: none; }
+  .name { grid-column: 2 / span 6; }
+}
+@media (max-width: 760px) {
+  :root { --row: clamp(27px, 8.4vw, 36px); }
+  .bar nav a:not(.cta) { display: none; }
+  .first { min-height: 0; padding-bottom: 20px; }
+  #stage { position: sticky; top: var(--bar); width: 100%; height: 40vh; min-height: 250px; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--ink); pointer-events: auto; }
+  .fig { left: var(--pad); top: 10px; }
+  .intro > *, .intro .lede { grid-column: 1 / -1; }
+  .row::before { left: 0; width: 5px; }
+  .head { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 3px; }
+  .no { grid-column: 1; margin-top: 5px; }
+  .name { grid-column: 2; white-space: normal; }
+  .meta { display: flex; flex-wrap: wrap; grid-column: 2; justify-self: start; gap: 0 10px; margin-top: 0; text-align: left; }
+  .more-grid { display: block; padding-left: calc(var(--pad) + 44px); }
+  .more .tech, .more .go { margin-top: 10px; }
+  .sec-top > *, .sec-top .lede, .sec-top h2 { grid-column: 1 / -1; }
+  .item { margin-left: var(--pad); grid-template-columns: minmax(0, 1fr); padding-right: var(--pad); }
+  .item > *, .item h3, .item .detail { grid-column: 1; }
+  .item .key { padding-top: 0; }
+  .contact form, .links { grid-column: 1 / -1; }
+  .field { grid-template-columns: minmax(0, 1fr); }
+  .field label { padding-top: 10px; }
+  .field input, .field textarea { padding-top: 2px; }
+  .foot > * { grid-column: 1 / -1 !important; }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Peak Solutions, back to top"></a>
+  <nav class="mono" aria-label="Sections"></nav>
+</header>
+
+<main>
+<section class="first" id="top" aria-label="Index of work">
+  <div id="stage"><p class="fig mono" id="fig" aria-hidden="true"></p></div>
+  <div class="intro grid" id="intro"></div>
+  <ol class="index" id="index"></ol>
+</section>
+<section class="sec" id="services"></section>
+<section class="sec" id="process"></section>
+<section class="sec" id="record"></section>
+<section class="sec" id="lab"></section>
+<section class="sec" id="contact"></section>
+</main>
+<footer class="foot grid mono"></footer>
+
+<script src="../../js/models/jet.js"></script>
+<script src="../../js/models/drone.js"></script>
+<script src="../../js/models/radio.js"></script>
+<script src="../../js/models/car.js"></script>
+<script src="../../js/models/speaker.js"></script>
+<script src="../../js/models/mark.js"></script>
+<script src="../../js/main.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { C, N, esc, two } = PSKit;
+  const $ = (s) => document.querySelector(s);
+  // The entries' names: each device's own label, set in lower case.
+  const NAME = { jet: 'Fighter-jet radar', drone: 'FPV drone', radio: '5G radio', car: 'Car parking camera', speaker: 'Bluetooth speaker', mark: 'Peak Solutions' };
+
+  /* ---------- words ---------- */
+  $('.brand').innerHTML = `${PSKit.mark(18)}<span>${C.brand}</span>`;
+  $('.bar nav').innerHTML = C.sections.map(([id, name]) => (id === 'contact' ? '' : `<a href="#${id}">${name}</a>`)).join('') + `<a class="cta" href="#contact">${C.hero.cta}</a>`;
+  $('#intro').innerHTML = `<p class="mono">${C.hero.eyebrow}</p><h1>${C.hero.title}</h1><p class="lede">${C.hero.lede}</p>`;
+  $('#index').innerHTML = C.devices.map((d, i) => `
+    <li class="row" data-n="${i + 1}">
+      <button class="head" type="button" id="head-${d.id}" aria-expanded="false" aria-controls="more-${d.id}">
+        <span class="no">${d.no}</span><span class="name">${NAME[d.id]}</span>
+        <span class="meta">${d.client ? `<span>${d.client}</span><span>${d.when}</span>` : ''}</span>
+      </button>
+      <div class="more" id="more-${d.id}" role="region" aria-labelledby="head-${d.id}"><div class="more-in"><div class="more-grid grid">${
+        d.id === 'mark'
+          ? `<p class="lede"><b>${d.title}</b>${d.lede}</p><p class="go"><a href="#contact">${C.hero.cta}</a><a href="#record">${C.hero.cta2}</a></p>`
+          : `<p class="lede"><b>${esc(d.title)}</b>${esc(d.lede)}</p>${PSKit.tech(d)}`
+      }</div></div></div>
+    </li>`).join('');
+
+  const top = (name, count, title, lede) => `<div class="sec-top grid"><p class="mono">${name} <span>(${count})</span></p><h2>${title}</h2>${lede ? `<p class="lede">${lede}</p>` : ''}</div>`;
+  const item = (key, name, detail) => `<li class="item grid"><span class="key mono">${key}</span><h3>${name}</h3><div class="detail">${detail}</div></li>`;
+  $('#services').innerHTML = top('Services', C.services.items.length, C.services.title, C.services.lede) + `<ol>${
+    C.services.items.map((s, i) => item('ABCD'[i], esc(s.title), `<p>${s.text}</p><ul>${s.list.map((x) => `<li>${x}</li>`).join('')}</ul>`)).join('')}</ol>`;
+  $('#process').innerHTML = top('Process', C.process.steps.length, C.process.title, '') + `<ol>${
+    C.process.steps.map(([t, x], i) => item(two(i + 1), t, `<p>${x}</p>`)).join('')}</ol>`;
+  $('#record').innerHTML = top('Track record', C.record.items.length, C.record.title, C.record.lede) + `<ol>${
+    C.record.items.map((r) => item(r.when, esc(r.title), `<p class="mono">${r.who}</p><p>${r.text}</p>`)).join('')}</ol>`;
+  $('#lab').innerHTML = top('The lab', C.lab.items.length, C.lab.title, '') + `<ol>${
+    C.lab.items.map((l, i) => item(two(i + 1), l.title, `<p class="mono">${l.tag}</p><p>${l.text}</p>`)).join('')}</ol>`;
+  $('#contact').innerHTML = top('Contact', C.contact.links.length + 1, C.contact.title, C.contact.lede) + `<div class="contact grid">
+    <form id="contact-form">${PSKit.fields()}<button class="send mono" type="submit">${C.contact.send}</button></form>
+    <p class="links"><a href="mailto:${C.contact.email}">${C.contact.emailShown}</a>${C.contact.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</p></div>`;
+  $('.foot').innerHTML = `${PSKit.wordmark()}<span>${C.footer.org}</span><span>${C.footer.place} · © ${new Date().getFullYear()}</span>`;
+  PSKit.mailto('#contact-form');
+
+  /* ---------- the stage: a box at the right of the first screen (a band across the top on a phone) ---------- */
+  const wide = () => innerWidth > 760;
+  PSKit.stage({
+    host: '#stage',
+    area: () => (wide() ? { x0: 0.03, y0: 0.17, x1: 0.87, y1: 0.87 } : { x0: 0.05, y0: 0.12, x1: 0.95, y1: 0.95 }),   // (a little to the left: the labels go to the right of the model)
+    cloud: () => (wide() ? { x0: 0.04, y0: 0.1, x1: 0.95, y1: 0.94 } : { x0: 0.02, y0: 0.1, x1: 0.98, y1: 0.98 }),
+    labels: () => (wide() ? { x0: 0.02, y0: 0.1, x1: 0.93, y1: 0.94 } : { x0: 0.02, y0: 0.1, x1: 0.98, y1: 0.98 }),
+    avoid: () => (wide() ? 'left' : 'top'),
+    fill: { x: 0.74, y: 0.84 },
+    callouts: wide(),
+  });
+
+  /* ---------- the list drives it ---------- */
+  // Pointing at an entry (or focusing it, or tapping it) plays its device and
+  // opens the entry in place. Left alone, the index walks on by itself: once a
+  // device has been shown for WALK_MS with nothing touched, the next entry
+  // opens (not on a touch screen, where the page would move under a reading
+  // thumb, and not past the last entry).
+  const WALK_MS = 6500;
+  const walks = matchMedia('(hover: hover) and (pointer: fine)').matches && !new URLSearchParams(location.search).has('p');
+  const P = PSKit.player({ autoplay: 'first', wait: 1200, speed: 1.2, sway: 0.7 });
+  let lastInput = performance.now(), restFrom = 0;
+  ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach((type) => addEventListener(type, () => { lastInput = performance.now(); }, { passive: true }));
+  const list = $('#index');
+  const rows = [...list.children].map((el) => ({
+    el, n: +el.dataset.n, head: el.querySelector('.head'),
+    tech: [...el.querySelectorAll('[data-at]')].map((li) => ({ li, at: parseFloat(li.dataset.at) || 0, on: null })),
+  }));
+  let want = 0, timer = 0, px = -1, py = -1;
+  const choose = (n, atOnce) => {
+    clearTimeout(timer);
+    const go = () => { if (n !== P.state.chapter) P.go(n, { cut: true }); };
+    if (atOnce) go(); else timer = setTimeout(go, 140);
+  };
+  const rowOf = (e) => { const el = e.target.closest && e.target.closest('.row'); return el ? +el.dataset.n : 0; };
+  list.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch' || (e.clientX === px && e.clientY === py)) return;   // (only a pointer that really moved: the rows shift under a still one)
+    px = e.clientX; py = e.clientY;
+    const n = rowOf(e);
+    if (n && n !== want) { want = n; choose(n); }
+  });
+  list.addEventListener('pointerleave', () => { want = 0; clearTimeout(timer); });
+  list.addEventListener('click', (e) => { if (e.target.closest('.head')) choose(rowOf(e), true); });
+  list.addEventListener('focusin', (e) => { if (e.target.matches('.head:focus-visible')) choose(rowOf(e), true); });
+  list.addEventListener('keydown', (e) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key], n = rowOf(e);
+    if (!step || !n || !e.target.matches('.head')) return;
+    const to = rows[n - 1 + step];
+    if (to) { e.preventDefault(); to.head.focus(); }
+  });
+
+  const STATE = { scatter: 'EXPLODED', assemble: 'ASSEMBLING', hold: 'ASSEMBLED', explode: 'EXPLODED', morph: 'EXPLODED' };
+  const fig = $('#fig');
+  const root = document.documentElement;
+  let open = -1, figText = '', idle = -1, was = 0;
+  P.on((S) => {
+    if (S.chapter !== open) {
+      open = S.chapter;
+      rows.forEach((r) => { const on = r.n === open; r.el.classList.toggle('open', on); r.head.setAttribute('aria-expanded', String(on)); });
+    }
+    const row = rows[open - 1];
+    if (row) {
+      const built = S.reduce ? 1 : S.n === row.n ? S.built : S.n > row.n ? 1 : 0;   // its rows come on as the device is built
+      row.tech.forEach((t) => { const on = built >= t.at; if (on !== t.on) { t.on = on; t.li.classList.toggle('on', on); } });
+    }
+    let left = 0;
+    const drawn = root.classList.contains('ps-3d') ? 2 : root.classList.contains('ps-flat') ? 1 : 0;   // what the stage shows: nothing yet, stills, or the models
+    if (drawn !== was) { was = drawn; restFrom = 0; }                       // (the wait is counted from when there is something to look at)
+    if (walks && drawn && !S.reduce && S.inView && !S.moving && !S.playing && open > 0 && open < N) {
+      if (!restFrom) restFrom = S.now;
+      const quiet = S.now - Math.max(lastInput, restFrom);
+      left = +PSKit.clamp((quiet - 600) / (WALK_MS - 600)).toFixed(3);
+      if (quiet > WALK_MS) { restFrom = 0; left = 0; P.next(); }
+    } else restFrom = 0;
+    if (left !== idle) { idle = left; list.style.setProperty('--idle', String(left)); }
+    const n = Math.max(1, S.n), text = `<b>FIG. ${two(n)} / ${two(N)}</b> — ${C.devices[n - 1].kind}${S.reduce ? '' : ` · ${STATE[S.kind]}`}`;
+    if (text !== figText) { figText = text; fig.innerHTML = text; }
+  });
+})();
+</script>
+<script src="../../js/stage3d.js"></script>
+</body>
+</html>

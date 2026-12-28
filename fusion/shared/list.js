@@ -1,0 +1,2 @@
+/* The ten designs in fusion/, for the bar that leads from one to the next (styles/shared/content.js draws it). */
+window.PEAK_ALL = [['01-condense', 'Condense'], ['02-loupe', 'Loupe'], ['03-hold', 'Hold'], ['04-power-on', 'Power on'], ['05-letters', 'Letters'], ['06-comet', 'Comet'], ['07-fly-through', 'Fly-through'], ['08-tide', 'Tide'], ['09-both-sides', 'Both sides'], ['10-constellation', 'Constellation']];

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, Press</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<style>
+/* Press: a run of two-ink posters. The devices are printed live in halftone dots over the type, one blue plate and one pink plate, a little out of register. */
+:root { --blue: #1a35ff; --pink: #ff4d8d; --paper: #f4f6f7; --ink: #14194a; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; } html { background: var(--paper); } body { font: 500 18px/1.4 "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); overflow-x: hidden; }
+ul, ol { list-style: none; padding: 0; } a { color: inherit; } :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+h1, h2, h3, .big { font-family: "Dela Gothic One", Impact, sans-serif; font-weight: 400; line-height: .9; letter-spacing: -.03em; }
+#ink { position: fixed; z-index: 3; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.top { position: absolute; z-index: 5; inset: 0 0 auto; padding: 22px 28px; display: flex; gap: 26px; align-items: center; font-weight: 700; } .top a { text-decoration: none; } .top a:hover { text-decoration: underline; text-decoration-thickness: 3px; } .top .brand { margin-right: auto; display: flex; gap: 10px; align-items: center; }
+.poster { position: relative; height: 100vh; min-height: 640px; overflow: hidden; padding: 84px 28px 64px; }
+.poster .big { position: absolute; z-index: 1; font-size: var(--z, 30vw); white-space: nowrap; color: var(--c, var(--pink)); left: var(--l, 20px); top: var(--t, 18vh); }
+.poster .note { position: absolute; z-index: 4; max-width: 25em; } .poster .note h2 { font-size: 30px; line-height: 1; margin-bottom: 12px; letter-spacing: -.02em; } .poster .note p + p { margin-top: 10px; }
+.poster ul { position: absolute; z-index: 4; font-weight: 700; font-size: 20px; line-height: 1.25; } .poster ul span { display: block; font-weight: 500; font-size: 15px; margin-bottom: 9px; }
+.bl { left: 28px; bottom: 70px; } .br { right: 28px; bottom: 70px; } .tr { right: 28px; top: 90px; } .tl { left: 28px; top: 90px; }
+.p-blue { background: var(--blue); color: #fff; } .p-pink { background: var(--pink); } .p-ice { background: #bfe3ff; } .p-lemon { background: #f2f7a5; }
+.sheet { position: relative; z-index: 4; padding: 110px 28px; background: var(--paper); } .sheet > h2 { font-size: clamp(50px, 10.6vw, 190px); color: var(--blue); margin-bottom: 50px; } .sheet.p-blue { background: var(--blue); } .sheet.p-blue > h2 { color: var(--pink); } .sheet.p-pink { background: var(--pink); }
+.svc article { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 30px; padding: 26px 0; border-top: 6px solid var(--ink); align-items: start; } .svc h3 { font-size: clamp(30px, 4.4vw, 74px); color: var(--pink); mix-blend-mode: multiply; text-shadow: .045em .035em 0 rgba(26, 53, 255, .85); } .svc li { font-weight: 700; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); } .steps li { padding: 0 24px 0 0; } .steps b { font: 400 clamp(110px, 17vw, 300px)/.8 "Dela Gothic One"; display: block; color: #fff; } .steps h3 { font-size: 34px; margin: 26px 0 10px; }
+.gig { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; } .gig article { padding: 26px 22px; min-height: 520px; display: flex; flex-direction: column; background: var(--pink); color: var(--ink); } .gig article:nth-child(2) { background: #bfe3ff; } .gig article:nth-child(3) { background: #f2f7a5; } .gig .y { font: 400 clamp(58px, 7.6vw, 132px)/.84 "Dela Gothic One"; letter-spacing: -.06em; color: var(--blue); mix-blend-mode: multiply; } .gig h3 { font-size: 28px; line-height: 1; margin: auto 0 12px; }
+.lab { columns: 2; } .lab li { font: 400 clamp(26px, 3.6vw, 60px)/1 "Dela Gothic One"; margin-bottom: 26px; break-inside: avoid; } .lab span { display: block; font: 500 18px/1.4 "Schibsted Grotesk"; margin-top: 8px; }
+.ask { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; } .ask h2 { font-size: clamp(50px, 8.4vw, 150px); } .field { margin-bottom: 14px; } .field input, .field textarea { width: 100%; border: 5px solid var(--ink); padding: 12px; font: inherit; background: #fff; border-radius: 0; } .ask button { font: 400 24px "Dela Gothic One"; padding: 18px 26px; border: 0; background: var(--ink); color: #fff; cursor: pointer; } .ask button:hover { background: var(--blue); } .ask p a { margin-right: 18px; }
+footer { position: relative; z-index: 4; background: var(--ink); color: #fff; padding: 40px 28px 90px; } footer .word { width: 100%; height: auto; margin-bottom: 20px; }
+@media (max-width: 860px) { .top a:not(.brand):not(:last-child) { display: none; } .poster .big { left: 14px; font-size: calc(var(--z) * .8); } .poster .note { left: 20px; right: 20px; bottom: 66px; top: auto; font-size: 16px; } .poster ul { display: none; } .sheet { padding: 70px 20px; } .svc article, .gig, .ask { grid-template-columns: 1fr; gap: 14px; } .gig article { min-height: 380px; } .steps { grid-template-columns: 1fr 1fr; gap: 34px 0; } .lab { columns: 1; } }
+</style>
+</head>
+<body>
+<canvas id="ink" aria-hidden="true"></canvas>
+<nav class="top"><a class="brand" href="#top"></a><a href="#services">Services</a><a href="#record">Track record</a><a href="#lab">Lab</a><a href="#contact">Start a project</a></nav>
+<main id="m"></main><footer></footer>
+<script src="../../js/models/jet.js"></script><script src="../../js/models/drone.js"></script><script src="../../js/models/radio.js"></script><script src="../../js/models/car.js"></script><script src="../../js/models/speaker.js"></script><script src="../../js/models/mark.js"></script><script src="../shared/content.js"></script><script src="../shared/three.js"></script>
+<script>
+(async () => {
+  const P = PEAK, $ = (s) => document.querySelector(s), D = P.device;
+  $('.brand').innerHTML = `${P.mark(22)} Peak Solutions`;
+  const note = (d, c) => `<div class="note ${c}"><h2>${d.title}</h2><p>${d.lede}</p><p><b>${d.who}, ${d.work ? d.when : d.when.toLowerCase()}</b></p></div>`, list = (d, c) => `<ul class="${c}">${d.tech.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join('')}</ul>`;
+  const poster = (id, dev, cls, z, t, l, c, word, rest) => `<section class="poster ${cls}" id="${id}" data-id="${dev}" style="--z:${z};--t:${t};--l:${l};--c:${c}"><div class="big" aria-hidden="true">${word}</div>${rest}</section>`;
+  $('#m').innerHTML = poster('top', 'jet', '', '15.6vw', '15vh', '20px', 'var(--pink)', 'Hardware<br>that has<br>to work', `<div class="note br" style="max-width:19em"><h1 class="note-h" style="font-size:30px;line-height:1;margin-bottom:12px">${P.title}</h1><p>${P.lede}</p></div>`) +
+    poster('jet', 'jet', 'p-pink', '35vw', '16vh', '-1vw', '#fff', 'Radar', note(D.jet, 'bl') + list(D.jet, 'br')) + poster('drone', 'drone', 'p-ice', '45vw', '4vh', '6vw', 'var(--pink)', 'FPV', note(D.drone, 'bl') + list(D.drone, 'br')) +
+    poster('radio', 'radio', '', '50vw', '5vh', '5vw', 'var(--pink)', '5G', note(D.radio, 'bl') + list(D.radio, 'br')) + poster('car', 'car', 'p-lemon', '41vw', '10vh', '2vw', 'var(--pink)', 'CAN', note(D.car, 'bl') + list(D.car, 'tr')) + poster('speaker', 'speaker', 'p-pink', '37vw', '14vh', '1vw', '#f2f7a5', 'Bass', note(D.speaker, 'bl') + list(D.speaker, 'br')) +
+    `<section class="sheet svc" id="services"><h2>${P.services.title}</h2>${P.services.items.map(([a, b, l]) => `<article><h3>${P.esc(a)}</h3><p>${b}</p><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></article>`).join('')}</section>
+    <section class="sheet p-blue" id="process"><h2>${P.process.title}</h2><ol class="steps">${P.process.steps.map(([a, b], i) => `<li><b>${i + 1}</b><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></section>
+    <section class="sheet" id="record"><h2>${P.record.title}</h2><div class="gig">${P.record.items.map(([y, w, t, x]) => `<article><div class="y">${y.replace('–', '<br>')}</div><h3>${P.esc(t)}</h3><p><b>${w}</b></p><p>${x}</p></article>`).join('')}</div></section>
+    <section class="sheet p-pink" id="lab"><h2 style="color:#fff">${P.lab.title}</h2><ul class="lab">${P.lab.items.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join('')}</ul></section>
+    <section class="sheet ask" id="contact"><div><h2 style="color:var(--pink)">${P.contact.title}</h2><p style="margin:20px 0">${P.contact.lede}</p><p><a href="mailto:${P.contact.email}">${P.contact.shown}</a>${P.contact.links.map(([a, u]) => `<a href="${u}">${a}</a>`).join('')}</p></div><form>${P.fields()}<button>Send message</button></form></section>`;
+  $('footer').innerHTML = `${P.word()}${P.footer}`; P.mail($('form')); if (P.query.has('at')) document.getElementById(P.query.get('at')).scrollIntoView({ behavior: 'instant' });
+
+  const { THREE, load } = await PEAK3D(), cv = $('#ink'), r = new THREE.WebGLRenderer({ canvas: cv, alpha: true, premultipliedAlpha: false }), pr = Math.min(2, devicePixelRatio); r.setPixelRatio(pr); r.setClearColor(0xffffff, 0);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, .1, 50), rt = new THREE.WebGLRenderTarget(4, 4, { samples: 4 }), gm = new THREE.MeshLambertMaterial({ color: 0xffffff }), lit = new THREE.DirectionalLight(0xffffff, 3.1); lit.position.set(-2.4, 4, 3); scene.add(lit, new THREE.AmbientLight(0xffffff, .55));
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, transparent: true, blending: THREE.NoBlending, uniforms: { map: { value: rt.texture }, res: { value: new THREE.Vector2() }, cell: { value: 8 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: `uniform sampler2D map; uniform vec2 res; uniform float cell;
+      float plate(vec2 p, float a, float lo, float hi, out float body) { mat2 m = mat2(cos(a), -sin(a), sin(a), cos(a)); vec2 q = m * p / cell, c = floor(q) + .5; vec2 uv = (transpose(m) * (c * cell)) / res; vec4 t = texture2D(map, uv); body = t.a; float tone = smoothstep(hi, lo, sqrt(t.r)) * step(.4, t.a); float rad = sqrt(tone) * .74; return smoothstep(rad + .09, rad - .09, length(q - c)) * step(.03, tone); }
+      void main() { float b1, b2; vec2 p = gl_FragCoord.xy; float blue = plate(p, .26, .10, .86, b1), pink = plate(p + vec2(cell * .45, -cell * .3), 1.31, .42, 1.08, b2);
+        vec3 c = mix(vec3(1.), vec3(1., .30, .55), pink) * mix(vec3(1.), vec3(.10, .21, 1.), blue); float on = max(pink, blue), solid = smoothstep(.3, .7, texture2D(map, p / res).a); gl_FragColor = vec4(c, max(on, solid)); }` })), flat = new THREE.Scene(), oc = new THREE.Camera(); flat.add(quad);
+  const size = () => { const w = innerWidth, h = innerHeight; r.setSize(w, h, false); rt.setSize(w * pr, h * pr); quad.material.uniforms.res.value.set(w * pr, h * pr); quad.material.uniforms.cell.value = pr * Math.max(3.6, Math.min(w, 1700) / 250); cam.aspect = w / h; cam.position.z = w / h < 1 ? 9 : 5.6; cam.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
+  const V = { top: [.5, -.55, .25, .05, 1.35], jet: [.95, -.9, .05, .08, 1.3], drone: [.85, -.5, .12, .12, 1.2], radio: [.1, .5, .15, 0, .98], car: [.32, -.7, 0, .05, 1.3], speaker: [.16, -.42, .1, .08, 1.12] }, G = {}, posters = [...document.querySelectorAll('.poster')];
+  await Promise.all(P.devices.map(async (d) => { const m = await load(d.id); m.parts.forEach((p) => { p.mesh.material = gm; p.mesh.frustumCulled = false; }); m.group.visible = false; G[d.id] = { ...m, rig: new THREE.Group() }; G[d.id].rig.add(m.group); scene.add(G[d.id].rig); }));
+  const smooth = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  r.setAnimationLoop((t) => {
+    let best = null, off = 2; posters.forEach((s) => { const y = s.getBoundingClientRect().top / innerHeight; if (Math.abs(y) < Math.abs(off)) { off = y; best = s; } });
+    const on = best && Math.abs(off) < 1; for (const id in G) G[id].group.visible = false; if (!on) { r.setRenderTarget(null); r.clear(); return; }
+    const g = G[best.dataset.id], [rx, ry, x, y, k] = V[best.id], tall = innerWidth < innerHeight, h = Math.tan(Math.PI / 15) * cam.position.z * 2; g.group.visible = true;
+    g.pose(P.still ? 0 : smooth(Math.abs(off) * 1.75 - .08), 1.25, .3); g.rig.scale.setScalar(k * (tall ? .84 : 1.02)); g.rig.position.set(tall ? 0 : x, y - off * h, 0); g.rig.rotation.set(rx, ry + (P.still ? 0 : off * 1.3 + Math.sin(t / 3400) * .18), 0);
+    r.setRenderTarget(rt); r.clear(); r.render(scene, cam); r.setRenderTarget(null); r.render(flat, oc); window.READY = best.id;
+  });
+})();
+</script>
+</body>
+</html>

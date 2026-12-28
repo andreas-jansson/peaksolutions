@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions design 20, Quiet</title>
+<meta name="description" content="Design study 20 for the Peak Solutions site: almost nothing on the page. The devices assemble by themselves, slowly, over one narrow column of text.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root {
+  /* Quiet: almost nothing. The device alone in a lot of air, playing by itself; one line under it; then one narrow column of text. */
+  --ink: #0A0A0B; --ink-2: #44444A; --mute: #77777E; --line: #E4E4E8; --paper: #FFFFFF;
+  --display: "Poppins", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --col: min(560px, calc(100vw - 48px));
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); color: var(--ink); font-family: var(--display); font-weight: 300; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+.tiny { font: 500 10.5px/1.6 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+a { text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+/* ---------- nav: the mark, and one word ---------- */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 clamp(20px, 3.4vw, 44px); pointer-events: none; }
+.nav a { pointer-events: auto; display: grid; place-items: center; min-height: 44px; text-decoration: none; }
+.nav a:last-child { font: 500 10.5px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+.nav a:last-child:hover { text-decoration: underline; }
+
+/* ---------- the opening screen ---------- */
+.open { position: relative; height: 100vh; min-height: 600px; overflow: hidden; }
+#stage { position: absolute; inset: 0; }
+.say { position: absolute; z-index: 2; left: 50%; top: clamp(74px, 11.5vh, 112px); width: var(--col); transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; text-align: center; }
+/* loose parts may pass behind the words: a soft white veil keeps them readable */
+.say::before, .line > div::before { content: ""; position: absolute; inset: -12px -34px; z-index: -1; background: rgba(255, 255, 255, .9); filter: blur(14px); }
+.say h1 { font-size: clamp(20px, 2.05vw, 28px); font-weight: 300; line-height: 1.3; letter-spacing: -.02em; }
+.say .lede { max-width: 31em; font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+/* the one line under the device: what it is */
+.line { position: absolute; z-index: 2; left: 50%; bottom: 122px; width: var(--col); height: 58px; transform: translateX(-50%); text-align: center; }
+.line > div { position: absolute; inset: 0 0 auto 0; display: grid; align-content: start; gap: 6px; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.line .what { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.3; letter-spacing: -.015em; }
+/* the hairline with six ticks: where the sequence is */
+.rail { position: absolute; z-index: 3; left: 50%; bottom: 44px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; }
+.rail::before { content: ""; width: 58px; }
+.track { position: relative; width: min(330px, 56vw); height: 46px; }
+.track::before, .track i { content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 1px; background: var(--line); }
+.track i { background: var(--ink); transform: scaleX(var(--f, 0)); transform-origin: 0 50%; }
+.track button { position: absolute; top: 0; width: 34px; height: 46px; margin-left: -17px; font: 500 9px/1 var(--mono); letter-spacing: .08em; color: var(--mute); }
+.track button::before { content: ""; position: absolute; left: 50%; top: 12px; width: 1px; height: 9px; background: var(--mute); transition: height .3s, top .3s, background .3s; }
+.track button span { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; transition: color .3s; }
+.track button:hover span, .track button.on span, .track button.to span { color: var(--ink); }
+.track button.on::before { top: 6px; height: 21px; background: var(--ink); }
+.rail .pp { width: 58px; min-height: 44px; text-align: left; font: 500 9.5px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+.rail .pp:hover { color: var(--ink); }
+.down { position: absolute; z-index: 3; left: 50%; bottom: 4px; width: 44px; height: 36px; margin-left: -22px; display: grid; place-items: center; font: 400 13px/1 var(--mono); color: var(--mute); text-decoration: none; }
+.down:hover { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .rail .pp { visibility: hidden; } .track button::before, .track button span { transition: none; } }
+@media (max-height: 700px) { .say .lede { display: none; } .line { bottom: 108px; } }
+
+/* ---------- one narrow column ---------- */
+.col { width: var(--col); margin: 0 auto; }
+.col section { padding-top: clamp(96px, 15vh, 168px); }
+.col h2 { margin-top: 14px; font-size: clamp(22px, 2.2vw, 27px); font-weight: 300; line-height: 1.28; letter-spacing: -.02em; }
+.col .lede { margin-top: 10px; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+.entries { margin-top: 36px; border-top: 1px solid var(--line); }
+.entries > li { padding: 21px 0 23px; border-bottom: 1px solid var(--line); }
+.entries h3 { font-size: 17px; font-weight: 400; line-height: 1.35; letter-spacing: -.01em; }
+.entries p { margin-top: 5px; font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+.entries p.tiny { margin-top: 11px; font-size: 10.5px; line-height: 1.7; letter-spacing: .12em; color: var(--mute); }
+.entries p.tiny:first-child { margin: 0 0 8px; }
+/* single lines: a number or a tag beside a few words */
+.lines { margin-top: 36px; border-top: 1px solid var(--line); }
+.lines > li { display: grid; grid-template-columns: 38px 1fr; align-items: baseline; padding: 15px 0 16px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.lines b { margin-right: 10px; font-weight: 400; font-size: 16px; color: var(--ink); }
+.lines.tagged > li { grid-template-columns: 1fr auto; column-gap: 20px; }
+.lines .tiny { letter-spacing: .12em; }
+
+.mail { display: inline-block; margin-top: 30px; font-size: clamp(18px, 2vw, 22px); letter-spacing: -.01em; }
+form { margin-top: 40px; display: grid; gap: 26px; }
+.field { display: grid; gap: 4px; }
+.field label { font: 500 10.5px/1.6 var(--mono); letter-spacing: .2em; color: var(--mute); }
+.field input, .field textarea { width: 100%; padding: 6px 0 10px; border: 0; border-bottom: 1px solid #B9B9C0; border-radius: 0; background: transparent; font: 300 17px/1.5 var(--display); resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+form button { justify-self: start; padding: 6px 0; border-bottom: 1px solid var(--ink); font: 400 16px/1.4 var(--display); }
+form button::after { content: " →"; }
+form button:hover { border-bottom-width: 2px; margin-bottom: -1px; }
+.also { margin-top: 34px; display: flex; gap: 26px; font-size: 15px; }
+
+.foot { width: var(--col); margin: 0 auto; padding: clamp(110px, 16vh, 180px) 0 56px; display: grid; justify-items: center; gap: 6px; text-align: center; }
+.foot .ps-wordmark { width: 112px; height: auto; margin-bottom: 18px; }
+.foot .tiny { font-size: 9.5px; letter-spacing: .16em; }
+
+@media (max-width: 760px) {
+  :root { --col: calc(100vw - 64px); }
+  .say { top: 66px; gap: 8px; }
+  .say .lede { font-size: 13px; }
+  .line { bottom: 116px; }
+  .rail { gap: 8px; }
+  .rail::before { width: 50px; }
+  .rail .pp { width: 50px; }
+  .lines.tagged > li { grid-template-columns: 1fr; }
+  .lines.tagged .tiny { margin-top: 4px; }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <a id="brand" href="#top" aria-label="Peak Solutions, back to top"></a>
+  <a href="#contact">Contact</a>
+</header>
+
+<main>
+<section class="open" id="top" aria-label="Introduction">
+  <div id="stage"></div>
+  <div class="say" id="say"></div>
+  <div class="line" id="line"></div>
+  <div class="rail" data-ps-ui>
+    <div class="track" id="track"></div>
+    <button class="pp" type="button" id="pp">Pause</button>
+  </div>
+  <a class="down" href="#services" aria-label="Scroll to services">↓</a>
+</section>
+
+<div class="col">
+  <section id="services"></section>
+  <section id="process"></section>
+  <section id="record"></section>
+  <section id="lab"></section>
+  <section id="contact"></section>
+</div>
+</main>
+<footer class="foot"></footer>
+
+<script src="../../js/models/jet.js"></script>
+<script src="../../js/models/drone.js"></script>
+<script src="../../js/models/radio.js"></script>
+<script src="../../js/models/car.js"></script>
+<script src="../../js/models/speaker.js"></script>
+<script src="../../js/models/mark.js"></script>
+<script src="../../js/main.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { C, N, CH, esc, two, clamp } = PSKit;
+  const $ = (s) => document.querySelector(s);
+
+  /* ---------- words ---------- */
+  $('#brand').innerHTML = PSKit.mark(18);
+  $('#say').innerHTML = `<p class="tiny">${C.hero.eyebrow}</p><h1>${C.hero.title}</h1><p class="lede">${C.hero.lede}</p>`;
+  $('#line').innerHTML = C.devices.map((d) => `<div data-cap="${d.id}"><p class="tiny">${d.no} · ${d.kind}</p><p class="what">${esc(d.title)}</p></div>`).join('');
+  $('#track').innerHTML = '<i></i>' + C.devices.map((d, i) => `<button type="button" data-go="${i + 1}" style="left:${(i / (N - 1) * 100).toFixed(2)}%" aria-label="${d.no}, ${esc(d.kind.toLowerCase())}"><span>${d.no}</span></button>`).join('');
+
+  $('#services').innerHTML = `<p class="tiny">Services</p><h2>${C.services.title}</h2><p class="lede">${C.services.lede}</p><ul class="entries">${
+    C.services.items.map((s) => `<li><h3>${esc(s.title)}</h3><p>${s.text}</p><p class="tiny">${s.list.join(' · ')}</p></li>`).join('')}</ul>`;
+  $('#process').innerHTML = `<p class="tiny">Process</p><h2>${C.process.title}</h2><ol class="lines">${
+    C.process.steps.map(([t, x], i) => `<li><span class="tiny">${two(i + 1)}</span><span><b>${t}</b>${x}</span></li>`).join('')}</ol>`;
+  $('#record').innerHTML = `<p class="tiny">Track record</p><h2>${C.record.title}</h2><p class="lede">${C.record.lede}</p><ol class="entries">${
+    C.record.items.map((r) => `<li><p class="tiny">${r.when} · ${r.who}</p><h3>${esc(r.title)}</h3><p>${r.text}</p></li>`).join('')}</ol>`;
+  $('#lab').innerHTML = `<p class="tiny">The lab</p><h2>${C.lab.title}</h2><ul class="lines tagged">${
+    C.lab.items.map((l) => `<li><span><b>${l.title}</b>${l.text}</span><span class="tiny">${l.tag}</span></li>`).join('')}</ul>`;
+  $('#contact').innerHTML = `<p class="tiny">Contact</p><h2>${C.contact.title}</h2><p class="lede">${C.contact.lede}</p>
+    <a class="mail" href="mailto:${C.contact.email}">${C.contact.emailShown}</a>
+    <form id="contact-form">${PSKit.fields()}<button type="submit">${C.contact.send}</button></form>
+    <p class="also">${C.contact.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</p>`;
+  $('.foot').innerHTML = `${PSKit.wordmark()}<p class="tiny">${C.footer.org}</p><p class="tiny">${C.footer.place} · © ${new Date().getFullYear()}</p>`;
+  PSKit.mailto('#contact-form');
+
+  /* ---------- the stage: the device alone, centred, in a lot of air ---------- */
+  const wide = (w) => w > 760;
+  PSKit.stage({
+    host: '#stage',
+    callouts: false,
+    area: (w) => (wide(w) ? { x0: 0.17, y0: 0.27, x1: 0.83, y1: 0.77 } : { x0: 0.03, y0: 0.29, x1: 0.97, y1: 0.68 }),
+    cloud: (w) => (wide(w) ? { x0: 0.07, y0: 0.27, x1: 0.93, y1: 0.8 } : { x0: 0, y0: 0.29, x1: 1, y1: 0.7 }),
+    avoid: 'top',                                                          // the words are above: nothing flies in across them
+    fill: { x: 0.86, y: 0.84 },
+  });
+
+  /* ---------- it plays by itself, slowly, round and round ---------- */
+  const DWELL = 5200;
+  const P = PSKit.player({ autoplay: 'film', loop: true, loopTo: 1, film: 0.62, speed: 1, dwell: DWELL, wait: 1400, sway: 0.4 });
+  // A step asked for by hand is a calm cut: this device fades, the next one's loose parts
+  // appear and come together. The left and right arrow keys step round the six;
+  // everything else is left to the page, which scrolls as pages do.
+  const to = (n) => P.go(n < 1 ? N : n > N ? 1 : n, { cut: true });
+  addEventListener('keydown', (e) => {
+    if (PSKit.typing(e) || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    e.preventDefault();
+    to(Math.max(1, P.state.chapter) + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  PSKit.captions(P, '#line', { shift: 6, adjust: (n, v, S) => (n === 1 && S.p < CH[1] ? 1 : v) });   // (the first device's line is there from the start)
+
+  const ticks = [...document.querySelectorAll('#track button')], fill = $('#track i'), pp = $('#pp');
+  ticks.forEach((b) => b.addEventListener('click', () => to(+b.dataset.go)));
+  pp.addEventListener('click', () => P.toggle());
+  let playing = null, at = '', on = -1, aim = -1;
+  P.on((S) => {
+    // how far along the row of devices the sequence is: 1 at the first, N at the last
+    let f = 1;
+    for (let i = 1; i < N; i++) if (S.p > CH[i]) f = i + clamp((S.p - CH[i]) / (CH[i + 1] - CH[i]));
+    const along = ((f - 1) / (N - 1)).toFixed(4);
+    if (along !== at) { at = along; fill.style.setProperty('--f', along); }
+    const n = Math.max(1, S.n);
+    if (n !== on) { on = n; ticks.forEach((b, i) => { b.classList.toggle('on', i + 1 === n); if (i + 1 === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
+    if (S.chapter !== aim) { aim = S.chapter; ticks.forEach((b, i) => b.classList.toggle('to', i + 1 === aim)); }   // where it is heading, at once
+    if (S.playing !== playing) { playing = S.playing; pp.textContent = playing ? 'Pause' : 'Play'; pp.setAttribute('aria-label', playing ? 'Pause the sequence' : 'Play the sequence'); }
+  });
+})();
+</script>
+<script src="../../js/stage3d.js"></script>
+</body>
+</html>

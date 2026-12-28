@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, Swarm</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..700&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<style>
+/* Swarm: thirty thousand points of light are the only picture on the page. They become each device, each service and the logo in turn, and part round the pointer. */
+:root { --ink: #120f2b; --soft: #615d80; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; } html { scroll-snap-type: y mandatory; background: #fff; }
+body { font: 400 17px/1.55 Mulish, system-ui, sans-serif; color: var(--soft); -webkit-font-smoothing: antialiased; }
+ul, ol { list-style: none; padding: 0; } a { color: var(--ink); } :focus-visible { outline: 2px solid #5a3cff; outline-offset: 4px; border-radius: 6px; }
+h1, h2, h3 { font-family: Unbounded, sans-serif; font-weight: 300; color: var(--ink); letter-spacing: -.045em; line-height: 1.08; text-wrap: balance; } b { color: var(--ink); font-weight: 600; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; }
+.top { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 22px 32px; } .top a { text-decoration: none; font: 400 13px Unbounded; display: flex; gap: 10px; align-items: center; } .top .cta { padding: 12px 20px; border-radius: 99px; color: #fff; background: linear-gradient(100deg, #2f5bff, #8a3dff 55%, #ff4fa3); }
+.dots { position: fixed; z-index: 5; right: 26px; top: 50%; transform: translateY(-50%); display: grid; gap: 2px; } .dots a { display: grid; place-items: center; width: 22px; height: 22px; } .dots a::before { content: ""; width: 6px; height: 6px; border-radius: 9px; background: #c9c6dc; transition: .3s; } .dots a[aria-current]::before { height: 20px; background: #6a3dff; }
+section { position: relative; height: 100vh; min-height: 600px; scroll-snap-align: start; scroll-snap-stop: always; padding: 92px clamp(24px, 6vw, 96px) 72px; display: flex; pointer-events: none; } section a, section form { pointer-events: auto; }
+.w { opacity: 0; transition: opacity .7s; } .in .w { opacity: 1; transition: opacity 1s .45s; }
+.mid { width: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; } .mid h1 { font-size: clamp(36px, 5.6vw, 92px); font-weight: 200; max-width: 13em; } .mid h2 { font-size: clamp(28px, 3.7vw, 60px); max-width: 15em; } .mid p { max-width: 40em; }
+.mid ul { display: flex; flex-wrap: wrap; gap: 8px 34px; justify-content: center; margin-top: 16px; font-size: 15px; }
+.half { width: min(520px, 100%); align-self: center; } .half h2 { font-size: clamp(30px, 3.4vw, 54px); } .half p { margin-top: 18px; } .half ul { margin-top: 22px; } .half li { padding: 11px 0; border-top: 1px solid #dcd9ec; } .right { margin-left: auto; margin-right: 30px; }
+.half li b { display: block; }
+.field { margin-top: 12px; } .field label { font-weight: 600; color: var(--ink); } .field input, .field textarea { display: block; width: 100%; padding: 12px 16px; border-radius: 14px; border: 1px solid #cbc7e2; font: inherit; background: rgba(255, 255, 255, .85); } form button { margin-top: 16px; border: 0; padding: 15px 26px; border-radius: 99px; background: var(--ink); color: #fff; font: 400 14px Unbounded; cursor: pointer; } .links a { margin-right: 18px; } small { display: block; margin-top: 22px; font-size: 13px; }
+@media (max-width: 860px) { html { scroll-snap-type: y proximity; } .top { padding: 16px 20px; } .dots { display: none; } section { height: auto; min-height: 100svh; padding: 84px 20px 90px; } .half { margin: 44vh 0 0 !important; align-self: flex-end; background: rgba(255, 255, 255, .8); } .mid ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; text-align: left; font-size: 13.5px; } .mid { min-height: calc(100svh - 170px); } }
+@media (prefers-reduced-motion: reduce) { .w, .in .w { opacity: 1; transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<nav class="top"><a class="brand" href="#top"></a><a class="cta" href="#contact">Start a project</a></nav><nav class="dots" aria-label="Sections"></nav>
+<main id="m"></main>
+<script src="../../js/models/jet.js"></script><script src="../../js/models/drone.js"></script><script src="../../js/models/radio.js"></script><script src="../../js/models/car.js"></script><script src="../../js/models/speaker.js"></script><script src="../../js/models/mark.js"></script><script src="../shared/content.js"></script><script src="../shared/three.js"></script>
+<script>
+(async () => {
+  const P = PEAK, $ = (s) => document.querySelector(s), S = P.services.items;
+  $('.brand').innerHTML = `${P.mark(20)} Peak Solutions`;
+  const mid = (id, shape, a, b) => `<section id="${id}" data-shape="${shape}"><div class="mid"><div class="w">${a}</div><div class="w">${b}</div></div></section>`, half = (id, shape, x, right) => `<section id="${id}" data-shape="${shape}" data-side="${right ? 1 : -1}"><div class="half w ${right ? 'right' : ''}">${x}</div></section>`;
+  $('#m').innerHTML = mid('top', 'wave', `<h1>${P.title}</h1>`, `<p>${P.lede}</p>`) +
+    P.devices.map((d) => mid(d.id, d.id, `<h2>${d.title}</h2>`, `<p>${d.lede} <b>${d.who}, ${d.work ? d.when : d.when.toLowerCase()}.</b></p><ul>${d.tech.map(([a]) => `<li><b>${a}</b></li>`).join('')}</ul>`)).join('') +
+    S.map(([a, b, l], i) => half(i ? `s${i}` : 'services', ['chip', 'pulse', 'prompt', 'net'][i], `<h2>${P.esc(a)}</h2><p>${b}</p><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul>`, i % 2)).join('') +
+    half('process', 'four', `<h2>${P.process.title}</h2><ul>${P.process.steps.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>`, 0) +
+    half('record', 'stairs', `<h2>${P.record.title}</h2><ul>${P.record.items.map(([y, w, t]) => `<li><b>${P.esc(t)}</b>${w}, ${y}</li>`).join('')}</ul><p>${P.record.lede}</p>`, 1) +
+    half('lab', 'speaker', `<h2>${P.lab.title}</h2><ul>${P.lab.items.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>`, 0) +
+    half('contact', 'mark', `<h2>${P.contact.title}</h2><p>${P.contact.lede}</p><form>${P.fields()}<button>Send message</button></form><p class="links"><a href="mailto:${P.contact.email}">${P.contact.shown}</a>${P.contact.links.map(([a, u]) => `<a href="${u}">${a}</a>`).join('')}</p><small>${P.footer}</small>`, 1);
+  P.mail($('form'));
+  const secs = [...document.querySelectorAll('section')]; $('.dots').innerHTML = secs.map((s) => `<a href="#${s.id}" aria-label="${s.querySelector('h1,h2').textContent}"></a>`).join('');
+  if (P.query.has('at')) document.getElementById(P.query.get('at')).scrollIntoView({ behavior: 'instant' });
+  const show = (i) => { secs.forEach((s, k) => s.classList.toggle('in', k === i)); document.querySelectorAll('.dots a').forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }; show(0);
+
+  const { THREE, load } = await PEAK3D(), N = innerWidth < 860 ? 16000 : 34000, R = Math.random;
+  const r = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: false, alpha: true }); r.setPixelRatio(Math.min(2, devicePixelRatio));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 60);
+  // Shapes: N points each.
+  const fromTris = (tris, turn) => { const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...turn)), n = tris.length / 9, sum = new Float32Array(n), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(); let tot = 0;
+    for (let i = 0; i < n; i++) { a.fromArray(tris, i * 9); b.fromArray(tris, i * 9 + 3).sub(a); c.fromArray(tris, i * 9 + 6).sub(a); tot += Math.pow(b.cross(c).length(), .72); sum[i] = tot; }
+    const out = new Float32Array(N * 3); for (let k = 0; k < N; k++) { const w = (k + R()) / N * tot; let lo = 0, hi = n - 1; while (lo < hi) { const q = (lo + hi) >> 1; sum[q] < w ? lo = q + 1 : hi = q; } let u = R(), v = R(); if (u + v > 1) { u = 1 - u; v = 1 - v; } a.fromArray(tris, lo * 9); b.fromArray(tris, lo * 9 + 3).sub(a); c.fromArray(tris, lo * 9 + 6).sub(a); a.addScaledVector(b, u).addScaledVector(c, v).applyMatrix4(m).toArray(out, k * 3); } return shuffle(out); };
+  const shuffle = (o) => { for (let i = N - 1; i > 0; i--) { const j = (R() * (i + 1)) | 0; for (let q = 0; q < 3; q++) { const t = o[i * 3 + q]; o[i * 3 + q] = o[j * 3 + q]; o[j * 3 + q] = t; } } return o; };
+  const make = (f) => { const o = new Float32Array(N * 3); for (let i = 0; i < N; i++) o.set(f(i / N), i * 3); return shuffle(o); };
+  const J = (s = .02) => (R() + R() - 1) * s, line = (pts, t) => { const L = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1])), T = L.reduce((a, b) => a + b); let d = t * T, i = 0; while (i < L.length - 1 && d > L[i]) d -= L[i++]; const k = Math.min(1, d / L[i]); return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k + J(), pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k + J(), J(.12)]; };
+  const F = {
+    wave: () => make(() => { const x = (R() * 2 - 1) * 2.7, z = (R() * 2 - 1) * 1.7; return [x, Math.sin(x * 1.7 + z) * .24 + Math.cos(z * 2.6 - x) * .17 + J(.05) - .1, z]; }),
+    chip: () => make((t) => { if (t < .42) { const g = Math.floor(R() * 5), b = R() * 1.0 - .5; return R() < .5 ? [(g - 2) * .22 + J(.03), b, J(.05)] : [b, (g - 2) * .22 + J(.03), J(.05)]; } if (t < .7) return line([[-.72, -.72], [.72, -.72], [.72, .72], [-.72, .72], [-.72, -.72]], R()); const k = Math.floor(R() * 7) - 3, s = .74 + R() * .36, q = Math.floor(R() * 4), p = [[k * .2, s], [k * .2, -s], [s, k * .2], [-s, k * .2]][q]; return [p[0] + J(.05), p[1] + J(.05), J(.06)]; }),
+    pulse: () => make((t) => t < .8 ? line([[-1.2, 0], [-.6, 0], [-.42, .22], [-.24, -.28], [0, 1.0], [.22, -.85], [.4, .2], [.6, 0], [1.2, 0]], R()) : [(R() * 2 - 1) * 1.2, Math.round((R() * 2 - 1) * 4) / 4, J(.03) - .2]),
+    prompt: () => make((t) => t < .4 ? line([[-.8, .55], [-.2, 0], [-.8, -.55]], R()) : t < .6 ? line([[.0, -.55], [.75, -.55]], R()) : line([[-1.2, -.95], [1.2, -.95], [1.2, .95], [-1.2, .95], [-1.2, -.95]], R())),
+    net: () => { const n = Array.from({ length: 13 }, (_, i) => { const a = i * 2.4, q = .28 + .075 * i; return [Math.cos(a) * q, Math.sin(a) * q, (R() - .5) * .9]; }); return make((t) => { const i = (R() * 13) | 0; if (t < .55) { const a = R() * 6.28, b = Math.acos(2 * R() - 1), q = .1; return [n[i][0] + q * Math.sin(b) * Math.cos(a), n[i][1] + q * Math.sin(b) * Math.sin(a), n[i][2] + q * Math.cos(b)]; } const j = (i + 1 + ((R() * 3) | 0)) % 13, k = R(); return [0, 1, 2].map((q) => n[i][q] + (n[j][q] - n[i][q]) * k + J(.01)); }); },
+    four: () => make(() => { const i = (R() * 4) | 0, a = R() * 6.28, b = Math.acos(2 * R() - 1), q = .16 + .075 * i; return [-1.05 + i * .66 + q * Math.sin(b) * Math.cos(a), -.5 + i * .33 + q * Math.cos(b), q * Math.sin(b) * Math.sin(a)]; }),
+    stairs: () => make(() => { const i = (R() * 3) | 0, h = [.6, 1.15, 1.7][i], f = (R() * 3) | 0, p = [R() - .5, R(), R() - .5]; if (f === 0) p[0] = R() < .5 ? -.5 : .5; else if (f === 1) p[1] = R() < .5 ? 0 : 1; else p[2] = R() < .5 ? -.5 : .5; return [(i - 1) * .74 + p[0] * .56, p[1] * h - .9, p[2] * .56]; }),
+  };
+  const TURN = { jet: [.5, -.85, 0], drone: [.62, -.7, 0], radio: [.12, .45, 0], car: [.3, -.75, 0], speaker: [.18, -.45, 0], mark: [0, -.25, 0] }, cache = {};
+  const shape = (n) => cache[n] ||= F[n] ? Promise.resolve(F[n]()) : load(n).then((d) => { const a = []; let len = 0; d.parts.forEach((p) => { const q = p.mesh.geometry.index ? p.mesh.geometry.toNonIndexed().attributes.position.array : p.mesh.geometry.attributes.position.array; a.push(q); len += q.length; }); const all = new Float32Array(len); let o = 0; a.forEach((q) => { all.set(q, o); o += q.length; }); const o3 = fromTris(all, TURN[n]); for (let q = 0; q < o3.length; q++) o3[q] *= n === 'mark' ? 1 : 1.24; return o3; });
+  const geo = new THREE.BufferGeometry(), A = new THREE.BufferAttribute(await shape('wave').then((a) => a.slice()), 3), B = new THREE.BufferAttribute(new Float32Array(A.array), 3), sd = new THREE.BufferAttribute(Float32Array.from({ length: N }, R), 1);
+  geo.setAttribute('position', A); geo.setAttribute('b', B); geo.setAttribute('sd', sd);
+  const U = { t: { value: 1 }, now: { value: 0 }, px: { value: 1 }, ptr: { value: new THREE.Vector3(9, 9, 0) }, swirl: { value: P.still ? 0 : 1 } };
+  const pts = new THREE.Points(geo, new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false,
+    vertexShader: `attribute vec3 b; attribute float sd; uniform float t, now, px, swirl; uniform vec3 ptr; varying vec3 c; varying float al;
+      void main() { float k = smoothstep(0., 1., clamp(t * 1.7 - sd * .7, 0., 1.)), arc = sin(k * 3.1416) * swirl; vec3 p = mix(position, b, k);
+        float a = arc * (1.4 + sd * 1.8); p.xz = mat2(cos(a), -sin(a), sin(a), cos(a)) * p.xz; p += arc * .55 * vec3(sin(sd * 41.), cos(sd * 67.), sin(sd * 93.));
+        p += swirl * .006 * vec3(sin(now + sd * 50.), cos(now * 1.1 + sd * 70.), sin(now * .9 + sd * 30.));
+        vec4 w = modelMatrix * vec4(p, 1.); vec2 d = w.xy - ptr.xy; float q = length(d); w.xy += normalize(d + .0001) * .34 * exp(-q * q * 9.); w.z += .3 * exp(-q * q * 9.);
+        float h = clamp(.5 + w.x * .3 - w.y * .22 + (sd - .5) * .16, 0., 1.);
+        c = h < .33 ? mix(vec3(.02, .62, .78), vec3(.12, .28, 1.), h * 3.) : h < .66 ? mix(vec3(.12, .28, 1.), vec3(.49, .14, .98), h * 3. - 1.) : mix(vec3(.49, .14, .98), vec3(1., .20, .56), h * 3. - 2.);
+        vec4 m = viewMatrix * w; al = .5 + .45 * sd; gl_Position = projectionMatrix * m; gl_PointSize = px * (1.4 + 2.2 * sd * sd * sd) * 7. / -m.z; }`,
+    fragmentShader: 'varying vec3 c; varying float al; void main() { float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(c, al * smoothstep(.5, .32, d)); }' }));
+  pts.frustumCulled = false; const rig = new THREE.Group(); rig.add(pts); scene.add(rig);
+  const size = () => { const w = innerWidth, h = innerHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.position.z = w / h < 1 ? 8.6 : 6.1; U.px.value = Math.min(2, devicePixelRatio) * (h / 900) * 1.15; cam.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
+  let cur = -1, tok = 0, x = 0, y = 0, tx = 0, ty = 0, ry = 0, mx = 0, last = 0;
+  const go = async (i) => { cur = i; show(i); const my = ++tok, s = secs[i], to = await shape(s.dataset.shape); if (my !== tok) return;
+    if (U.t.value < 1) { const k = U.t.value; for (let q = 0; q < N; q++) { const e = Math.max(0, Math.min(1, k * 1.7 - sd.array[q] * .7)), m = e * e * (3 - 2 * e); for (let j = 0; j < 3; j++) A.array[q * 3 + j] += (B.array[q * 3 + j] - A.array[q * 3 + j]) * m; } } else A.array.set(B.array);
+    B.array.set(to); A.needsUpdate = B.needsUpdate = true; U.t.value = 0; const tall = innerWidth < innerHeight; tx = tall ? 0 : -(+s.dataset.side || 0) * 1.0; ty = tall ? (s.dataset.side ? .95 : i ? .42 : 0) : 0; };
+  addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const h = Math.tan(Math.PI / 12) * cam.position.z; U.ptr.value.set((e.clientX / innerWidth * 2 - 1) * h * cam.aspect, -(e.clientY / innerHeight * 2 - 1) * h, 0); mx = e.clientX / innerWidth - .5; });
+  document.documentElement.addEventListener('pointerleave', () => U.ptr.value.set(9, 9, 0));
+  P.devices.forEach((d) => shape(d.id)); if (P.query.has('at')) { U.t.value = 1; }
+  r.setAnimationLoop((t) => { const dt = Math.min(.05, (t - last) / 1000); last = t; const i = secs.findIndex((s) => { const b = s.getBoundingClientRect(); return b.top < innerHeight * .55 && b.bottom > innerHeight * .45; }); if (i >= 0 && i !== cur) go(i);
+    U.now.value = t / 1000; U.t.value = P.still || P.query.has('done') ? 1 : Math.min(1, U.t.value + dt / 2.1); x += (tx - x) * .07; y += (ty - y) * .07; if (P.query.has('done')) { x = tx; y = ty; } ry += (mx * .7 - ry) * .05; rig.position.set(x, y, 0); rig.rotation.y = ry + (P.still ? 0 : Math.sin(t / 4000) * .16); r.render(scene, cam); window.READY = U.t.value; });
+})();
+</script>
+</body>
+</html>

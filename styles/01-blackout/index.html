@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, Blackout</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Blackout: machined metal coming together out of the dark. Every device is a film that plays when you reach it. */
+:root { --bg: #000; --hi: #f5f7fa; --mid: #9aa3b0; --low: #5b6472; --line: #23272e; --ice: #b9ccff; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-snap-type: y proximity; background: var(--bg); }
+body { font: 400 17px/1.5 Onest, system-ui, sans-serif; color: var(--mid); -webkit-font-smoothing: antialiased; }
+a { color: inherit; } ul, ol { list-style: none; padding: 0; } :focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; border-radius: 4px; }
+h1, h2, h3 { color: var(--hi); font-weight: 600; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+.silver { background: linear-gradient(178deg, #fff 18%, #aeb9cb 62%, #5f6b80 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .12em; }
+nav.top { position: fixed; z-index: 10; inset: 0 0 auto; display: flex; align-items: center; gap: 28px; padding: 16px clamp(20px, 4vw, 56px); font-size: 14px; background: linear-gradient(#000 20%, transparent); }
+nav.top a { text-decoration: none; } nav.top a:hover { color: var(--hi); } nav.top .brand { display: flex; gap: 12px; align-items: center; color: var(--hi); margin-right: auto; font-weight: 500; }
+.pill { display: inline-block; padding: 11px 22px; border-radius: 99px; background: var(--hi); color: #000 !important; font-weight: 500; text-decoration: none; border: 0; font: 500 15px/1.2 Onest, sans-serif; cursor: pointer; transition: background .2s; } .pill:hover { background: var(--ice); }
+nav.top .pill { padding: 8px 16px; font-size: 14px; }
+.act { position: relative; height: 100vh; min-height: 620px; scroll-snap-align: start; overflow: hidden; }
+.act canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.act .say { position: absolute; z-index: 2; opacity: 0; transform: translateY(26px); transition: opacity 1s .25s, transform 1s .25s cubic-bezier(.2,.7,.2,1); }
+.act.on .say { opacity: 1; transform: none; }
+.act .say h2 { font-size: clamp(38px, 5.6vw, 92px); }
+.act .say p { max-width: 27em; margin-top: 18px; font-size: clamp(16px, 1.35vw, 20px); }
+.act .by { color: var(--ice); font-weight: 500; margin: 0 0 12px !important; font-size: 16px !important; }
+.act .tech { position: absolute; z-index: 2; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: 64px; display: flex; gap: 30px; }
+.act .tech li { flex: 1; font-size: 14px; line-height: 1.4; opacity: 0; transform: translateY(16px); transition: opacity .7s, transform .7s; transition-delay: calc(.9s + var(--i) * .28s); }
+.act.on .tech li { opacity: 1; transform: none; }
+.act .tech b { display: block; font-size: clamp(18px, 1.9vw, 28px); letter-spacing: -.03em; font-weight: 600; color: var(--hi); margin-bottom: 4px; }
+.l { left: clamp(20px, 4vw, 56px); top: 16vh; width: min(560px, 44vw); } .r { right: clamp(20px, 4vw, 56px); top: 16vh; width: min(520px, 40vw); } .c { left: 0; right: 0; top: 12vh; text-align: center; } .c p, .c .by { margin-inline: auto !important; } .act .c h2 { max-width: 12em; margin: auto; font-size: clamp(36px, 4.6vw, 76px); }
+#hero .say { inset: 14vh 20px auto; text-align: center; } #hero h1 { font-size: clamp(44px, 8vw, 136px); letter-spacing: -.05em; } #hero p { margin: 14px auto 26px; max-width: 34em; }
+#hero::after { content: ""; position: absolute; inset: auto 0 0; height: 22vh; background: linear-gradient(transparent, #000); }
+section.flow { padding: clamp(90px, 13vw, 200px) clamp(20px, 4vw, 56px); max-width: 1500px; margin: auto; scroll-snap-align: start; }
+section.flow > h2 { font-size: clamp(40px, 6.6vw, 108px); max-width: 11em; } section.flow > p { max-width: 32em; font-size: 20px; margin: 20px 0 0; }
+.edge { position: relative; border-radius: 28px; background: linear-gradient(160deg, #14171c, #07080a 60%); padding: clamp(24px, 2.6vw, 40px); overflow: hidden; }
+.edge::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(150deg, #6d7a90, #1b1e24 34%, #0d0f12 70%, #46506a); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.svc { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-top: 56px; } .svc .edge { min-height: 330px; display: flex; flex-direction: column; } .svc h3 { font-size: clamp(26px, 2.8vw, 44px); } .svc p { margin: 14px 0 auto; max-width: 25em; } .svc li { display: inline-block; margin: 22px 20px 0 0; color: var(--hi); font-size: 15px; }
+.svc .edge:nth-child(4n+2), .svc .edge:nth-child(4n+3) { } .svc .edge:nth-child(3) { order: 4; } 
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 60px; gap: 30px; } .steps li { padding-top: 26px; position: relative; } .steps li::before { content: ""; position: absolute; top: 0; left: 0; right: -30px; height: 1px; background: linear-gradient(90deg, var(--ice), var(--line) 60%); } .steps h3 { font-size: 26px; margin-bottom: 8px; }
+.job { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px 60px; align-items: end; padding: 54px 0; border-bottom: 1px solid var(--line); } .job .y { font-size: clamp(52px, 9.4vw, 160px); font-weight: 600; letter-spacing: -.065em; line-height: .9; } .job h3 { font-size: 26px; margin: 4px 0 10px; } .job .w { color: var(--ice); }
+.lab { display: flex; flex-wrap: wrap; gap: 8px 44px; margin-top: 36px; } .lab li { font-size: 17px; } .lab b { color: var(--hi); font-weight: 500; display: block; }
+#contact { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; } #contact h2 { font-size: clamp(40px, 5.6vw, 88px); } .field { margin-bottom: 18px; } .field label { display: block; font-size: 14px; margin-bottom: 6px; } .field input, .field textarea { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid #333945; background: #0b0d10; color: var(--hi); font: inherit; } .links a { display: inline-block; margin: 26px 24px 0 0; color: var(--hi); }
+footer { padding: 30px clamp(20px, 4vw, 56px) 80px; font-size: 13px; color: var(--low); display: flex; justify-content: space-between; align-items: center; } footer .word { height: 18px; color: var(--mid); }
+@media (max-width: 800px) {
+  html { scroll-snap-type: none; } nav.top a:not(.brand):not(.pill) { display: none; } .act { height: 100svh; }
+  .act .say, #hero .say { left: 20px !important; right: 20px !important; width: auto; top: 11vh; text-align: left; } .act .say p { font-size: 15px; }
+  .act .tech { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; bottom: 60px; } .act .tech li { font-size: 12.5px; } .act .tech b { font-size: 16px; }
+  .svc, .steps, .job, #contact { grid-template-columns: 1fr; } .svc .edge { min-height: 230px; }
+}
+@media (prefers-reduced-motion: reduce) { .act .say, .act .tech li { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="#hero"></a><a href="#services">Services</a><a href="#record">Track record</a><a href="#lab">Lab</a><a class="pill" href="#contact">Start a project</a></nav>
+<main id="m"></main><footer id="foot"></footer>
+<script src="../shared/content.js"></script>
+<script>
+(() => {
+  const P = PEAK, $ = (s) => document.querySelector(s), side = { jet: 'l', drone: 'r', radio: 'l', car: 'c', speaker: 'l' };
+  $('.brand').innerHTML = `${P.mark(18)} Peak Solutions`;
+  $('#m').innerHTML = `<section class="act" id="hero" data-id="jet"><canvas aria-hidden="true"></canvas><div class="say"><h1 class="silver">${P.title}</h1><p>${P.lede}</p><a class="pill" href="#contact">Start a project</a></div></section>` +
+    P.devices.map((d) => `<section class="act" id="${d.id}" data-id="${d.id}"><canvas aria-hidden="true"></canvas><div class="say ${side[d.id]}"><p class="by">${d.who}, ${d.work ? d.when : d.when.toLowerCase()}</p><h2 class="silver">${d.title}</h2><p>${d.lede}</p></div><ul class="tech">${d.tech.map(([a, b], i) => `<li style="--i:${i}"><b>${a}</b>${b}</li>`).join('')}</ul></section>`).join('') +
+    `<section class="flow" id="services"><h2 class="silver">${P.services.title}</h2><p>${P.services.lede}</p><div class="svc">${P.services.items.map(([a, b, l]) => `<div class="edge"><h3>${P.esc(a)}</h3><p>${b}</p><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+     <ol class="steps" id="process">${P.process.steps.map(([a, b]) => `<li><h3>${a}</h3>${b}</li>`).join('')}</ol></section>
+     <section class="flow" id="record"><h2 class="silver">${P.record.title}</h2><p>${P.record.lede}</p>${P.record.items.map(([y, w, t, x]) => `<article class="job"><div class="y silver">${y}</div><div><p class="w">${w}</p><h3>${P.esc(t)}</h3><p>${x}</p></div></article>`).join('')}
+     <div id="lab" style="padding-top:110px"><h3 style="font-size:clamp(30px,3.6vw,56px)">${P.lab.title}</h3><ul class="lab">${P.lab.items.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul></div></section>
+     <section class="flow" id="contact"><div><h2 class="silver">${P.contact.title}</h2><p style="margin-top:18px;font-size:19px">${P.contact.lede}</p><p class="links"><a href="mailto:${P.contact.email}">${P.contact.shown}</a>${P.contact.links.map(([a, u]) => `<a href="${u}">${a}</a>`).join('')}</p></div><form class="edge">${P.fields()}<button class="pill">Send message</button></form></section>`;
+  $('#foot').innerHTML = `${P.word()}<span>${P.footer}</span>`; P.mail($('form'));
+
+  // Each act plays its film once it fills the window, and runs it back when it leaves.
+  const N = 48, phone = innerWidth < 800, zoom = { hero: .96, jet: .84, drone: .74, radio: .82, car: .72, speaker: .8 };
+  const shift = { hero: [0, .2], jet: [.16, .02], drone: [-.18, -.02], radio: [.18, -.05], car: [0, .1], speaker: [.2, -.04] };
+  const acts = [...document.querySelectorAll('.act')].map((el) => {
+    const film = P.strip(el.querySelector('canvas'), (i) => `img/${el.dataset.id}/${String(i).padStart(2, '0')}.webp`, N, { zoom: zoom[el.id] });
+    const [sx, sy] = phone ? el.id === 'hero' ? [0, .14] : [0, .04] : shift[el.id]; el.querySelector('canvas').style.transform = `translate(${sx * 100}%, ${sy * 100}%)`;
+    if (phone) { film.opt.fit = 'contain'; film.opt.zoom = 1.7; }
+    return { el, film, on: false };
+  });
+  const jump = P.query.get('at');                                          // ?at=radio opens there, finished, for pictures
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const a = acts.find((x) => x.el === e.target); if (e.isIntersecting) a.film.load();
+    const on = e.intersectionRatio > .5; if (on === a.on) return; a.on = on; a.el.classList.toggle('on', on);
+    if (jump || P.query.has('done')) a.film.show(1); else if (on) a.film.play(1, 3200); else if (e.intersectionRatio === 0) a.film.show(0);
+  }), { threshold: [0, .3, .51, .9] });
+  acts.forEach((a) => io.observe(a.el));
+  if (jump) addEventListener('load', () => document.getElementById(jump).scrollIntoView({ behavior: 'instant' }));
+})();
+</script>
+</body>
+</html>

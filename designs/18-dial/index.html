@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions design 18, Dial</title>
+<meta name="description" content="Design study 18 for the Peak Solutions site: the opening screen is an instrument, and a large rotary dial turns the devices apart and together.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Poppins:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root {
+  /* Dial: the opening screen is an instrument. A dial rising from the bottom edge turns the sequence; the page below is its panels. */
+  --ink: #0C0C0D; --ink-2: #3A3A3F; --mute: #74747B; --line: #CBCBD1; --paper: #FFFFFF;   /* black, white, and three greys: text, marks, rules */
+  --letter: "Michroma", "Eurostile", "Arial Black", sans-serif;      /* the lettering: wide capitals, small */
+  --text: "Poppins", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ps-ink: var(--ink); --ps-mono: var(--mono); --ps-line: var(--line); --ps-mute: var(--mute);
+  --pad: clamp(18px, 3.2vw, 48px);
+  --d: min(86vh, 96vw);          /* the dial, across */
+  --rise: .256;                  /* how much of it shows above the bottom edge */
+  --col: 27%;                    /* the text column either side of the window */
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); color: var(--ink); font: 300 16px/1.6 var(--text); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.mono { font: 500 11px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.letter { font-family: var(--letter); font-weight: 400; text-transform: uppercase; }
+/* a nameplate: a small black plate, engraved, with a screw at either end */
+.plate { display: inline-flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 2px; background: var(--ink); color: #FFFFFF; font: 400 9px/1 var(--letter); letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; }
+.plate::before, .plate::after { content: ""; flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--mute); }
+a.plate, button.plate { text-decoration: none; cursor: pointer; border: 1px solid var(--ink); transition: background .2s, color .2s; }
+a.plate:hover, button.plate:hover { background: var(--paper); color: var(--ink); }
+
+/* ---------- the instrument ---------- */
+.inst { position: relative; height: 100vh; min-height: 620px; overflow: hidden; }
+.bar { position: absolute; z-index: 6; inset: 0 0 auto 0; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 var(--pad); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 500 11px/1 var(--text); letter-spacing: .32em; white-space: nowrap; }
+.bar nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+.bar nav a:not(.plate) { text-decoration: none; }
+.bar nav a:not(.plate):hover { text-decoration: underline; text-underline-offset: 6px; }
+/* the window the device is seen through: thin double rules either side */
+.win { position: absolute; left: var(--col); right: var(--col); top: 56px; bottom: 0; border-inline: 3px double var(--line); }
+#stage { position: absolute; inset: 0; }
+.left, .right { position: absolute; z-index: 3; top: clamp(84px, 15vh, 150px); width: calc(var(--col) - var(--pad) - clamp(16px, 2vw, 30px)); }
+.left { left: var(--pad); height: 60vh; }
+.right { right: max(var(--pad), 46px); height: 56vh; }
+.cap { position: absolute; inset: 0 0 auto 0; display: grid; justify-items: start; gap: 14px; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.cap[data-cap="hero"] { opacity: 1; visibility: visible; }
+.cap .mono { color: var(--mute); }
+.cap h1, .cap h2 { font: 400 clamp(15px, 1.5vw, 22px)/1.34 var(--letter); letter-spacing: .05em; text-transform: uppercase; }
+.cap .lede { font-size: clamp(14px, 1.08vw, 16px); line-height: 1.6; color: var(--ink-2); }
+.cap .acts { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 4px; }
+.cap .acts a:not(.plate) { font-size: 14px; font-weight: 400; text-underline-offset: 5px; }
+.cap .who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.cap .ps-wordmark { width: min(210px, 80%); height: auto; }
+/* what the device is made of: a lamp for each row, lit as that part of it is built */
+.rows { position: absolute; inset: 0 0 auto 0; border-top: 3px double var(--line); opacity: 0; visibility: hidden; }
+.rows li { display: grid; grid-template-columns: 11px minmax(0, 1fr); column-gap: 12px; padding: 11px 0 12px; border-bottom: 1px solid var(--line); opacity: .34; transition: opacity .45s; }
+.rows li::before { content: ""; width: 9px; height: 9px; margin-top: 3px; border: 1px solid var(--ink); border-radius: 50%; transition: background .3s; }
+.rows li.on { opacity: 1; }
+.rows li.on::before { background: var(--ink); }
+.rows b { grid-column: 2; font: 400 10px/1.5 var(--letter); letter-spacing: .14em; text-transform: uppercase; }
+.rows span { grid-column: 2; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+#readout { position: absolute; inset: 0 0 auto 0; }
+.hint { position: absolute; z-index: 3; left: var(--pad); bottom: 26px; color: var(--mute); line-height: 1.9; }
+@media (prefers-reduced-motion: reduce) { .rows li, .rows li::before { transition: none; } }
+
+/* the dial */
+.dial { position: absolute; z-index: 4; left: 50%; top: calc(100% - var(--d) * var(--rise)); width: var(--d); height: var(--d); transform: translateX(-50%); touch-action: pan-y; }
+.dial svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 -8px 22px rgba(0, 0, 0, .07)); }
+.dial svg:focus-visible { outline: none; }
+.dial svg:focus-visible .face { stroke-width: 4; }
+.dial .face { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; cursor: grab; }
+.dial .held .face { cursor: grabbing; }
+.dial .inner { fill: none; stroke: var(--line); stroke-width: 1; pointer-events: none; }
+.dial .rim { fill: none; stroke: var(--ink); stroke-width: .8; pointer-events: none; }
+.dial #rotor { pointer-events: none; }
+.dial .tk { stroke: var(--mute); stroke-width: 1; }
+.dial .det { stroke: var(--ink); stroke-width: 2.4; }
+.dial .kn { stroke: var(--line); stroke-width: 1; }
+.dial .lab { font: 400 16.5px var(--letter); letter-spacing: 5px; fill: var(--ink); text-anchor: middle; }
+.dial .idx { fill: var(--ink); pointer-events: none; }
+.dial .big { font: 400 56px var(--letter); fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.dial .of { font: 500 15px var(--mono); letter-spacing: 3px; fill: var(--mute); text-anchor: middle; pointer-events: none; }
+.dial .wait { stroke: var(--line); stroke-width: 2; pointer-events: none; }
+.dial .wait.go { stroke: var(--ink); stroke-dasharray: 72; stroke-dashoffset: calc(72 * (1 - var(--idle, 0))); }
+
+@media (max-width: 900px) {
+  :root { --d: 150vw; --rise: .235; --col: 0%; }
+  .inst { height: 100vh; height: 100svh; min-height: 640px; }
+  .bar { height: 48px; }
+  .bar nav a:not(.plate) { display: none; }
+  .win { top: 322px; border-inline: 0; border-top: 3px double var(--line); }
+  .left { left: var(--pad); right: var(--pad); top: 58px; width: auto; height: 200px; }
+  .cap { gap: 8px; }
+  .cap h1, .cap h2 { font-size: 14px; }
+  .cap .lede { font-size: 13px; line-height: 1.5; }
+  .cap[data-cap="hero"] .acts a:not(.plate) { display: none; }
+  .right { left: var(--pad); right: var(--pad); top: 262px; width: auto; height: 56px; }
+  .rows { border-top: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .rows li { display: flex; align-items: center; gap: 6px; padding: 0; border: 0; }
+  .rows li::before { width: 7px; height: 7px; margin: 0; }
+  .rows b { font-size: 8.5px; letter-spacing: .1em; }
+  .rows span, #readout, .hint { display: none; }
+  .dial .lab { font-size: 22px; letter-spacing: 4px; }
+}
+@media (max-width: 420px) { .brand span { display: none; } }
+
+/* ---------- the panels below ---------- */
+.panel { padding: 0 var(--pad); }
+.panel-in { max-width: 1240px; margin: 0 auto; padding: 22px 0 clamp(54px, 7.5vw, 104px); border-top: 3px double var(--ink); }
+.ph { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 40px; align-items: end; margin-bottom: clamp(22px, 3vw, 38px); }
+.ph .plate { justify-self: start; grid-column: 1 / -1; }
+.ph h2 { font: 400 clamp(17px, 2.1vw, 29px)/1.3 var(--letter); letter-spacing: .04em; text-transform: uppercase; }
+.ph p { max-width: 34em; color: var(--ink-2); }
+.ruled { border-top: 1px solid var(--ink); }
+.ruled > li { display: grid; grid-template-columns: 84px minmax(0, 300px) minmax(0, 1fr) minmax(0, 260px); column-gap: clamp(14px, 2.4vw, 36px); align-items: start; padding: 16px 0 17px; border-bottom: 1px solid var(--line); }
+.ruled .ix { color: var(--mute); padding-top: 2px; white-space: nowrap; }
+.ruled h3 { font: 400 clamp(11.5px, 1.02vw, 13.5px)/1.5 var(--letter); letter-spacing: .1em; text-transform: uppercase; }
+.ruled h3 small { display: block; margin-top: 6px; font: 500 10.5px/1.4 var(--mono); letter-spacing: .12em; color: var(--mute); }
+.ruled p { font-size: 15px; line-height: 1.55; color: var(--ink-2); max-width: 40em; }
+.ruled .side { display: flex; align-items: flex-start; gap: 14px; font: 500 10.5px/1.8 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.ruled .side .ps-icon { flex: none; width: 34px; height: 34px; }
+.ruled .side img { width: 132px; height: 99px; object-fit: contain; margin: -16px 0 -18px auto; mix-blend-mode: multiply; }
+.contact { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 30px clamp(24px, 5vw, 80px); align-items: start; }
+form { display: grid; gap: 18px; }
+.field { display: grid; gap: 8px; justify-items: start; }
+.field label { display: inline-flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 2px; background: var(--ink); color: #FFFFFF; font: 400 8.5px/1 var(--letter); letter-spacing: .3em; }
+.field label::before, .field label::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--mute); }
+.field input, .field textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--ink); border-radius: 2px; background: var(--paper); font: 400 16px/1.45 var(--text); resize: vertical; }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+form .plate { justify-self: start; padding: 12px 16px; font-size: 10px; }
+.links { border-top: 1px solid var(--ink); }
+.links a { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 400; }
+.links a::after { content: "↗"; }
+.links a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px; max-width: 1240px; margin: 0 auto; padding: 20px 0 28px; border-top: 3px double var(--ink); color: var(--mute); }
+.foot .ps-wordmark { width: 124px; height: auto; color: var(--ink); }
+.foot-wrap { padding: 0 var(--pad); }
+@media (max-width: 900px) {
+  .ph { grid-template-columns: minmax(0, 1fr); }
+  .ruled > li { grid-template-columns: 64px minmax(0, 1fr); row-gap: 8px; }
+  .ruled > li > :nth-child(n+3) { grid-column: 2; }
+  .ruled .side img { width: 110px; height: 82px; margin: 0; }
+  .contact { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<main>
+<section class="inst" id="top" aria-label="Introduction">
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="Peak Solutions, back to top"></a>
+    <nav class="mono" aria-label="Sections"></nav>
+  </header>
+  <div class="win"><div id="stage"></div></div>
+  <div class="left" id="caps"></div>
+  <div class="right" id="rows" aria-hidden="true"></div>
+  <p class="hint mono" aria-hidden="true">Turn the dial<br>Drag · wheel · ← →</p>
+  <div class="dial" id="dial"></div>
+</section>
+
+<section class="panel" id="services"><div class="panel-in"></div></section>
+<section class="panel" id="process"><div class="panel-in"></div></section>
+<section class="panel" id="record"><div class="panel-in"></div></section>
+<section class="panel" id="lab"><div class="panel-in"></div></section>
+<section class="panel" id="contact"><div class="panel-in"></div></section>
+</main>
+<div class="foot-wrap"><footer class="foot mono"></footer></div>
+
+<script src="../../js/models/jet.js"></script>
+<script src="../../js/models/drone.js"></script>
+<script src="../../js/models/radio.js"></script>
+<script src="../../js/models/car.js"></script>
+<script src="../../js/models/speaker.js"></script>
+<script src="../../js/models/mark.js"></script>
+<script src="../../js/main.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { C, N, CH, esc, two, clamp, lerp } = PSKit;
+  const $ = (s) => document.querySelector(s);
+
+  /* ---------- words ---------- */
+  $('.brand').innerHTML = `${PSKit.mark(20)}<span>${C.brand}</span>`;
+  $('.bar nav').innerHTML = C.sections.map(([id, name]) => (id === 'contact' ? '' : `<a href="#${id}">${name}</a>`)).join('') + `<a class="plate" href="#contact">${C.hero.cta}</a>`;
+  $('#caps').innerHTML = `
+    <div class="cap" data-cap="hero">
+      <p class="mono">${C.hero.eyebrow}</p><h1>${C.hero.title}</h1><p class="lede">${C.hero.lede}</p>
+      <p class="acts"><a class="plate" href="#contact">${C.hero.cta}</a><a href="#record">${C.hero.cta2}</a></p>
+    </div>` + C.devices.map((d) => (d.id === 'mark' ? `
+    <div class="cap" data-cap="mark">
+      <p class="mono">${d.no} · ${d.kind}</p>${PSKit.wordmark()}<h2>${d.title}</h2><p class="lede">${d.lede}</p>
+      <p class="acts"><a class="plate" href="#contact">${C.hero.cta}</a><a href="#services">Services</a></p>
+    </div>` : `
+    <div class="cap" data-cap="${d.id}">
+      <p class="mono">${d.no} · ${d.kind}</p><h2>${esc(d.title)}</h2><p class="lede">${esc(d.lede)}</p><p class="who"><span class="plate">${d.client}</span><span class="mono">${d.when}</span></p>
+    </div>`)).join('');
+  $('#rows').innerHTML = C.devices.map((d) => PSKit.tech(d).replace('<ul class="tech">', `<ul class="rows" data-cap="${d.id}">`)).join('') + '<div id="readout"></div>';
+
+  const head = (name, title, lede) => `<header class="ph"><p class="plate">${name}</p><h2>${title}</h2>${lede ? `<p>${lede}</p>` : '<span></span>'}</header>`;
+  const row = (ix, name, text, side) => `<li><span class="ix mono">${ix}</span><h3>${name}</h3><p>${text}</p><div class="side">${side || ''}</div></li>`;
+  $('#services .panel-in').innerHTML = head('Services', C.services.title, C.services.lede) + `<ol class="ruled">${
+    C.services.items.map((s, i) => row(two(i + 1), esc(s.title), s.text, `${PSKit.icon(i)}<ul>${s.list.map((x) => `<li>${x}</li>`).join('')}</ul>`)).join('')}</ol>`;
+  $('#process .panel-in').innerHTML = head('Process', C.process.title, '') + `<ol class="ruled">${
+    C.process.steps.map(([t, x], i) => row(two(i + 1), t, x)).join('')}</ol>`;
+  $('#record .panel-in').innerHTML = head('Track record', C.record.title, C.record.lede) + `<ol class="ruled">${
+    C.record.items.map((r) => row(r.when, `${esc(r.title)}<small>${r.who}</small>`, r.text)).join('')}</ol>`;
+  $('#lab .panel-in').innerHTML = head('The lab', C.lab.title, '') + `<ol class="ruled">${
+    C.lab.items.map((l, i) => row(two(i + 1), `${l.title}<small>${l.tag}</small>`, l.text, l.id ? `<img src="../kit/img/${l.id}.png" alt="" loading="lazy">` : '')).join('')}</ol>`;
+  $('#contact .panel-in').innerHTML = head('Contact', C.contact.title, C.contact.lede) + `<div class="contact">
+    <form id="contact-form">${PSKit.fields()}<button class="plate" type="submit">${C.contact.send}</button></form>
+    <p class="links"><a href="mailto:${C.contact.email}">${C.contact.emailShown}</a>${C.contact.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</p></div>`;
+  $('.foot').innerHTML = `${PSKit.wordmark()}<span>${C.footer.org}</span><span>${C.footer.place} · © ${new Date().getFullYear()}</span>`;
+  PSKit.mailto('#contact-form');
+
+  /* ---------- the dial, drawn ---------- */
+  // One detent for the start and one for each device, STEP degrees apart; the
+  // rest of the ring is knurled. The rotor turns, the index mark and the
+  // number in the face stay put.
+  const STEP = 36, NAMES = ['Start', ...C.devices.map((d) => d.short)];
+  const at = (r, deg) => `${(r * Math.sin(deg * Math.PI / 180)).toFixed(1)} ${(-r * Math.cos(deg * Math.PI / 180)).toFixed(1)}`;
+  const ticks = Array.from({ length: 60 }, (_, k) => {
+    const deg = k * 6, detent = deg % STEP === 0 && deg / STEP <= N;
+    return deg > N * STEP ? '' : `<line class="${detent ? 'det' : 'tk'}" y1="-484" y2="${detent ? -450 : -469}" transform="rotate(${deg})"/>`;
+  }).join('');
+  const knurl = Array.from({ length: 67 }, (_, k) => `<line class="kn" y1="-484" y2="-456" transform="rotate(${N * STEP + 6 + k * 2})"/>`).join('');
+  const labels = NAMES.map((name, i) => `<g transform="rotate(${i * STEP})"><text class="lab" data-i="${i}"><textPath href="#dial-arc" startOffset="50%">${name.toUpperCase()}</textPath></text></g>`).join('');
+  $('#dial').innerHTML = `<svg id="dial-svg" viewBox="-500 -500 1000 1000" role="slider" tabindex="0" aria-label="Device" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="0" aria-valuetext="${NAMES[0]}">
+    <defs><path id="dial-arc" d="M ${at(415, -40)} A 415 415 0 0 1 ${at(415, 40)}"/></defs>
+    <circle class="face" r="498"/>
+    <circle class="rim" r="491.5"/>
+    <g id="rotor">${ticks}${knurl}${labels}</g>
+    <circle class="inner" r="396"/>
+    <path class="idx" d="M -12 -524 L 12 -524 L 0 -503 Z"/>
+    <text class="big" id="dial-n" y="-312">00</text>
+    <text class="of" y="-282">/ ${two(N)}</text>
+    <line class="wait" x1="-36" x2="36" y1="-266" y2="-266"/><line class="wait go" id="dial-wait" x1="-36" x2="36" y1="-266" y2="-266"/>
+  </svg>`;
+
+  /* ---------- the stage, seen through the window ---------- */
+  const wide = () => innerWidth > 900;
+  PSKit.stage({
+    host: '#stage',
+    area: () => (wide() ? { x0: 0.03, y0: 0.05, x1: 0.97, y1: 0.73 } : { x0: 0.03, y0: 0.04, x1: 0.97, y1: 0.72 }),
+    cloud: () => (wide() ? { x0: 0.03, y0: 0.03, x1: 0.97, y1: 0.78 } : { x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.76 }),
+    avoid: 'bottom',
+    fill: { x: 0.9, y: 0.92 },
+    callouts: false,                                                       // (the rows with their lamps say what is in it; the window keeps to the device)
+    readout: '#readout',
+  });
+
+  /* ---------- turning it ---------- */
+  // The dial's angle is the sequence: one detent a chapter, straight between
+  // them. Under the hand (a drag along the arc, or the wheel over it) the
+  // device comes apart and together with the turn, both ways; let go and it
+  // settles on a detent. Left alone for WALK_MS it clicks on to the next, and
+  // on opening it turns from the start to the first after OPEN_MS, which is
+  // time to read the opening text. (Where only the stills are showing, it
+  // holds off for STILLS_MS first, in case the models are still on their way.)
+  const WALK_MS = 6000, OPEN_MS = 4200, STILLS_MS = 8000;
+  const P = PSKit.player({ speed: 1.15, sway: 0.6 });
+  let card = 0;
+  PSKit.captions(P, '#caps', { shift: 14 });
+  PSKit.captions(P, '#rows', { shift: 0, adjust: (n, v) => (n === 3 ? v * (1 - card) : v) });
+  const fOf = (p) => { for (let i = 0; i < N; i++) if (p <= CH[i + 1]) return i + clamp((p - CH[i]) / (CH[i + 1] - CH[i])); return N; };
+  const pOf = (f) => { const i = Math.min(N - 1, Math.floor(f)); return lerp(CH[i], CH[i + 1], f - i); };
+
+  const svg = $('#dial-svg'), face = svg.querySelector('.face'), rotor = $('#rotor'), labs = [...svg.querySelectorAll('.lab')];
+  const frozen = new URLSearchParams(location.search).has('p');
+  let f = fOf(P.state.p), target = f, mode = 'free', hand = null, way = 0, wheelTimer = 0, lastStep = 0;
+  let lastInput = performance.now(), restFrom = 0, lastNow = 0;
+  const touched = () => { lastInput = performance.now(); };
+  ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach((type) => addEventListener(type, touched, { passive: true }));
+  const angleAt = (e) => { const r = svg.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+  // On to a detent: the nearest, or (having been turned one way) the next that way once well on the way to it.
+  const settle = (dir) => {
+    const lo = Math.floor(target + 1e-6), hi = Math.ceil(target - 1e-6);
+    const i = dir > 0 ? (target - lo > 0.12 ? hi : lo) : dir < 0 ? (hi - target > 0.12 ? lo : hi) : Math.round(target);
+    mode = 'free';
+    P.go(clamp(i, 0, N), { cut: false });
+  };
+  face.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    clearTimeout(wheelTimer);
+    hand = { a: angleAt(e), f };
+    target = f; mode = 'hand';
+    try { face.setPointerCapture(e.pointerId); } catch (err) { /* a pointer that is already gone */ }
+    svg.classList.add('held');
+    e.preventDefault();
+  });
+  face.addEventListener('pointermove', (e) => {
+    if (!hand) return;
+    const turned = ((angleAt(e) - hand.a + 540) % 360) - 180;              // degrees the pointer has gone round the dial's centre
+    target = clamp(hand.f - turned / STEP, 0, N);
+  });
+  const drop = () => { if (!hand) return; hand = null; svg.classList.remove('held'); settle(0); };
+  face.addEventListener('pointerup', drop);
+  face.addEventListener('pointercancel', drop);
+  $('#dial').addEventListener('wheel', (e) => {
+    const raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, d = raw * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+    if (!d || e.ctrlKey || hand) return;
+    const from = mode === 'wheel' ? target : fOf(P.state.p);
+    if ((d > 0 && from >= N - 1e-3) || (d < 0 && from <= 1e-3)) return;     // at an end stop: the page scrolls
+    e.preventDefault();
+    if (PSKit.reduce) {                                                    // reduced motion: one detent a gesture, at once
+      const now = performance.now();
+      if (now - lastStep > 380) { lastStep = now; (d > 0 ? P.next : P.prev)(); }
+      return;
+    }
+    if (mode !== 'wheel') { mode = 'wheel'; target = f; }
+    target = clamp(target + d / 600, 0, N);
+    way = Math.sign(d);
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => settle(way), 190);
+  }, { passive: false });
+  // ← → step a detent (anywhere on the opening screen); Home and End go to the stops when the dial has the focus.
+  addEventListener('keydown', (e) => {
+    if (PSKit.typing(e) || !P.state.inView) return;
+    const onDial = document.activeElement === svg;
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key] || (onDial ? { ArrowUp: 1, ArrowDown: -1 }[e.key] || 0 : 0);
+    if (step) { e.preventDefault(); clearTimeout(wheelTimer); mode = 'free'; (step > 0 ? P.next : P.prev)(); }
+    else if (onDial && (e.key === 'Home' || e.key === 'End')) { e.preventDefault(); mode = 'free'; P.go(e.key === 'Home' ? 0 : N); }
+  });
+
+  const big = $('#dial-n'), wait = $('#dial-wait'), root = document.documentElement;
+  let shownN = -1, turn = '', idle = -1, was = 0, flatFrom = 0;
+  P.on((S) => {
+    const dt = clamp(S.now - lastNow, 0, 100) / 1000;
+    lastNow = S.now;
+    card = (window.PS3D && window.PS3D.card) || 0;
+    if (mode === 'free' || frozen) f = fOf(S.p);                            // the dial follows the player…
+    else if (S.reduce) {                                                   // (reduced motion: from detent to detent)
+      const i = Math.round(target);
+      if (i !== S.chapter) P.go(i);
+      f = fOf(S.p);
+    } else {                                                               // …or the player the dial, while a hand is on it
+      f += (target - f) * (1 - Math.exp(-dt * 14));
+      P.seek(pOf(f), false);
+    }
+    const deg = (-f * STEP).toFixed(2);
+    if (deg !== turn) {
+      turn = deg;
+      rotor.setAttribute('transform', `rotate(${deg})`);
+      labs.forEach((el, i) => { el.style.opacity = (1 - 0.6 * clamp(Math.abs(i - f) * 1.6)).toFixed(2); });
+    }
+    const n = Math.round(f);
+    if (n !== shownN) {
+      shownN = n;
+      big.textContent = two(n);
+      svg.setAttribute('aria-valuenow', String(n));
+      svg.setAttribute('aria-valuetext', n ? `${C.devices[n - 1].kind}` : NAMES[0]);
+    }
+    // left alone at a detent: a line under the number fills, then the dial clicks on
+    // (at the start the pointer may move meanwhile: only the wait counts there)
+    let left = 0;
+    const drawn = root.classList.contains('ps-3d') ? 2 : root.classList.contains('ps-flat') ? 1 : 0;   // what the stage shows: nothing yet, stills, or the models
+    if (drawn !== was) { was = drawn; restFrom = 0; flatFrom = S.now; }     // (the wait is counted from when there is something to look at)
+    const showing = drawn === 2 || (drawn === 1 && S.now - flatFrom > STILLS_MS);   // with stills only, the models may yet arrive: a while longer
+    if (mode === 'free' && showing && !frozen && !S.reduce && S.inView && !S.moving && S.chapter < N) {
+      if (!restFrom) restFrom = S.now;
+      const span = S.chapter ? WALK_MS : OPEN_MS, quiet = S.now - (S.chapter ? Math.max(lastInput, restFrom) : restFrom);
+      left = +clamp((quiet - 600) / (span - 600)).toFixed(3);
+      if (quiet > span) { restFrom = 0; left = 0; P.next(); }
+    } else restFrom = 0;
+    if (left !== idle) { idle = left; wait.style.setProperty('--idle', String(left)); }
+  });
+})();
+</script>
+<script src="../../js/stage3d.js"></script>
+</body>
+</html>

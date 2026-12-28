@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions design 07, Monograph</title>
+<meta name="description" content="Design study 07 for the Peak Solutions site: set like a printed monograph, with a plate beside the text that redraws itself as each chapter is reached.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Sans:wght@300;400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Poppins:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root {
+  /* Monograph: a printed monograph. The text runs down the left; a ruled plate stays in view on the right and redraws itself as each chapter is reached. */
+  --ink: #0B0B0B; --ink-2: #3B3B3B; --mute: #6C6C6C; --rule: #D8D8D8; --paper: #FFFFFF;
+  --serif: "Instrument Serif", "Iowan Old Style", "Times New Roman", serif;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ps-ink: var(--ink); --ps-mono: var(--mono); --ps-line: var(--rule); --ps-mute: var(--mute);
+  --head: 44px;
+  --gutter: clamp(20px, 4.4vw, 64px);
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; scroll-padding-top: var(--head); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+.label { font: 500 11px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.callout { font-size: 10px; letter-spacing: .08em; }
+
+/* ---------- running header ---------- */
+.running { position: fixed; inset: 0 0 auto 0; z-index: 30; height: var(--head); display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 28px; padding: 0 var(--gutter); background: var(--paper); border-bottom: 1px solid var(--ink); font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.running .brand { display: inline-flex; align-items: center; gap: 10px; justify-self: start; text-decoration: none; font: 500 11px/1 "Poppins", var(--sans); letter-spacing: .3em; }
+.running .where { color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.running .where b { font-weight: 500; color: var(--ink); }
+.running .to { justify-self: end; padding-left: 28px; border-left: 1px solid var(--rule); line-height: 2.2; }
+.running .read { position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--ink); transform: scaleX(var(--read, 0)); transform-origin: 0 50%; }
+@media (max-width: 620px) { .running { grid-template-columns: auto 1fr; } .running .to { display: none; } .running .where { justify-self: end; } .running:not(.front) .brand span { display: none; } }
+
+/* ---------- the book: text and plate ---------- */
+.book { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
+.plate { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; min-height: 540px; display: flex; flex-direction: column; padding: calc(var(--head) + 30px) var(--gutter) 20px 8px; }
+.plate-no { display: flex; justify-content: space-between; padding-bottom: 10px; }
+#stage { flex: 1; min-height: 0; border: 1px solid var(--ink); overflow: hidden; background: var(--paper); }
+.fig { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; min-height: 44px; padding-top: 12px; font: 400 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.fig em { font: italic 400 20px/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.fig b { font-weight: 500; color: var(--ink); }
+.fig span { display: inline-flex; align-items: baseline; gap: 10px; }
+
+.text { grid-column: 1; grid-row: 1; padding: 0 clamp(20px, 3.4vw, 56px) 12vh var(--gutter); }   /* (room under the last chapter, so the plate is still in place when it is read) */
+.title-page { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: calc(var(--head) + 48px) 0 56px; }
+.title-page h1 { font: 400 clamp(46px, min(5.9vw, 10.6vh), 96px)/.98 var(--serif); letter-spacing: -.015em; }
+.title-page h1 em, .chapter h2 em { font-style: italic; }
+.standfirst { max-width: 30em; font-size: clamp(17px, 1.5vw, 21px); font-weight: 300; line-height: 1.5; color: var(--ink-2); }
+.plain { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; font-weight: 500; }
+.contents { margin-top: 10px; border-top: 1px solid var(--ink); font-size: 15px; columns: 2; column-gap: 32px; }
+.contents li { break-inside: avoid; border-bottom: 1px solid var(--rule); }
+.contents a { display: grid; grid-template-columns: 2.4em 1fr; align-items: baseline; padding: 7px 0; text-decoration: none; }
+.contents a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.contents i { font: italic 400 18px/1 var(--serif); }
+
+.chapter { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 72px 0; border-top: 1px solid var(--ink); }
+.chapter .num { font: italic 400 clamp(60px, 6.6vw, 104px)/.86 var(--serif); }
+.chapter h2 { font: 400 clamp(36px, 3.9vw, 62px)/1.02 var(--serif); letter-spacing: -.012em; }
+.chapter h2 sup { font: 500 12px/1 var(--mono); vertical-align: super; margin-left: 4px; letter-spacing: 0; }
+.chapter .lede { max-width: 31em; font-size: clamp(16px, 1.3vw, 19px); font-weight: 300; line-height: 1.55; color: var(--ink-2); }
+.defs { border-top: 1px solid var(--ink); margin-top: 6px; }
+.defs div { display: grid; grid-template-columns: minmax(8em, 13em) 1fr; align-items: baseline; gap: 4px 18px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.defs dt { display: flex; align-items: baseline; gap: 10px; font: 500 11px/1.5 var(--mono); letter-spacing: .12em; }
+.defs dt::before { content: ""; flex: none; width: 7px; height: 7px; border: 1px solid var(--ink); transform: translateY(-1px); transition: background .4s; }
+.defs .on dt::before { background: var(--ink); }
+.defs dd { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.note { display: flex; gap: 8px; align-items: baseline; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--ink); width: 14em; max-width: 100%; white-space: nowrap; font: 400 11px/1.5 var(--mono); letter-spacing: .12em; color: var(--mute); }
+.note sup { font-size: 10px; color: var(--ink); }
+.chapter .ps-wordmark { width: min(240px, 60%); height: auto; }
+@media (prefers-reduced-motion: reduce) { .defs dt::before { transition: none; } }
+
+/* ---------- the sections that follow, full width ---------- */
+.sec { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 36px clamp(24px, 4.4vw, 80px); padding: clamp(60px, 8.6vw, 124px) var(--gutter); border-top: 1px solid var(--ink); }
+.sec-head { display: flex; flex-direction: column; gap: 14px; align-self: start; position: sticky; top: calc(var(--head) + 28px); }
+.sec-head .para { font: italic 400 clamp(44px, 4.8vw, 72px)/.9 var(--serif); }
+.sec-head h2 { font: 400 clamp(34px, 3.8vw, 58px)/1.02 var(--serif); letter-spacing: -.012em; }
+.sec-head > p:not(.label):not(.para) { max-width: 26em; font-size: 17px; font-weight: 300; line-height: 1.55; color: var(--ink-2); }
+h3 { font: 400 clamp(24px, 2.1vw, 30px)/1.1 var(--serif); letter-spacing: -.005em; }
+.sec p { max-width: 34em; }
+
+.entries { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 3vw, 48px); }
+.entry { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 0 30px 3.4em; border-top: 1px solid var(--ink); }
+.entry .hang { position: absolute; left: 0; top: 24px; font: italic 400 24px/1 var(--serif); font-variant-numeric: tabular-nums; }
+.entry p { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.entry ul { margin-top: 4px; font: 400 11px/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.entry li::before { content: "— "; }
+
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(18px, 2.4vw, 36px); }
+.steps li { display: flex; flex-direction: column; gap: 8px; padding: 18px 0 0; border-top: 1px solid var(--ink); }
+.steps .n { font: italic 400 clamp(40px, 4.2vw, 60px)/1 var(--serif); }
+.steps p { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+
+.record li { display: grid; grid-template-columns: minmax(9em, 12em) minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px clamp(18px, 2.4vw, 36px); padding: 24px 0 28px; border-top: 1px solid var(--ink); align-items: start; }
+.record .when { font: italic 400 clamp(22px, 2vw, 28px)/1.1 var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.record .label { margin-top: 8px; }
+.record p:not(.when):not(.label) { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+
+.lab { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(18px, 2.4vw, 36px); }
+.lab article { display: flex; flex-direction: column; gap: 8px; padding: 18px 0 34px; border-top: 1px solid var(--ink); }
+.lab figure { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.lab img { width: 62%; aspect-ratio: 4 / 3; object-fit: contain; }
+.lab figcaption { font: italic 400 17px/1 var(--serif); white-space: nowrap; }
+.lab p:not(.label) { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+
+.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 26px clamp(18px, 2.4vw, 36px); }
+.field { display: grid; gap: 6px; }
+.field:nth-child(3) { grid-column: 1 / -1; }
+.field label { font: 500 11px/1.4 var(--mono); letter-spacing: .16em; color: var(--mute); }
+.field input, .field textarea { width: 100%; padding: 8px 0 10px; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: transparent; font: 400 18px/1.4 var(--sans); resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-bottom-width: 2px; padding-bottom: 9px; }
+.contact-form button { justify-self: start; padding: 4px 0; font: 400 26px/1.1 var(--serif); font-style: italic; border-bottom: 1px solid var(--ink); }
+.contact-form button:hover { border-bottom-width: 2px; }
+.links { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; font-size: 16px; }
+
+.colophon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding: 26px var(--gutter) 30px; border-top: 1px solid var(--ink); font: 400 11px/1.6 var(--mono); letter-spacing: .12em; color: var(--mute); }
+.colophon .ps-wordmark { width: 116px; height: auto; color: var(--ink); }
+
+@media (max-width: 1100px) {
+  .record li { grid-template-columns: minmax(8em, 11em) minmax(0, 1fr); }
+  .record li > p:last-child { grid-column: 2; }
+  .lab { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps li { padding-bottom: 28px; }
+}
+/* A narrow window: the plate is a band across the top and the text runs under it. */
+@media (max-width: 900px) {
+  .book { display: block; padding-top: var(--head); }
+  .plate { top: var(--head); z-index: 10; height: 42vh; min-height: 250px; padding: 10px 14px 0; background: var(--paper); border-bottom: 1px solid var(--ink); }
+  .plate-no { display: none; }
+  .fig { min-height: 34px; padding: 7px 0 6px; font-size: 9px; letter-spacing: .08em; flex-wrap: nowrap; }
+  .fig em { font-size: 16px; }
+  .fig span { gap: 7px; white-space: nowrap; }
+  .text { padding: 0 var(--gutter) 0; }
+  .title-page { min-height: 0; padding: 34px 0 48px; gap: 20px; }
+  .contents { columns: 1; }
+  .chapter { min-height: 52vh; padding: 44px 0 52px; }
+  .sec { grid-template-columns: minmax(0, 1fr); }
+  .sec-head { position: static; }
+  .entries, .lab, .contact-form { grid-template-columns: minmax(0, 1fr); }
+  .record li { grid-template-columns: minmax(0, 1fr); }
+  .record li > p:last-child { grid-column: 1; }
+  .field:nth-child(3) { grid-column: 1; }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="running">
+  <a class="brand" href="#top" aria-label="Peak Solutions, back to the title page"></a>
+  <p class="where" id="where" aria-live="off"></p>
+  <a class="to" href="#contact"></a>
+  <i class="read" aria-hidden="true"></i>
+</header>
+
+<main>
+<div class="book" id="top">
+  <aside class="plate" aria-label="Plate: the device the text is about">
+    <p class="label plate-no"><span>Plate</span><span id="plate-no"></span></p>
+    <div id="stage"></div>
+    <p class="fig" id="fig" aria-live="off"></p>
+  </aside>
+  <div class="text" id="text"></div>
+</div>
+<div class="rest" id="rest"></div>
+</main>
+<footer class="colophon" id="colophon"></footer>
+
+<script src="../../js/models/jet.js"></script>
+<script src="../../js/models/drone.js"></script>
+<script src="../../js/models/radio.js"></script>
+<script src="../../js/models/car.js"></script>
+<script src="../../js/models/speaker.js"></script>
+<script src="../../js/models/mark.js"></script>
+<script src="../../js/main.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { C, N, esc } = PSKit;
+  const $ = (s) => document.querySelector(s);
+  const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+  const emph = (s, part) => esc(s).replace(esc(part), `<em>${esc(part)}</em>`);   // the same words, one phrase in italic
+  const sections = C.sections;                                             // [id, name], in the order they are numbered §1…§5
+  // A label set in capitals, as a line of running text (the same words).
+  const sentence = (s) => (s.charAt(0) + s.slice(1).toLowerCase()).replace(/\bfpv\b/i, 'FPV').replace(/\b5g\b/i, '5G').replace(/peak solutions/i, 'Peak Solutions').replace(/\bcan\b/i, 'CAN');
+
+  /* ---------- the words ---------- */
+  $('.brand').innerHTML = `${PSKit.mark(18)}<span>${C.brand}</span>`;
+  $('.running .to').textContent = C.hero.cta;
+
+  let notes = 0;
+  $('#text').innerHTML = `
+    <section class="title-page" data-ch="0" data-where="">
+      <p class="label">${C.hero.eyebrow}</p>
+      <h1>${emph(C.hero.title, 'has to work.')}</h1>
+      <p class="standfirst">${C.hero.lede}</p>
+      <p class="plain"><a href="#contact">${C.hero.cta}</a><a href="#record">${C.hero.cta2}</a></p>
+      <ol class="contents" aria-label="Contents">${
+        C.devices.map((d, i) => `<li><a href="#ch-${i + 1}"><i>${ROMAN[i]}</i><span>${esc(sentence(d.kind))}</span></a></li>`).join('')
+      }${
+        sections.map(([id, name], i) => `<li><a href="#${id}"><i>§${i + 1}</i><span>${name}</span></a></li>`).join('')
+      }</ol>
+    </section>` + C.devices.map((d, i) => `
+    <section class="chapter" id="ch-${i + 1}" data-ch="${i + 1}" data-where="${ROMAN[i]}|${esc(d.kind)}">
+      <p class="num" aria-hidden="true">${ROMAN[i]}</p>
+      <p class="label">${esc(d.kind)}</p>
+      ${d.id === 'mark' ? PSKit.wordmark() : ''}
+      <h2>${d.id === 'mark' ? emph(d.title, 'Start to finish.') : esc(d.title)}${d.meta ? `<sup>${++notes}</sup>` : ''}</h2>
+      <p class="lede">${esc(d.lede)}</p>
+      ${d.tech.length ? `<dl class="defs">${d.tech.map(([b, s, at]) => `<div data-at="${at}"><dt>${esc(b)}</dt><dd>${esc(s)}</dd></div>`).join('')}</dl>` : ''}
+      ${d.meta ? `<p class="note"><sup>${notes}</sup>${esc(d.meta)}</p>` : `<p class="plain"><a href="#contact">${C.hero.cta}</a><a href="#services">Services</a></p>`}
+    </section>`).join('');
+
+  const head = (i, title, lede) => `<header class="sec-head"><p class="para" aria-hidden="true">§${i + 1}</p><p class="label">${sections[i][1]}</p><h2>${title}</h2>${lede ? `<p>${lede}</p>` : ''}</header>`;
+  const figOf = (id) => C.devices.findIndex((d) => d.id === id) + 1;
+  $('#rest').innerHTML = `
+    <section class="sec" id="services" data-where="§1|${sections[0][1]}">${head(0, emph(C.services.title, 'One engineer.'), C.services.lede)}
+      <div class="entries">${C.services.items.map((s, i) => `<article class="entry"><span class="hang">1.${i + 1}</span><h3>${esc(s.title)}</h3><p>${s.text}</p><ul>${s.list.map((x) => `<li>${x}</li>`).join('')}</ul></article>`).join('')}</div>
+    </section>
+    <section class="sec" id="process" data-where="§2|${sections[1][1]}">${head(1, C.process.title, '')}
+      <ol class="steps">${C.process.steps.map(([t, x], i) => `<li><span class="n" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>
+    </section>
+    <section class="sec" id="record" data-where="§3|${sections[2][1]}">${head(2, emph(C.record.title, 'had to work.'), C.record.lede)}
+      <ol class="record">${C.record.items.map((r) => `<li><div><p class="when">${r.when}</p><p class="label">${r.who}</p></div><h3>${esc(r.title)}</h3><p>${r.text}</p></li>`).join('')}</ol>
+    </section>
+    <section class="sec" id="lab" data-where="§4|${sections[3][1]}">${head(3, C.lab.title, '')}
+      <div class="lab">${C.lab.items.map((l) => `<article>${l.id ? `<figure><img src="../kit/img/${l.id}.png" alt="" loading="lazy"><figcaption><a href="#ch-${figOf(l.id)}">Fig. ${figOf(l.id)}</a></figcaption></figure>` : ''}<p class="label">${l.tag}</p><h3>${l.title}</h3><p>${l.text}</p></article>`).join('')}</div>
+    </section>
+    <section class="sec" id="contact" data-where="§5|${sections[4][1]}">${head(4, emph(C.contact.title, 'has to work?'), C.contact.lede)}
+      <div>
+        <form class="contact-form" id="contact-form">${PSKit.fields()}<button type="submit">${C.contact.send}</button></form>
+        <p class="links"><a href="mailto:${C.contact.email}">${C.contact.emailShown}</a>${C.contact.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</p>
+      </div>
+    </section>`;
+  $('#colophon').innerHTML = `${PSKit.wordmark()}<span>${C.footer.org}</span><span>${C.footer.place} · © ${new Date().getFullYear()}</span>`;
+  PSKit.mailto('#contact-form');
+
+  /* ---------- the plate ---------- */
+  const small = innerWidth <= 600 || (innerWidth > 900 && innerWidth <= 1100);   // a plate too narrow for labels beside the device
+  PSKit.stage({
+    host: '#stage',
+    area: (w) => (w > 520 ? { x0: 0.08, y0: 0.08, x1: 0.92, y1: 0.92 } : { x0: 0.04, y0: 0.05, x1: 0.96, y1: 0.95 }),
+    cloud: { x0: 0.03, y0: 0.05, x1: 0.97, y1: 0.95 },
+    fill: small ? { x: 0.9, y: 0.88 } : { y: 0.9 },                           // (with labels: each device keeps the room beside it that the engine gives it)
+    callouts: !small,                                                      // a phone's plate has no room for labels beside the device
+  });
+
+  /* ---------- reading drives it ---------- */
+  // The first device builds by itself on opening. After that the chapter that
+  // reaches the reading line sends the plate to its device, and the plate
+  // plays the change by itself; nothing is tied to how far the page is scrolled.
+  const P = PSKit.player({ autoplay: 'first', wait: 1300, speed: 1.2, sway: 0.5 });
+  const q = new URLSearchParams(location.search);
+  let want = q.has('c') ? Math.max(1, parseInt(q.get('c'), 10) || 1) : 1;
+  const where = $('#where'), header = $('.running');
+  const narrow = matchMedia('(max-width: 900px)');
+  const marks = [...document.querySelectorAll('[data-where]')];
+  let io = null, placed = !(q.has('c') && want > 1);
+  const watch = () => {
+    if (io) io.disconnect();
+    const line = narrow.matches ? 72 : 50;                                 // the reading line, as a share of the window's height
+    io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const [no, name] = en.target.dataset.where.split('|');
+      where.innerHTML = no ? `<b>${no}</b> — ${name}` : '';
+      header.classList.toggle('front', !no);                              // (on the title page a narrow header has room for the name)
+      if (en.target.dataset.ch === undefined || !placed) return;
+      const n = Math.max(1, +en.target.dataset.ch);
+      if (n !== want) { want = n; P.go(n); }
+    }), { rootMargin: `-${line}% 0px -${100 - line}% 0px`, threshold: 0 });
+    marks.forEach((el) => io.observe(el));
+  };
+  watch();
+  narrow.addEventListener?.('change', watch);
+  // Opened at a chapter (?c=4): the page is first put there, and only then does reading drive the plate.
+  if (!placed) addEventListener('load', () => { document.getElementById(`ch-${want}`)?.scrollIntoView({ block: 'center', behavior: 'instant' }); setTimeout(() => { placed = true; }, 300); });
+
+  const read = $('.running .read');
+  const progress = () => read.style.setProperty('--read', PSKit.clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4));
+  addEventListener('scroll', progress, { passive: true });
+  addEventListener('resize', progress);
+  progress();
+
+  // The caption under the plate, and the mark beside each row of a chapter's list as its part of the device goes on.
+  const fig = $('#fig'), plateNo = $('#plate-no');
+  const rows = C.devices.map((d, i) => [...document.querySelectorAll(`#ch-${i + 1} [data-at]`)].map((el) => ({ el, at: +el.dataset.at, on: null })));
+  const STATE = { hold: 'assembled', assemble: 'assembling', scatter: 'exploded view', explode: 'exploded view', morph: 'exploded view' };
+  let shown = '';
+  P.on((S) => {
+    const n = Math.max(1, S.n), d = C.devices[n - 1], live = window.PS3D && window.PS3D.ready && !S.reduce ? window.PS3D.info() : null;
+    const count = live ? (S.kind === 'assemble' ? (narrow.matches ? `${live.on} / ${live.parts} parts` : `${live.on} of ${live.parts} parts fitted`) : `${live.parts} parts`) : '';
+    const text = `<span><em>Fig. ${n}</em><b>${esc(d.kind)}</b></span><span>${count ? `${count} ·` : ''}<em>${S.reduce ? STATE.hold : STATE[S.kind]}</em></span>`;
+    if (text !== shown) { shown = text; fig.innerHTML = text; plateNo.textContent = ROMAN[n - 1]; }
+    rows.forEach((list, i) => {
+      const built = S.reduce || S.n > i + 1 ? 1 : S.n === i + 1 ? S.built : 0;
+      list.forEach((r) => { const on = built >= r.at; if (on !== r.on) { r.on = on; r.el.classList.toggle('on', on); } });
+    });
+  });
+})();
+</script>
+<script src="../../js/stage3d.js"></script>
+</body>
+</html>

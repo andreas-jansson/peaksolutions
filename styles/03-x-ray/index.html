@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, X-ray</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<style>
+/* X-ray: the devices are seen through. A bright plane sweeps along them; the pointer moves it, dragging turns the device. The rest hangs on a light box. */
+:root { --deep: #020f1d; --ice: #cfeeff; --glow: #5fc3ff; --text: #a9cbe0; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; } html { background: var(--deep); scroll-snap-type: y proximity; }
+body { font: 350 17px/1.5 Saira, system-ui, sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+ul, ol { list-style: none; padding: 0; } a { color: inherit; } :focus-visible { outline: 2px solid var(--glow); outline-offset: 4px; }
+h1, h2, h3 { font-weight: 300; font-stretch: 112%; color: #fff; letter-spacing: -.02em; line-height: 1.04; text-wrap: balance; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; background: radial-gradient(75% 80% at 55% 48%, #0a3a5e, #042039 45%, var(--deep) 85%); }
+#stage:active { cursor: grabbing; }
+.top { position: fixed; z-index: 5; inset: 0 0 auto; padding: 24px 36px; display: flex; gap: 30px; align-items: center; } .top a { text-decoration: none; } .top a:hover { color: #fff; } .top .brand { margin-right: auto; display: flex; gap: 12px; align-items: center; color: #fff; font-weight: 500; font-stretch: 118%; }
+.lit .top { color: #08243a; } .lit .top .brand, .lit .top .cta, .lit .top a:hover { color: #08243a; }
+.top .cta { border: 1px solid var(--glow); padding: 8px 18px; color: #fff; }
+.slice { position: relative; height: 100vh; min-height: 620px; padding: 0 36px; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; scroll-snap-align: start; } .slice > * { pointer-events: auto; }
+.slice .txt { max-width: 440px; margin-bottom: 84px; } .slice h1 { font-size: clamp(40px, 5.6vw, 92px); max-width: 9.5em; } .slice h2 { font-size: clamp(34px, 3.9vw, 62px); } .slice p { margin-top: 16px; }
+.slice .find { position: absolute; right: 36px; bottom: 84px; width: min(320px, 40vw); text-align: right; } .find li { padding: 9px 0; border-bottom: 1px solid rgba(140, 210, 255, .22); font-size: 15px; } .find b { display: block; font-weight: 600; color: #fff; font-stretch: 112%; }
+.when { color: var(--glow); font-weight: 500; }
+.box { position: relative; z-index: 2; color: #0d2a40; background: #f3faff; background-image: radial-gradient(120% 60% at 50% 0, #fff, #dff1fc 70%, #c9e5f6); padding: clamp(70px, 8vw, 130px) 36px 130px; box-shadow: 0 0 140px 40px rgba(180, 230, 255, .55); scroll-snap-align: start; }
+.box > h2 { color: #08243a; font-size: clamp(38px, 5.2vw, 84px); max-width: 12em; margin: 0 0 44px; } .box > h2:not(:first-child) { margin-top: 120px; }
+.films { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.film { position: relative; padding: 30px 26px 28px; min-height: 340px; display: flex; flex-direction: column; color: #b9dcf0; background: linear-gradient(165deg, rgba(6, 34, 58, .93), rgba(3, 20, 38, .97)); border-radius: 14px; clip-path: polygon(0 0, 100% 0, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
+.film::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 45% at 70% 30%, rgba(110, 200, 255, .3), transparent); } .film > * { position: relative; }
+.film h3 { font-size: 28px; font-weight: 400; } .film p { margin: 12px 0 auto; } .film li { padding: 6px 0; border-top: 1px solid rgba(140, 210, 255, .25); color: #fff; font-size: 15px; } .film ul { margin-top: 24px; }
+.film .n { font-size: 96px; line-height: .8; font-weight: 300; color: #fff; opacity: .85; margin-bottom: auto; letter-spacing: -.06em; }
+.wide { grid-template-columns: 1.4fr 1fr 1fr; } .wide .y { font-size: 34px; color: #fff; font-stretch: 118%; margin-bottom: auto; } .wide h3 { margin: 40px 0 8px; font-size: 24px; }
+.five { grid-template-columns: repeat(5, 1fr); } .five .film { min-height: 170px; } .five h3 { font-size: 22px; margin-bottom: auto; }
+.ask { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 120px; } .ask h2 { color: #08243a; font-size: clamp(38px, 5vw, 80px); } .field { margin-bottom: 14px; } .field label { font-weight: 500; } .field input, .field textarea { display: block; width: 100%; padding: 12px 14px; margin-top: 4px; border: 1px solid #7fb0cc; background: rgba(255, 255, 255, .75); font: inherit; color: #08243a; } .ask button { font: 500 16px Saira; padding: 13px 26px; border: 0; background: #06223a; color: #fff; cursor: pointer; } .ask .links a { margin-right: 22px; }
+.end { margin-top: 90px; display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 14px; } .end .word { height: 20px; }
+@media (max-width: 860px) { html { scroll-snap-type: none; } .top { padding: 18px 20px; } .top a:not(.brand):not(.cta) { display: none; } .slice { padding: 0 20px; min-height: 0; height: 100svh; } .slice .txt { margin-bottom: 60px; } .slice .find { display: none; } .box { padding-inline: 20px; } .films, .wide, .five, .ask { grid-template-columns: 1fr; } .film { min-height: 0; gap: 14px; } }
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<nav class="top"><a class="brand" href="#top"></a><a href="#services">Services</a><a href="#record">Track record</a><a href="#lab">Lab</a><a class="cta" href="#contact">Start a project</a></nav>
+<main id="m"></main>
+<script src="../../js/models/jet.js"></script><script src="../../js/models/drone.js"></script><script src="../../js/models/radio.js"></script><script src="../../js/models/car.js"></script><script src="../../js/models/speaker.js"></script><script src="../../js/models/mark.js"></script><script src="../shared/content.js"></script><script src="../shared/three.js"></script>
+<script>
+(async () => {
+  const P = PEAK, $ = (s) => document.querySelector(s);
+  $('.brand').innerHTML = `${P.mark(20)} Peak Solutions`;
+  $('#m').innerHTML = `<section class="slice" id="top" data-id="jet"><div class="txt" style="max-width:none"><h1>${P.title}</h1><p style="max-width:32em">${P.lede}</p></div></section>` +
+    P.devices.map((d) => `<section class="slice" id="${d.id}" data-id="${d.id}"><div class="txt"><p class="when">${d.who}, ${d.work ? d.when : d.when.toLowerCase()}</p><h2>${d.title}</h2><p>${d.lede}</p></div><ul class="find">${d.tech.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul></section>`).join('') +
+    `<section class="box" id="services"><h2>${P.services.title}</h2><div class="films">${P.services.items.map(([a, b, l]) => `<article class="film"><h3>${P.esc(a)}</h3><p>${b}</p><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></article>`).join('')}</div>
+    <h2 id="process">${P.process.title}</h2><div class="films">${P.process.steps.map(([a, b], i) => `<article class="film"><div class="n">${i + 1}</div><h3>${a}</h3><p style="margin-bottom:0">${b}</p></article>`).join('')}</div>
+    <h2 id="record">${P.record.title}</h2><div class="films wide">${P.record.items.map(([y, w, t, x]) => `<article class="film"><div class="y">${y}</div><div class="when">${w}</div><h3 style="margin-top:4px">${P.esc(t)}</h3><p>${x}</p></article>`).join('')}</div>
+    <h2 id="lab">${P.lab.title}</h2><div class="films five">${P.lab.items.map(([a, b]) => `<article class="film"><h3>${a}</h3><p style="margin:0">${b}</p></article>`).join('')}</div>
+    <div class="ask" id="contact"><div><h2>${P.contact.title}</h2><p style="margin:16px 0 26px">${P.contact.lede}</p><p class="links"><a href="mailto:${P.contact.email}">${P.contact.shown}</a>${P.contact.links.map(([a, u]) => `<a href="${u}">${a}</a>`).join('')}</p></div><form>${P.fields()}<button>Send message</button></form></div>
+    <div class="end">${P.word()}<span>${P.footer}</span></div></section>`;
+  P.mail($('form')); if (P.query.has('at')) document.getElementById(P.query.get('at')).scrollIntoView({ behavior: 'instant' });
+
+  const { THREE, load } = await PEAK3D();
+  const cv = $('#stage'), r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, devicePixelRatio)); r.setClearColor(0, 0);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, .1, 50), rig = new THREE.Group(); scene.add(rig);
+  const U = { cut: { value: 0 }, show: { value: 1 } };
+  const film = (dense) => new THREE.ShaderMaterial({ uniforms: { ...U, dense: { value: dense } }, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    vertexShader: 'varying vec3 n, v; varying float x; void main() { vec4 m = modelViewMatrix * vec4(position, 1.); n = normalize(normalMatrix * normal); v = normalize(-m.xyz); x = m.x; gl_Position = projectionMatrix * m; }',
+    fragmentShader: `uniform float cut, show, dense; varying vec3 n, v; varying float x;
+      void main() { float f = 1. - abs(dot(normalize(n), normalize(v))), rim = pow(f, 2.4), d = x - cut, band = exp(-d * d * 90.), wake = d < 0. ? exp(d * 2.6) : 0.;
+        float a = (.028 + rim * .30) * dense * (.72 + wake * .7) + band * (.10 + rim * .75) * dense;
+        vec3 c = mix(vec3(.16, .56, .92), vec3(.80, .95, 1.), clamp(rim * .9 + band, 0., 1.)); gl_FragColor = vec4(c, a * show); }` });
+  const thin = film(1), thick = film(2.6), VIEW = { jet: [.42, -.75, 1.0], drone: [.6, -.5, .92], radio: [.12, .55, .8], car: [.32, -.6, .98], speaker: [.2, -.5, .86] };
+  const inner = /radar|engine|avionics|seat|gun|fc$|esc$|vtx|rx$|motor|camera|asic|sfp|sbc|can_hat|harness|ecu|gateway|battery|display|board|amp$|woofer|driver|passive|gear|cable/;
+  const G = {}; let now = null, want = 'jet', yaw = 0, spin = 0, drag = null, scan = -1.6, lead = null, last = 0;
+  const get = async (id) => { const d = await load(id); if (!G[id]) { d.parts.forEach((p) => { p.mesh.material = inner.test(p.name) ? thick : thin; p.mesh.frustumCulled = false; }); d.group.visible = false; rig.add(d.group); G[id] = d; } return d; };
+  const size = () => { const w = innerWidth, h = innerHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.position.z = w / h < 1 ? 7.8 : 5.1; cam.setViewOffset(w, h, w / h < 1 ? 0 : -w * .05, w / h < 1 ? h * .14 : h * .03, w, h); cam.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
+  await get('jet'); now = 'jet'; G.jet.group.visible = true; P.devices.forEach((d) => get(d.id));
+  addEventListener('pointermove', (e) => { if (drag) { spin += (e.clientX - drag) * .008; drag = e.clientX; } else if (e.pointerType === 'mouse') { lead = (e.clientX / innerWidth * 2 - 1) * 1.35; clearTimeout(size.t); size.t = setTimeout(() => { lead = null; }, 1600); } });
+  cv.addEventListener('pointerdown', (e) => { drag = e.clientX; cv.setPointerCapture(e.pointerId); }); addEventListener('pointerup', () => { drag = null; });
+  const slices = [...document.querySelectorAll('.slice')];
+  r.setAnimationLoop((t) => {
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    const lb = $('.box').getBoundingClientRect().top; document.body.classList.toggle('lit', lb < 50);
+    if (lb < -40) return;                // under the light box: nothing to draw
+    const s = slices.reduce((a, b) => Math.abs(b.getBoundingClientRect().top) < Math.abs(a.getBoundingClientRect().top) ? b : a); want = s.dataset.id;
+    if (want !== now && G[want]) { U.show.value -= dt * 3.2; if (U.show.value <= 0) { G[now].group.visible = false; now = want; G[now].group.visible = true; U.show.value = 0; scan = -1.6; spin = 0; } } else U.show.value = Math.min(1, U.show.value + dt * 1.8);
+    if (!P.still) { yaw = Math.sin(t / 5200) * .28; if (lead !== null) scan += (lead - scan) * .14; else { scan += dt * .52; if (scan > 1.9) scan = -1.9; } } else scan = .15;
+    if (P.query.has('bare')) scan = .3;
+    U.cut.value = scan; const [px, py, k] = VIEW[now]; rig.rotation.set(px, py + yaw + spin, 0); rig.scale.setScalar(k * 1.12); r.render(scene, cam); window.READY = now;
+  });
+})();
+</script>
+</body>
+</html>

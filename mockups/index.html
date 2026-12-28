@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions — 20 design options</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #0A0A0A; --ink-2: #3A3A3A; --mute: #6B6B6B; --line: #E3E3E3; --soft: #F7F7F7; --sans: "Poppins", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 40px 120px; }
+  .top { padding: 72px 0 36px; }
+  .eyebrow, h2 { font: 500 12px/1 var(--mono); letter-spacing: .22em; color: var(--mute); margin: 0; text-transform: uppercase; }
+  h1 { font-size: clamp(36px, 4.6vw, 64px); font-weight: 500; letter-spacing: -.03em; line-height: 1.04; margin: 18px 0 20px; }
+  .top > p { max-width: 780px; font-size: 17px; line-height: 1.65; margin: 0 0 12px; color: var(--ink-2); }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 999px; font: 500 13px/1 var(--sans); color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .btn:hover, .btn.solid { background: var(--ink); color: #fff; }
+  .btn.solid:hover { background: #fff; color: var(--ink); }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; margin: 0 -40px; padding: 10px 40px; background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); font: 500 12px/1 var(--mono); letter-spacing: .08em; }
+  .jump span { color: var(--mute); letter-spacing: .2em; margin-right: 10px; }
+  .jump a { padding: 8px 7px; text-decoration: none; color: var(--mute); }
+  .jump a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .picked { padding: 44px 0 20px; }
+  .picked h2 { padding: 0 0 6px; }
+  .picked > p { max-width: 780px; font-size: 16px; line-height: 1.65; color: var(--ink-2); margin: 12px 0 22px; }
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  h2 { padding: 72px 0 4px; }
+  article { padding: 30px 0 44px; border-bottom: 1px solid var(--line); }
+  article header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+  .n { font: 500 13px/1 var(--mono); width: 44px; height: 44px; border: 1px solid var(--ink); border-radius: 999px; display: grid; place-items: center; }
+  h3 { font-size: 26px; font-weight: 500; letter-spacing: -.02em; margin: 0; flex: 1 1 300px; }
+  .pick { font: 500 10px/1 var(--mono); letter-spacing: .16em; padding: 7px 10px; background: var(--ink); color: #fff; }
+  .what { max-width: 820px; margin: 14px 0 22px 62px; font-size: 16px; line-height: 1.65; color: var(--ink-2); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  .pair.one { grid-template-columns: minmax(0, 980px); }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--soft); }
+  figure a { display: block; }
+  figcaption { font: 500 11px/1.4 var(--mono); letter-spacing: .18em; color: var(--mute); padding-top: 10px; }
+  .dia { max-width: 980px; padding: 28px 30px 34px; border: 1px solid var(--line); background: var(--soft); }
+  .dia p { font: 500 11px/1 var(--mono); letter-spacing: .18em; color: var(--mute); margin: 18px 0 12px; }
+  .dia p:first-child { margin-top: 0; }
+  .cells { display: flex; gap: 4px; align-items: center; }
+  .cells i { flex: 1; height: 34px; border: 1px solid #BDBDBD; background: #fff; }
+  .cells.stops i { border-color: var(--ink); height: 44px; }
+  .cells b { font-size: 10px; color: var(--mute); }
+  .track { position: relative; height: 34px; border-bottom: 1px solid var(--ink); }
+  .track u { position: absolute; bottom: -7px; width: 13px; height: 13px; margin-left: -6px; border-radius: 50%; background: var(--ink); }
+  .track.rests { background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), #BDBDBD calc(12.5% - 1px) 12.5%); }
+  .track s { position: absolute; bottom: -2px; height: 3px; background: var(--ink); }
+  .reveal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .reveal span { grid-column: 1 / -1; height: 1px; background: linear-gradient(90deg, var(--ink) 62%, transparent 62%); }
+  .reveal b { height: 70px; border: 1px solid #BDBDBD; background: #fff; }
+  .reveal b:nth-child(3) { opacity: .55; transform: translateY(6px); }
+  .reveal b:nth-child(4) { opacity: .2; transform: translateY(12px); }
+  .live-note { max-width: 820px; font-size: 14px; line-height: 1.6; color: var(--mute); margin: 14px 0 0; }
+  .foot { padding-top: 40px; font-size: 14px; line-height: 1.7; color: var(--mute); max-width: 780px; }
+  @media (max-width: 900px) { .wrap { padding: 0 20px 80px; } .jump { margin: 0 -20px; padding: 8px 20px; } .pair, .strip { grid-template-columns: 1fr; } .what { margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <p class="eyebrow">PEAK SOLUTIONS · DESIGN TRIALS</p>
+    <h1>20 options, to pick from.</h1>
+    <p>Every option is built as a switch on the real page, so each picture below is the site itself with that one option on. None of them is on by default: the site is as it was until you choose.</p>
+    <p>“Open live” opens the page with that option on, and a small panel of switches (bottom left) for combining them. A click on a picture opens it at full size. The motion options can only be judged live.</p>
+    <div class="links">
+      <a class="btn solid" href="../blueprint.html?lab&amp;open">Open the page with the switch panel</a>
+      <a class="btn" href="../blueprint.html?lab&amp;try=1,3,6,7,10,15,17">My pick, together</a>
+      <a class="btn" href="../blueprint.html">The page as it is now</a>
+    </div>
+  </div>
+  <nav class="jump" aria-label="Options"><span>GO TO</span><a href="#o1">01</a><a href="#o2">02</a><a href="#o3">03</a><a href="#o4">04</a><a href="#o5">05</a><a href="#o6">06</a><a href="#o7">07</a><a href="#o8">08</a><a href="#o9">09</a><a href="#o10">10</a><a href="#o11">11</a><a href="#o12">12</a><a href="#o13">13</a><a href="#o14">14</a><a href="#o15">15</a><a href="#o16">16</a><a href="#o17">17</a><a href="#o18">18</a><a href="#o19">19</a><a href="#o20">20</a></nav>
+
+  <section class="picked" id="pick">
+    <h2>MY PICK · 1, 3, 6, 7, 10, 15, 17 TOGETHER</h2>
+    <p>Large headlines on graphite neutrals, a quiet backdrop, a slim nav that turns into a chapter bar, cut corners, and far less scrolling: the jet assembles by itself on opening, and each scroll gesture after that plays the move to the next device. The last picture adds metal shading (12), which is the one I would decide on a real screen rather than from a picture.</p>
+    <div class="strip">
+      <figure><a href="../blueprint.html?lab&amp;try=1,3,6,7,10,15,17"><img loading="lazy" width="1440" height="900" src="img/pick-1.png" alt="My pick: on opening, the jet has assembled beside the headline"></a><figcaption>ON OPENING, UNTOUCHED</figcaption></figure>
+      <figure><a href="../blueprint.html?lab&amp;try=1,3,6,7,10,15,17"><img loading="lazy" width="1440" height="900" src="img/pick-2.png" alt="My pick: the jet with its own text"></a><figcaption>ONE SCROLL GESTURE LATER</figcaption></figure>
+      <figure><a href="../blueprint.html?lab&amp;try=1,3,6,7,10,15,17"><img loading="lazy" width="1440" height="900" src="img/pick-3.png" alt="My pick: the drone"></a><figcaption>TWO GESTURES IN</figcaption></figure>
+      <figure><a href="../blueprint.html?lab&amp;try=1,3,6,7,10,15,17"><img loading="lazy" width="1440" height="900" src="img/pick-4.png" alt="My pick: the radio"></a><figcaption>THREE</figcaption></figure>
+      <figure><a href="../blueprint.html?lab&amp;try=1,3,6,7,10,15,17"><img loading="lazy" width="1440" height="900" src="img/pick-5.png" alt="My pick: the car"></a><figcaption>FOUR</figcaption></figure>
+      <figure><a href="../blueprint.html?lab&amp;try=1,3,6,7,10,12,15,17"><img loading="lazy" width="1440" height="900" src="img/pickm-5.png" alt="My pick with metal shading: the car"></a><figcaption>THE SAME, WITH METAL SHADING (12)</figcaption></figure>
+    </div>
+  </section>
+  <h2>Type and colour</h2><article id="o1">
+  <header><span class="n">01</span><h3>Apple-scale headlines</h3><span class="pick">MY PICK</span><a class="btn" href="../blueprint.html?lab&amp;try=1">Open live</a></header>
+  <p class="what">Hero line at about 100 px, weight 600, tight tracking; device titles larger and tighter too. Still Poppins. The model moves over a little to make room.</p>
+  <div class="pair"><figure><a href="img/base-hero.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-hero.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/01-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/01-after.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div>
+</article><article id="o2">
+  <header><span class="n">02</span><h3>A sharper text face</h3><a class="btn" href="../blueprint.html?lab&amp;try=2">Open live</a></header>
+  <p class="what">Geist for text and Geist Mono for labels; Poppins stays in the wordmark only. More industrial, but it departs from the logo spec.</p>
+  <div class="pair"><figure><a href="img/base-hero.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-hero.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/02-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/02-after.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div>
+</article><article id="o3">
+  <header><span class="n">03</span><h3>Graphite and aluminium neutrals</h3><span class="pick">MY PICK</span><a class="btn" href="../blueprint.html?lab&amp;try=3">Open live</a></header>
+  <p class="what">Page #F5F5F7, ink #1D1D1F, aluminium greys for the hairlines, white cards. Softer than pure black on white.</p>
+  <div class="pair"><figure><a href="img/base-hero.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-hero.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/03-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/03-after.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div>
+</article><article id="o4">
+  <header><span class="n">04</span><h3>One dark act</h3><a class="btn" href="../blueprint.html?lab&amp;try=4">Open live</a></header>
+  <p class="what">The radio’s chapter goes to near-black: white linework, the lane colours glowing, text and labels inverted. Everything else stays light.</p>
+  <div class="pair"><figure><a href="img/04-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/04-after.png" alt="With This · The Lanes"></a><figcaption>WITH THIS · THE LANES</figcaption></figure><figure><a href="img/04-after2.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/04-after2.png" alt="With This · Finished"></a><figcaption>WITH THIS · FINISHED</figcaption></figure></div>
+</article><article id="o5">
+  <header><span class="n">05</span><h3>One cold accent for interaction</h3><a class="btn" href="../blueprint.html?lab&amp;try=5">Open live</a></header>
+  <p class="what">The lane blue on the active chapter, the progress number, link hovers, focus rings and text selection. Nothing else is coloured. Subtle by design: look at the chapter row and the percentage.</p>
+  <div class="pair"><figure><a href="img/base-drone.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-drone.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/05-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/05-after.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div>
+</article><h2>Layout and components</h2><article id="o6">
+  <header><span class="n">06</span><h3>Slim glass nav that becomes a chapter bar</h3><span class="pick">MY PICK</span><a class="btn" href="../blueprint.html?lab&amp;try=6">Open live</a></header>
+  <p class="what">48 px, frosted, hairline edge. During the sequence the links make way for the device’s number and name, with a progress line along the lower edge; they come back when the pointer is on the nav.</p>
+  <div class="pair"><figure><a href="img/base-drone.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-drone.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/06-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/06-after.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div>
+</article><article id="o7">
+  <header><span class="n">07</span><h3>Chamfered corners</h3><span class="pick">MY PICK</span><a class="btn" href="../blueprint.html?lab&amp;try=7">Open live</a></header>
+  <p class="what">One cut corner on buttons, cards, the form and the read-out card, echoing the A mark. No pills, no shadows.</p>
+  <div class="pair"><figure><a href="img/base-lab.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-lab.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/07-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/07-after.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div><div class="pair"><figure><a href="img/base-contact.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-contact.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/07-after2.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/07-after2.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div>
+</article><article id="o8">
+  <header><span class="n">08</span><h3>Tile grid for Services and Lab</h3><a class="btn" href="../blueprint.html?lab&amp;try=8">Open live</a></header>
+  <p class="what">Tiles of mixed sizes, with a line render of the device in the larger ones.</p>
+  <div class="pair"><figure><a href="img/base-lab.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-lab.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/08-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/08-after.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div><div class="pair"><figure><a href="img/base-services.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-services.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/08-after2.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/08-after2.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div>
+</article><article id="o9">
+  <header><span class="n">09</span><h3>A spec sheet</h3><a class="btn" href="../blueprint.html?lab&amp;try=9">Open live</a></header>
+  <p class="what">A new section after Services: languages, operating systems, interfaces, silicon, verification and networks, all taken from what the page already says.</p>
+  <div class="pair one"><figure><a href="img/09-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/09-after.png" alt="With option 9"></a><figcaption>WITH THIS</figcaption></figure></div>
+</article><article id="o10">
+  <header><span class="n">10</span><h3>Quieter backdrop</h3><span class="pick">MY PICK</span><a class="btn" href="../blueprint.html?lab&amp;try=10">Open live</a></header>
+  <p class="what">The three layers of faint blueprint doodles go. One soft light behind the model and a fine dot grid on the model’s side; the text side is left bare.</p>
+  <div class="pair"><figure><a href="img/base-hero.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-hero.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/10-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/10-after.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div><div class="pair"><figure><a href="img/base-drone.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-drone.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/10-after2.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/10-after2.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div>
+</article><article id="o11">
+  <header><span class="n">11</span><h3>Edge ruler</h3><a class="btn" href="../blueprint.html?lab&amp;try=11">Open live</a></header>
+  <p class="what">A ruler down the right edge with a tick for each device and a marker for where you are, in place of the chapter row and the percentage. Click a name to go there.</p>
+  <div class="pair"><figure><a href="img/base-drone.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-drone.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/11-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/11-after.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div>
+</article><h2>The 3D look</h2><article id="o12">
+  <header><span class="n">12</span><h3>Machined-metal shading</h3><a class="btn" href="../blueprint.html?lab&amp;try=12">Open live</a></header>
+  <p class="what">Brushed-aluminium faces with reflections, thinner outlines and a soft shadow on the ground. Still a drawing, but with weight.</p>
+  <div class="pair"><figure><a href="img/base-jet.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-jet.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/12-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/12-after.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div>
+</article><article id="o13">
+  <header><span class="n">13</span><h3>Light sweep on completion</h3><a class="btn" href="../blueprint.html?lab&amp;try=13">Open live</a></header>
+  <p class="what">A band of cool light crosses each device once as its last part seats. The picture holds it half-way across; it is stronger on metal (12).</p>
+  <div class="pair"><figure><a href="img/base-drone.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-drone.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/13-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/13-after.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div>
+</article><article id="o14">
+  <header><span class="n">14</span><h3>Hover to inspect</h3><a class="btn" href="../blueprint.html?lab&amp;try=14">Open live</a></header>
+  <p class="what">On a finished device, the part under the pointer lifts off its mount and is named. The picture shows the battery picked out.</p>
+  <div class="pair"><figure><a href="img/base-drone.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-drone.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/14-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/14-after.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div>
+</article><h2>Motion and less scrolling</h2><article id="o15">
+  <header><span class="n">15</span><h3>Chapter stops</h3><span class="pick">MY PICK</span><a class="btn" href="../blueprint.html?lab&amp;try=15">Open live</a></header>
+  <p class="what">Seven stops in place of about 22 screens of scroll. One notch of the wheel, one swipe, an arrow key or a chapter button plays the whole move to the next device by itself, in about three seconds; scrolling up plays it backwards. At the last stop the page scrolls on as usual.</p>
+  <div class="dia"><p>NOW · ABOUT 22 SCREENS OF SCROLL</p><div class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>WITH THIS · 7 STOPS, AND EACH MOVE PLAYS ITSELF</p><div class="cells stops"><i></i><b>▶</b><i></i><b>▶</b><i></i><b>▶</b><i></i><b>▶</b><i></i><b>▶</b><i></i><b>▶</b><i></i></div></div><p class="live-note">This one is about movement, which a picture cannot show: open it live.</p>
+</article><article id="o16">
+  <header><span class="n">16</span><h3>Magnetic rest states</h3><a class="btn" href="../blueprint.html?lab&amp;try=16">Open live</a></header>
+  <p class="what">The scroll still scrubs the sequence, but the section is half as long, and if you stop in the middle of a move the page finishes it by itself, to the next finished device, the way you were going.</p>
+  <div class="dia"><p>NOW · STOP ANYWHERE, HALF-BUILT</p><div class="track"><u style="left:37%"></u></div><p>WITH THIS · IT CARRIES ON TO THE NEXT FINISHED DEVICE</p><div class="track rests"><u style="left:37%"></u><s style="left:37%;width:13%"></s></div></div><p class="live-note">This one is about movement, which a picture cannot show: open it live.</p>
+</article><article id="o17">
+  <header><span class="n">17</span><h3>The opening plays itself</h3><span class="pick">MY PICK</span><a class="btn" href="../blueprint.html?lab&amp;try=17">Open live</a></header>
+  <p class="what">After the parts slide in, the jet assembles once without any scrolling, beside the headline. The scroll starts from the finished jet.</p>
+  <div class="pair"><figure><a href="img/base-hero.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-hero.png" alt="Now · Waits For A Scroll"></a><figcaption>NOW · WAITS FOR A SCROLL</figcaption></figure><figure><a href="img/17-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/17-after.png" alt="With This · Eight Seconds Later, Untouched"></a><figcaption>WITH THIS · EIGHT SECONDS LATER, UNTOUCHED</figcaption></figure></div><p class="live-note">The picture shows where it lives on the page; the movement itself needs opening live.</p>
+</article><article id="o18">
+  <header><span class="n">18</span><h3>Film mode</h3><a class="btn" href="../blueprint.html?lab&amp;try=18">Open live</a></header>
+  <p class="what">A play button and a thin timeline with a tick for each device. Play runs the whole sequence hands-free in 40 seconds; any scroll, key or touch takes over, and a click on the timeline goes there.</p>
+  <div class="pair"><figure><a href="img/base-drone.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-drone.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/18-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/18-after.png" alt="With This"></a><figcaption>WITH THIS</figcaption></figure></div><p class="live-note">The picture shows where it lives on the page; the movement itself needs opening live.</p>
+</article><article id="o19">
+  <header><span class="n">19</span><h3>Idle auto-advance</h3><a class="btn" href="../blueprint.html?lab&amp;try=19">Open live</a></header>
+  <p class="what">Rest on a finished device for about four seconds and the page moves on to the next. A small ring counts down; moving the pointer, scrolling or a key starts the wait again.</p>
+  <div class="pair"><figure><a href="img/base-jet.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/base-jet.png" alt="Now"></a><figcaption>NOW</figcaption></figure><figure><a href="img/19-after.png" target="_blank" rel="noopener" title="Open at full size"><img loading="lazy" width="1440" height="900" src="img/19-after.png" alt="With This · The Ring, Bottom Right"></a><figcaption>WITH THIS · THE RING, BOTTOM RIGHT</figcaption></figure></div><p class="live-note">The picture shows where it lives on the page; the movement itself needs opening live.</p>
+</article><article id="o20">
+  <header><span class="n">20</span><h3>One motion language below the fold</h3><a class="btn" href="../blueprint.html?lab&amp;try=20">Open live</a></header>
+  <p class="what">Each section opens with a hairline that draws across, then its content rises in, one piece after another, all on one easing curve.</p>
+  <div class="dia"><p>EACH SECTION, AS IT COMES INTO VIEW</p><div class="reveal"><span></span><b></b><b></b><b></b></div></div><p class="live-note">This one is about movement, which a picture cannot show: open it live.</p>
+</article>
+  <p class="foot">Combining: 15 and 16 are two answers to the same question, so with both on, 15 decides. If the device asks for reduced motion, nothing plays by itself. The trial code is in css/lab.css and js/lab.js, with the four 3D options in js/stage3d.js; once you have chosen, what you keep moves into the site’s own files and the rest is removed.</p>
+</div>
+</body>
+</html>

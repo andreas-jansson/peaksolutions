@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions design 09, Obsidian</title>
+<meta name="description" content="Design study 09 for the Peak Solutions site: the dark one. Near-black, the devices drawn in light lines, very large thin type.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root {
+  /* Obsidian: the dark study. Near-black, the devices in light lines, a very large thin headline bottom-left, one white band for contact. */
+  --night: #0A0A0B; --night-2: #111113; --snow: #F5F5F7; --ash: #A1A1A6; --dim: #6E6E73; --hair: rgba(255, 255, 255, .13); --white: #FFFFFF; --ink: #0A0A0B;
+  --display: "Poppins", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ps-ink: #F2F2F2; --ps-paper-rgb: 10, 10, 11; --ps-mono: var(--mono); --ps-line: rgba(255, 255, 255, .13); --ps-mute: #8E8E93;
+  --gutter: clamp(20px, 4vw, 56px);
+  color-scheme: dark;
+}
+html { scroll-behavior: smooth; background: var(--night); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--night); color: var(--snow); font-family: var(--display); font-weight: 300; }
+:focus-visible { outline: 2px solid var(--snow); outline-offset: 3px; }
+.eyebrow { font: 500 11px/1.5 var(--mono); letter-spacing: .22em; color: var(--dim); text-transform: uppercase; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--snow); font: 400 15px/1 var(--display); text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
+.btn-solid { background: var(--snow); color: var(--night); }
+.btn-solid:hover { background: transparent; color: var(--snow); }
+.btn-line { border-color: rgba(255, 255, 255, .34); color: var(--snow); }
+.btn-line:hover { border-color: var(--snow); background: var(--snow); color: var(--night); }
+
+/* ---------- nav: a few words that invert over whatever is under them ---------- */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 40; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--gutter); color: #FFFFFF; mix-blend-mode: difference; pointer-events: none; }
+.nav > * { pointer-events: auto; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 12px; font-weight: 400; letter-spacing: .32em; }
+.nav ul { display: flex; gap: clamp(16px, 2.6vw, 38px); font-size: 13px; }
+.nav ul a { text-decoration: none; padding: 12px 0; opacity: .72; transition: opacity .2s; }
+.nav ul a:hover { opacity: 1; }
+.nav .go { font-size: 13px; text-decoration: none; padding: 9px 16px; border: 1px solid #FFFFFF; border-radius: 999px; }
+@media (max-width: 860px) { .nav ul { display: none; } }
+@media (max-width: 420px) { .brand span { display: none; } }
+
+/* ---------- the sequence ---------- */
+.seq { position: relative; }
+.pin { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; background: radial-gradient(74vw 78vh at 69% 46%, #19191C 0%, #101012 46%, var(--night) 78%); }
+#stage { position: absolute; inset: 0; }
+.ps-stills img { filter: invert(1) hue-rotate(180deg); }               /* the stand-in pictures are drawn black on clear */
+.caps { position: absolute; z-index: 2; left: var(--gutter); bottom: 112px; width: min(600px, 41vw); height: 70vh; pointer-events: none; }
+.cap { position: absolute; inset: auto 0 0 0; display: grid; gap: 16px; justify-items: start; opacity: 0; visibility: hidden; pointer-events: auto; will-change: opacity, transform; }
+/* the model's lines may pass behind the words: a soft dark veil keeps them readable */
+.cap::before { content: ""; position: absolute; inset: -26px -44px -22px -30px; z-index: -1; background: rgba(10, 10, 11, .7); filter: blur(26px); }
+.cap h1 { font-size: clamp(40px, 5.5vw, 90px); font-weight: 200; line-height: 1.01; letter-spacing: -.048em; }
+.cap h2 { font-size: clamp(34px, 4.3vw, 70px); font-weight: 200; line-height: 1.03; letter-spacing: -.045em; }
+.cap .lede { font-size: clamp(15px, 1.25vw, 18px); line-height: 1.6; color: var(--ash); max-width: 30em; }
+.cap .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.cap .ps-wordmark { width: min(280px, 60%); height: auto; margin-bottom: 4px; }
+.tech { width: 100%; margin-top: 4px; border-bottom: 1px solid var(--hair); }
+.tech li { display: grid; grid-template-columns: minmax(120px, 30%) 1fr; column-gap: 18px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--hair); color: rgba(255, 255, 255, .2); transition: color .6s; }
+.tech b { font: 500 11px/1.4 var(--mono); letter-spacing: .14em; }
+.tech span { font-size: 14px; line-height: 1.45; }
+.tech li.on { color: var(--ash); }
+.tech li.on b { color: var(--snow); }
+.cap .meta { font: 500 11px/1.4 var(--mono); letter-spacing: .16em; color: var(--dim); }
+
+/* the bring-up read-out: dark glass, in the text's place while the camera is in close on the radio's board */
+.readout { position: absolute; z-index: 3; left: var(--gutter); bottom: 112px; width: 348px; }
+.readout .ps-readout { padding: 20px 22px 18px; gap: 12px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 18px; background: rgba(16, 16, 18, .72); backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%); }
+.readout .lanes li { height: clamp(30px, 4.6vh, 40px); }
+
+/* the bar along the bottom: play, the chapters, where the sequence is */
+.bar { position: absolute; z-index: 4; inset: auto 0 0 0; height: 72px; display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); padding: 0 var(--gutter); }
+.bar::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: var(--hair); }
+.bar::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: var(--snow); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+.bar .pp { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, .34); border-radius: 50%; transition: background .2s, color .2s, border-color .2s; }
+.bar .pp:hover { background: var(--snow); border-color: var(--snow); color: var(--night); }
+.bar .pp svg { width: 11px; height: 11px; fill: currentColor; }
+.bar ol { display: flex; gap: clamp(4px, 1.6vw, 26px); }
+.bar ol button { display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 2px; font: 300 14px/1 var(--display); color: var(--dim); transition: color .25s; }
+.bar ol button b { font: 500 10px/1 var(--mono); letter-spacing: .12em; }
+.bar ol button:hover { color: var(--ash); }
+.bar ol button.on { color: var(--snow); }
+.bar .count { margin-left: auto; font: 500 11px/1 var(--mono); letter-spacing: .18em; color: var(--dim); white-space: nowrap; }
+.bar .count b { color: var(--snow); font-weight: 500; }
+
+@media (max-width: 760px) {
+  .pin { background: radial-gradient(120vw 50vh at 50% 30%, #19191C 0%, #101012 50%, var(--night) 82%); }
+  .caps { right: 38px; width: auto; bottom: 84px; height: 48vh; }
+  .cap { gap: 10px; }
+  .cap h1 { font-size: 36px; }
+  .cap h2 { font-size: 29px; }
+  .cap .lede { font-size: 14px; line-height: 1.5; }
+  .btn { min-height: 42px; padding: 0 18px; font-size: 14px; }
+  .tech li { grid-template-columns: 112px 1fr; padding: 5px 0; column-gap: 10px; }
+  .tech b { font-size: 9.5px; letter-spacing: .1em; }
+  .tech span { font-size: 12px; }
+  .tech li:nth-child(n+5) { display: none; }
+  .readout { bottom: 84px; right: 38px; width: auto; }
+  .bar { height: 64px; gap: 10px; }
+  .bar ol { gap: 0; flex: 1; justify-content: space-between; }
+  .bar ol button span { display: none; }
+  .bar ol button { padding: 0 8px; }
+  .bar ol button b { font-size: 11px; }
+  .bar .count { display: none; }
+}
+@media (max-height: 680px) and (min-width: 761px) { .tech span { display: none; } .tech li { padding: 6px 0; } }
+@media (prefers-reduced-motion: reduce) { .tech li, .btn, .bar ol button { transition: none; } }
+
+/* ---------- below the sequence: still dark ---------- */
+.sec { padding: clamp(84px, 11vw, 168px) var(--gutter) 0; }
+.sec-inner { max-width: 1260px; margin: 0 auto; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 18px 56px; padding-bottom: clamp(28px, 4vw, 52px); border-bottom: 1px solid var(--hair); }
+.sec-head .eyebrow { grid-column: 1 / -1; }
+.sec-head h2 { font-size: clamp(36px, 5.6vw, 88px); font-weight: 200; line-height: 1.02; letter-spacing: -.048em; }
+.sec-head .lede { font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; color: var(--ash); max-width: 28em; padding-bottom: 8px; }
+
+.svc { display: grid; grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, .9fr); gap: 12px 32px; align-items: start; padding: clamp(24px, 3vw, 38px) 0; border-bottom: 1px solid var(--hair); }
+.svc .ps-icon { width: 44px; height: 44px; stroke-width: 1.1; color: var(--snow); }
+.svc h3 { font-size: clamp(22px, 2.4vw, 34px); font-weight: 200; letter-spacing: -.035em; line-height: 1.1; }
+.svc h3 small { display: block; margin-bottom: 10px; font: 500 11px/1 var(--mono); letter-spacing: .16em; color: var(--dim); }
+.svc p { font-size: 16px; line-height: 1.6; color: var(--ash); max-width: 30em; }
+.svc ul { font: 400 11px/2 var(--mono); letter-spacing: .1em; color: var(--dim); text-transform: uppercase; }
+
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(64px, 8vw, 120px); border-top: 1px solid var(--hair); }
+.steps li { display: grid; align-content: start; gap: 12px; padding: 28px 28px 0 0; }
+.steps li + li { padding-left: 28px; border-left: 1px solid var(--hair); }
+.steps .n { font-size: clamp(60px, 8.4vw, 132px); font-weight: 200; line-height: .86; letter-spacing: -.06em; }
+.steps h3 { margin-top: 10px; font-size: 21px; font-weight: 400; letter-spacing: -.02em; }
+.steps p { font-size: 15px; line-height: 1.6; color: var(--ash); }
+.steps-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-top: clamp(64px, 8vw, 120px); }
+.steps-head h3 { font-size: clamp(24px, 2.8vw, 40px); font-weight: 200; letter-spacing: -.04em; }
+.steps-head + .steps { margin-top: 26px; }
+
+.job { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 12px 56px; padding: clamp(28px, 3.4vw, 46px) 0; border-bottom: 1px solid var(--hair); }
+.job .when { font-size: clamp(30px, 3.8vw, 56px); font-weight: 200; line-height: 1; letter-spacing: -.05em; }
+.job .who { margin-top: 14px; font: 500 11px/1.4 var(--mono); letter-spacing: .18em; color: var(--dim); }
+.job h3 { font-size: clamp(22px, 2.4vw, 32px); font-weight: 300; letter-spacing: -.03em; line-height: 1.15; }
+.job p:not(.when):not(.who) { margin-top: 12px; font-size: 16px; line-height: 1.65; color: var(--ash); max-width: 38em; }
+
+.lab { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-top: 0; }
+.lab article { display: flex; flex-direction: column; gap: 8px; padding: 0 22px 26px; background: var(--night); }
+.lab .pic { aspect-ratio: 4 / 3; display: grid; place-items: center; margin: 0 -22px 6px; background: radial-gradient(closest-side, #19191C, var(--night)); }
+.lab .pic img { width: 88%; height: 88%; object-fit: contain; filter: invert(1) hue-rotate(180deg); opacity: .92; }
+.lab .pic b { font-size: clamp(40px, 5vw, 72px); font-weight: 200; letter-spacing: -.06em; color: rgba(255, 255, 255, .26); }
+.lab .tag { font: 500 10.5px/1.4 var(--mono); letter-spacing: .16em; color: var(--dim); }
+.lab h3 { font-size: 19px; font-weight: 400; letter-spacing: -.02em; }
+.lab p { font-size: 14px; line-height: 1.55; color: var(--ash); }
+
+/* contact: the one white band */
+.contact { margin-top: clamp(84px, 11vw, 168px); padding: clamp(72px, 9vw, 140px) var(--gutter); background: var(--white); color: var(--ink); }
+.contact .sec-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px 72px; align-items: start; }
+.contact .eyebrow { color: #6E6E73; }
+.contact h2 { margin-top: 18px; font-size: clamp(36px, 5.2vw, 82px); font-weight: 200; line-height: 1.02; letter-spacing: -.048em; }
+.contact .lede { margin-top: 22px; font-size: 18px; line-height: 1.6; color: #3C3C43; max-width: 26em; }
+.links { margin-top: 30px; border-top: 1px solid var(--ink); }
+.links a { display: flex; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid #D2D2D7; font-size: 16px; font-weight: 400; text-decoration: none; }
+.links a:hover { border-bottom-color: var(--ink); }
+form { display: grid; gap: 24px; padding-top: 8px; }
+.field { display: grid; gap: 8px; }
+.field label { font: 500 11px/1 var(--mono); letter-spacing: .18em; color: #6E6E73; }
+.field input, .field textarea { width: 100%; padding: 8px 0 12px; border: 0; border-bottom: 1px solid #A1A1A6; border-radius: 0; background: transparent; color: var(--ink); font: 300 20px/1.4 var(--display); resize: vertical; color-scheme: light; }
+.field input:focus, .field textarea:focus { outline: none; border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+.contact .btn { justify-self: start; border-color: var(--ink); background: var(--ink); color: var(--white); }
+.contact .btn:hover { background: transparent; color: var(--ink); }
+.contact :focus-visible { outline-color: var(--ink); }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 34px var(--gutter); font: 500 11px/1.6 var(--mono); letter-spacing: .16em; color: var(--dim); }
+.foot .ps-wordmark { width: 128px; height: auto; color: var(--snow); }
+
+@media (max-width: 900px) {
+  .sec-head, .job, .contact .sec-inner { grid-template-columns: 1fr; }
+  .svc { grid-template-columns: 52px 1fr; }
+  .svc p, .svc ul { grid-column: 2; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .steps li:nth-child(n+3) { margin-top: 28px; border-top: 1px solid var(--hair); }
+  .lab { grid-template-columns: 1fr 1fr; }
+  .lab article:last-child { grid-column: 1 / -1; }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Peak Solutions, back to top"></a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#record">Track record</a></li>
+    <li><a href="#lab">Lab</a></li>
+  </ul>
+  <a class="go" href="#contact">Start a project</a>
+</header>
+
+<main>
+<section class="seq" id="top" aria-label="Introduction">
+  <div class="pin">
+    <div id="stage"></div>
+    <div class="readout" id="readout"></div>
+    <div class="caps" id="caps"></div>
+    <div class="bar" id="bar" data-ps-ui>
+      <button class="pp" type="button" id="pp" aria-label="Play the sequence"><svg viewBox="0 0 12 12"><path d="M2 0 L12 6 L2 12 Z"/></svg></button>
+      <ol id="chapters"></ol>
+      <p class="count" id="count" aria-hidden="true"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services"><div class="sec-inner"></div></section>
+<section class="sec" id="record"><div class="sec-inner"></div></section>
+<section class="sec" id="lab"><div class="sec-inner"></div></section>
+<section class="contact" id="contact"><div class="sec-inner"></div></section>
+</main>
+<footer class="foot"></footer>
+
+<script src="../../js/models/jet.js"></script>
+<script src="../../js/models/drone.js"></script>
+<script src="../../js/models/radio.js"></script>
+<script src="../../js/models/car.js"></script>
+<script src="../../js/models/speaker.js"></script>
+<script src="../../js/models/mark.js"></script>
+<script src="../../js/main.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { C, N, esc, two } = PSKit;
+  const $ = (s) => document.querySelector(s);
+
+  /* ---------- words ---------- */
+  $('.brand').innerHTML = `${PSKit.mark(20)}<span>${C.brand}</span>`;
+  $('#caps').innerHTML = `
+    <div class="cap" data-cap="hero">
+      <p class="eyebrow">${C.hero.eyebrow}</p>
+      <h1>${C.hero.title}</h1>
+      <p class="lede">${C.hero.lede}</p>
+      <div class="actions"><a class="btn btn-solid" href="#contact">${C.hero.cta}</a><a class="btn btn-line" href="#record">${C.hero.cta2}</a></div>
+    </div>` + C.devices.map((d) => (d.id === 'mark' ? `
+    <div class="cap" data-cap="mark">
+      <p class="eyebrow">${d.no} · ${d.kind}</p>
+      ${PSKit.wordmark()}
+      <h2>${d.title}</h2>
+      <p class="lede">${d.lede}</p>
+      <div class="actions"><a class="btn btn-solid" href="#contact">${C.hero.cta}</a><a class="btn btn-line" href="#services">Services</a></div>
+    </div>` : `
+    <div class="cap" data-cap="${d.id}">
+      <p class="eyebrow">${d.no} · ${d.kind}</p>
+      <h2>${esc(d.title)}</h2>
+      <p class="lede">${esc(d.lede)}</p>
+      ${PSKit.tech(d)}
+      <p class="meta">${d.meta}</p>
+    </div>`)).join('');
+  $('#chapters').innerHTML = C.devices.map((d, i) => `<li><button type="button" data-go="${i + 1}" aria-label="${d.no}, ${esc(d.kind.toLowerCase())}"><b>${d.no}</b><span>${d.short}</span></button></li>`).join('');
+
+  const head = (eyebrow, title, lede) => `<div class="sec-head"><p class="eyebrow">${eyebrow}</p><h2>${title}</h2>${lede ? `<p class="lede">${lede}</p>` : ''}</div>`;
+  $('#services .sec-inner').innerHTML = head('Services', C.services.title, C.services.lede)
+    + C.services.items.map((s, i) => `<article class="svc">${PSKit.icon(i)}<h3><small>/${two(i + 1)}</small>${esc(s.title)}</h3><p>${s.text}</p><ul>${s.list.map((x) => `<li>${x}</li>`).join('')}</ul></article>`).join('')
+    + `<div class="steps-head" id="process"><h3>${C.process.title}</h3><p class="eyebrow">Process</p></div><ol class="steps">${C.process.steps.map(([t, x], i) => `<li><span class="n">${two(i + 1)}</span><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>`;
+  $('#record .sec-inner').innerHTML = head('Track record', C.record.title, C.record.lede)
+    + C.record.items.map((r) => `<article class="job"><div><p class="when">${r.when}</p><p class="who">${r.who}</p></div><div><h3>${esc(r.title)}</h3><p>${r.text}</p></div></article>`).join('');
+  $('#lab .sec-inner').innerHTML = head('The lab', C.lab.title, '') + `<div class="lab">${
+    C.lab.items.map((l, i) => `<article><div class="pic">${l.id ? `<img src="../kit/img/${l.id}.png" alt="" loading="lazy">` : `<b>${two(i + 1)}</b>`}</div><span class="tag">${l.tag}</span><h3>${l.title}</h3><p>${l.text}</p></article>`).join('')}</div>`;
+  $('#contact .sec-inner').innerHTML = `<div><p class="eyebrow">Contact</p><h2>${C.contact.title}</h2><p class="lede">${C.contact.lede}</p>
+      <p class="links"><a href="mailto:${C.contact.email}"><span>${C.contact.emailShown}</span><span aria-hidden="true">↗</span></a>${C.contact.links.map(([t, u]) => `<a href="${u}"><span>${t}</span><span aria-hidden="true">↗</span></a>`).join('')}</p></div>
+    <form id="contact-form">${PSKit.fields()}<button class="btn" type="submit">${C.contact.send}</button></form>`;
+  $('.foot').innerHTML = `${PSKit.wordmark()}<span>${C.footer.org}</span><span>${C.footer.place} · © ${new Date().getFullYear()}</span>`;
+  PSKit.mailto('#contact-form');
+
+  /* ---------- the stage: light lines on dark, right of centre ---------- */
+  const wide = (w) => w > 760;
+  PSKit.stage({
+    host: '#stage',
+    theme: 'night',
+    area: (w) => (wide(w) ? { x0: 0.41, y0: 0.1, x1: 0.97, y1: 0.87 } : { x0: 0.02, y0: 0.09, x1: 0.98, y1: 0.46 }),
+    cloud: (w) => (wide(w) ? { x0: 0.39, y0: 0.08, x1: 1, y1: 0.9 } : { x0: 0, y0: 0.08, x1: 1, y1: 0.49 }),
+    labels: (w) => (wide(w) ? { x0: 0.4, y0: 0.08, x1: 0.965, y1: 0.9 } : { x0: 0, y0: 0.08, x1: 1, y1: 0.5 }),
+    avoid: (w) => (wide(w) ? 'left' : 'bottom'),
+    fill: { y: 0.9 },
+    readout: '#readout',
+  });
+
+  /* ---------- playing it ---------- */
+  // The jet builds by itself on opening. After that one turn of the wheel, an
+  // arrow key or a chapter in the bar plays the whole move to the next device;
+  // the round button plays them all, hands-free.
+  const P = PSKit.player({ speed: 1.1, dwell: 2800 }).pin('#top', { lead: true });
+  const RADIO = PSKit.DEV.findIndex((d) => d.id === 'radio') + 1;
+  // (while the camera is in close on the radio's board, its text makes way for the bring-up read-out)
+  PSKit.captions(P, '#caps', { shift: 26, adjust: (n, v) => (n === RADIO ? v * (1 - ((window.PS3D && window.PS3D.card) || 0)) : v) });
+
+  const btns = [...document.querySelectorAll('#chapters button')], pp = $('#pp'), bar = $('#bar'), count = $('#count');
+  btns.forEach((b) => b.addEventListener('click', () => { P.pause(); P.go(+b.dataset.go); }));
+  pp.addEventListener('click', () => P.toggle());
+  const SAY = { scatter: 'EXPLODED', assemble: 'ASSEMBLING', hold: 'ASSEMBLED', explode: 'EXPLODED', morph: 'EXPLODED' };
+  let playing = null, said = '', at = '';
+  P.on((S) => {
+    const p = S.p.toFixed(4);
+    if (p !== at) { at = p; bar.style.setProperty('--p', p); }
+    const n = Math.max(1, S.n), text = `<b>${two(n)}</b> / ${two(N)} · ${S.reduce ? SAY.hold : SAY[S.kind]}`;
+    if (text !== said) {
+      said = text;
+      count.innerHTML = text;
+      btns.forEach((b, i) => { const on = i + 1 === n; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    }
+    if (S.playing !== playing) {
+      playing = S.playing;
+      pp.setAttribute('aria-label', playing ? 'Pause the sequence' : 'Play the sequence');
+      pp.querySelector('path').setAttribute('d', playing ? 'M2 0 H5 V12 H2 Z M7 0 H10 V12 H7 Z' : 'M2 0 L12 6 L2 12 Z');
+    }
+  });
+})();
+</script>
+<script src="../../js/stage3d.js"></script>
+</body>
+</html>

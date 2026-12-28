@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, pixel</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+20&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Pixel. Hardware drawn in one-bit black and white, software in coloured pixels on the same grid. Everything sits in a window you can use. */
+:root { --u: 4px; } body { font: 400 15px/1.5 "Schibsted Grotesk", system-ui, sans-serif; color: #3f424d; } h1, h2 { font: 400 40px/.9 "Jersey 20", sans-serif; letter-spacing: -.005em; } b, h3 { font-weight: 650; }
+.top { inset: 16px 16px auto; padding: 0; background: #fff; box-shadow: inset 0 0 0 3px var(--ink); height: 54px; } .brand { padding: 0 18px; font: 400 26px "Jersey 20", sans-serif; } .top nav { gap: 0; height: 100%; font-weight: 600; font-size: 14.5px; } .top nav a { height: 100%; display: grid; place-items: center; padding: 0 19px; border-left: 3px solid var(--ink); } .top nav a:hover, .top nav a[aria-current] { background: var(--ink); color: #fff; } .top .go { background: #1f47ff; color: #fff; } 
+.route { right: 16px; top: 86px; bottom: 16px; display: flex; flex-direction: column; box-shadow: inset 0 0 0 3px var(--ink); background: #fff; width: 34px; padding: 3px; } .route a { flex: 1; position: relative; display: block; } .route i { position: absolute; inset: 0; } .route a + a i { border-top: 2px solid #e3e5ec; } .route a:hover i { background: #e3e5ec; } .route a[aria-current] i { background: linear-gradient(#0a9ec7 25%, #1f47ff 25% 50%, #7d24fa 50% 75%, #ff338f 75%); } .route span { position: absolute; right: 38px; top: 50%; transform: translateY(-50%); background: var(--ink); color: #fff; padding: 5px 10px; font-size: 13.5px; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; } .route a:hover span, .route a:focus-visible span { opacity: 1; }
+.tag b { display: block; transform: translate(-50%, -58px); background: #fff; box-shadow: inset 0 0 0 3px var(--ink), 5px 5px 0 rgba(11,12,18,.9); padding: 8px 14px; font: 400 22px/1 "Jersey 20", sans-serif; } .tag::after { content: ""; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; background: #1f47ff; box-shadow: 0 0 0 3px #fff; }
+section { padding: 86px 66px 16px 16px; height: 100vh; display: flex; align-items: flex-end; } .pane { width: min(448px, 40vw); background: #fff; box-shadow: inset 0 0 0 3px var(--ink), 8px 8px 0 var(--ink); margin: 0 0 10px 0; max-height: calc(100vh - 110px); overflow: auto; } .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 3px solid var(--ink); border: 3px solid var(--ink); font-weight: 600; font-size: 14px; color: var(--ink); background: repeating-linear-gradient(#fff 0 3px, #cfd2dc 3px 5px); } .bar > * { background: #fff; padding: 1px 8px; } .body { padding: 22px 22px 24px; } h2 { font-size: clamp(40px, 3.8vw, 60px); } h1 { font-size: clamp(60px, 6.7vw, 108px); line-height: .84; } .lede { margin-top: 13px; } #top .pane { width: min(610px, 46vw); } #top .lede { font-size: 17px; } .hint { margin-top: 20px; font-weight: 600; color: var(--ink); } .hint i { display: inline-block; width: 12px; height: 12px; margin-right: 10px; background: #1f47ff; animation: bl 1s steps(2) infinite; } @keyframes bl { 50% { opacity: 0; } }
+.rows { margin-top: 18px; } .rows li { display: grid; grid-template-columns: 8.8em 1fr; gap: 12px; padding: 6px 0; border-top: 2px solid #e3e5ec; font-size: 14.5px; line-height: 1.4; } .ctl { margin-top: 16px; } .apart, .send { display: block; width: 100%; padding: 12px; text-align: center; font-weight: 650; color: #fff; background: var(--ink); box-shadow: inset -4px -4px 0 #4a4d59; } .apart:hover, .send:hover { background: #1f47ff; box-shadow: inset -4px -4px 0 #0b2bc0; } .apart:active, .send:active { box-shadow: inset 4px 4px 0 #000; }
+.choice { margin-top: 18px; } .choice > li { border-top: 2px solid #e3e5ec; } .choice button { width: 100%; display: flex; gap: 12px; align-items: center; padding: 9px 0; font-size: 17px; font-weight: 600; color: var(--ink); } .choice button b { font-weight: 600; } .choice button span { min-width: 5.2em; font-size: 14px; font-weight: 500; } .choice button i { display: block; flex: none; width: 16px; height: 16px; box-shadow: inset 0 0 0 3px var(--ink); } .choice .on i { background: linear-gradient(90deg, #0a9ec7 25%, #1f47ff 25% 50%, #7d24fa 50% 75%, #ff338f 75%); } .choice button:hover { color: #1f47ff; } .choice > li > div > div { padding-left: 28px; } .choice > li.on > div > div { padding-bottom: 12px; } .choice ul { margin-top: 5px; color: var(--ink); font-weight: 550; }
+form { margin-top: 16px; display: grid; gap: 10px; } .field label { font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 4px; } .field input, .field textarea { border: 3px solid var(--ink); border-radius: 0; padding: 9px 11px; background: #fff; color: var(--ink); } .field input:focus, .field textarea:focus { outline: 3px solid #1f47ff; outline-offset: -3px; } .field textarea { height: 78px; } .links { margin-top: 14px; display: flex; gap: 18px; font-weight: 600; color: var(--ink); } footer { margin-top: 8px; font-size: 12px; }
+@media (max-height: 800px) and (min-width: 901px) { .body { padding: 14px 18px 16px; } h2 { font-size: 40px; } .rows { margin-top: 10px; } .rows li { padding: 4px 0; font-size: 13.5px; } .choice button { padding: 6px 0; font-size: 16px; } .field textarea { height: 56px; } form { gap: 7px; } }
+@media (max-width: 900px) { .top { inset: 10px 10px auto; height: 48px; } section { padding: 44svh 12px 18px 10px; height: auto; } .pane, #top .pane { width: 100%; max-height: none; box-shadow: inset 0 0 0 3px var(--ink), 5px 5px 0 var(--ink); } .body { padding: 14px 16px 16px; } h2 { font-size: 37px; } h1 { font-size: 54px; } .lede { margin-top: 8px; font-size: 14.5px; } .rows { margin-top: 10px; } .rows li { padding: 4px 0; font-size: 13.5px; } #top .lede { font-size: 15px; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script src="../shared/list.js"></script>
+<script src="../../styles/shared/content.js"></script>
+<script src="../shared/engine.js"></script>
+<script src="../shared/flight.js"></script>
+<script>
+FLIGHT({
+  dust: .22, faint: .9,
+  html: (P, p) => { const wrap = (s) => { const d = document.createElement('div'); d.innerHTML = s; const e = d.firstElementChild, who = e.querySelector('.who'), left = who ? who.querySelector('b').textContent : e.dataset.name, right = who ? who.querySelector('span').textContent : 'Peak Solutions'; who?.remove(); e.innerHTML = `<div class="pane"><div class="bar"><span>${left}</span><span>${right}</span></div><div class="body">${e.innerHTML}</div></div>`; return e.outerHTML; }; return [p.top(), ...P.devices.map(p.device), p.services(), p.process(), p.record(), p.lab(), p.contact()].map(wrap).join(''); },
+  ink: { hw: 2.1, lw: 1.5, grain: 170, snap: 4, lamp: [-.5, .85, .5],
+    line: 'vec4 line(vec3 c, vec3 w, vec2 m) { if (c.r > .3 && abs(c.r - c.b) < .1) discard; return vec4(.03, .03, .05, 1.); }',
+    skin: `float bayer(vec2 p) { p = mod(floor(p), 4.); vec4 r = p.y < .5 ? vec4(0., 8., 2., 10.) : p.y < 1.5 ? vec4(12., 4., 14., 6.) : p.y < 2.5 ? vec4(3., 11., 1., 9.) : vec4(15., 7., 13., 5.); return ((p.x < .5 ? r.x : p.x < 1.5 ? r.y : p.x < 2.5 ? r.z : r.w) + .5) / 16.; }
+      vec3 skin(Bit b) { vec3 r = reflect(-b.v, b.n); float l = mix(.36, 1., b.sun) * mix(.30, 1., b.ao) * (.58 + .52 * (.5 + .5 * b.n.y)); l = b.mat < .5 ? l * mix(.1, 1.08, b.tone) : b.mat < 1.5 ? room(r) * .80 : b.mat < 2.5 ? .10 + .30 * room(r) : b.mat < 3.5 ? .06 + .55 * room(r) : .30 + .35 * l; vec3 c = vec3(l > bayer(b.px / (2. * px)) ? 1. : .03); return b.picked > .4 ? mix(vec3(.12, .28, 1.), vec3(1.), step(.5, c.r) * .75) : c; }` },
+  view: (i, id, t) => ({ x: t ? 0 : i ? .30 : .38, y: t ? .44 : i ? -.04 : .06, size: t ? .38 : { radio: .60, car: .70, speaker: .56, board: .62, mark: .54 }[id] || .60, ry: id === 'jet' ? .1 : 0, rx: -.03, reach: .62, wait: { x: t ? .5 : .70, y: t ? .72 : .58, size: .12 } }),
+  aheadSize: 1.6, aheadLook: 'if (sd > .45) al = 0.; al = al > .1 ? 1. : 0.;', dustLook: 'al = al > .25 ? .8 : 0.; z *= 1.6;', quiet: '0.',
+  swarm: { count: innerWidth < 860 ? 7000 : 17000, size: 1.9, rest: .12, dot: 'varying vec3 vC; varying float vA; void main() { if (vA < .16) discard; gl_FragColor = vec4(floor(vC * 7. + .5) / 7., 1.); }' },
+});
+</script>
+</body>
+</html>

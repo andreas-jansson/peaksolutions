@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, ten finished directions</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* The board: ten covers, large. */
+:root { --ink: #111216; --soft: #60636e; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; } body { font: 400 17px/1.5 Geologica, system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; } a { color: inherit; } :focus-visible { outline: 3px solid #1f47ff; outline-offset: 5px; border-radius: 6px; }
+header { padding: clamp(36px, 4.6vw, 70px) clamp(20px, 3.4vw, 52px) clamp(28px, 3vw, 44px); display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px 60px; align-items: end; } h1 { font-size: clamp(40px, 5.4vw, 86px); font-weight: 500; letter-spacing: -.05em; line-height: .98; } h1 em { font-style: normal; background: linear-gradient(100deg, #0a9ec7, #1f47ff 34%, #7d24fa 66%, #ff338f); -webkit-background-clip: text; background-clip: text; color: transparent; } header p { color: var(--soft); max-width: 35em; }
+main { padding: 0 clamp(20px, 3.4vw, 52px) 90px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(34px, 3.6vw, 58px) clamp(18px, 2vw, 30px); }
+article a { text-decoration: none; display: block; } .pic { position: relative; aspect-ratio: 1.6; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(17, 18, 22, .14); } .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s; } .pic img + img { opacity: 0; } a:hover .pic img + img, a:focus-visible .pic img + img { opacity: 1; } a:hover .pic { box-shadow: 0 0 0 2px var(--ink); }
+h2 { font-size: 27px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; margin: 18px 0 6px; display: flex; gap: 12px; } h2 span { color: #9a9daa; font-weight: 400; } article p { color: var(--soft); max-width: 40em; } article p + p { margin-top: 5px; color: var(--ink); font-size: 15px; }
+footer { padding: 26px clamp(20px, 3.4vw, 52px) 50px; color: var(--soft); font-size: 14px; border-top: 1px solid #e4e5ea; }
+@media (max-width: 800px) { header, main { grid-template-columns: 1fr; } } @media (prefers-reduced-motion: reduce) { .pic img { transition: none; } }
+</style>
+</head>
+<body>
+<header><h1>Ten takes on the <em>current site</em></h1><p>The same page as now: hardware as an exact model, software as the coloured swarm, and you fly from one device to the next. All ten share a better renderer with real shadows and real materials. What differs is how it looks, how it is laid out and how you handle it. Open them; they are about movement.</p></header>
+<main id="m"></main>
+<footer>In every design: scroll once for the next stop, drag to turn a device. In most of them you can point at a part for its name; Working drawing and Noir show the names by themselves. Before this: <a href="../index.html">the current page</a> and <a href="../fusion/index.html">ink and swarm</a>.</footer>
+<script>
+document.getElementById('m').innerHTML = [
+  ['01-porcelain', 'Porcelain', 'A studio photograph. White glaze, dark chrome, one lamp and a soft shadow on the floor, with colour glowing out of the joints.', 'The closest to a product page. Words above, facts along the foot.'],
+  ['02-clear', 'Clear', 'Every shell is clear plastic, so the electronics inside are always on show. Large, light type.', 'Point at a part to pick it out inside the device.'],
+  ['03-working-drawing', 'Working drawing', 'The line drawing taken all the way: hatched shadows, a drawing frame, a title block, and lines that name the real parts.', 'The names follow the parts as the device turns.'],
+  ['04-headline', 'Headline', 'One enormous word per stop, with the device standing in front of it. You fly straight through the letters.', 'The loudest of the ten, and the easiest to remember.'],
+  ['05-workbench', 'Workbench', 'The device stands on a turntable, and you have the tools: a slider that pulls it apart, a parts list, and three ways to draw it.', 'Drag the slider; pick a part from the list.'],
+  ['06-eclipse', 'Eclipse', 'White page, one black disc. The swarm becomes light and only shows against the dark, and the disc opens to fill the window as you fly.', 'Everything that glows is inside the disc.'],
+  ['07-noir', 'Noir', 'A film in two tones. Hard light, solid shadow, words in the black bars, and cuts to a close-up of each important part.', 'Stay on a device for a few seconds and the camera starts to cut.'],
+  ['08-pixel', 'Pixel', 'Hardware in black and white pixels, software in coloured ones, and every text in a window with a thick frame.', 'Playful, and still quick to read.'],
+  ['09-engraved', 'Engraved', 'Cut like a banknote. All shading is fine lines, and the swarm weaves a rosette round each device, with its own pattern for each one.', 'Symmetrical and calm, with a serif headline.'],
+  ['10-silk', 'Silk', 'The swarm as one long cloth of light, like air in a wind tunnel. It parts round each device and carries you to the next.', 'Very few words and controls; the flow does the work.'],
+].map(([s, n, a, b], i) => `<article><a href="${s}/index.html"><div class="pic"><img src="covers/${s.slice(0, 2)}-a.jpg" alt="${n}"><img src="covers/${s.slice(0, 2)}-b.jpg" alt=""></div><h2><span>${i + 1}</span>${n}</h2><p>${a}</p><p>${b}</p></a></article>`).join('');
+</script>
+</body>
+</html>

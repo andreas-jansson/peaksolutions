@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, See-through</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* See-through: closed white products, and a lens that makes the shell clear wherever you move it. The rest of the site is cut from the same tinted plastic. */
+:root { --ink: #1d2030; --soft: #5c6177; --tint: #6f93ff; --bg: #e9eaed; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; } html { background: var(--bg); scroll-snap-type: y proximity; }
+body { font: 400 17px/1.5 "Red Hat Text", system-ui, sans-serif; color: var(--soft); -webkit-font-smoothing: antialiased; }
+ul, ol { list-style: none; padding: 0; } a { color: inherit; } button { font: inherit; cursor: pointer; } :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1, h2, h3 { font-family: "Red Hat Display", sans-serif; font-weight: 700; color: var(--ink); letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+.top { position: fixed; z-index: 9; left: 50%; top: 16px; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 99px; background: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 10px 40px rgba(40, 50, 90, .12); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6); }
+.top a { padding: 9px 16px; border-radius: 99px; text-decoration: none; font-weight: 500; font-size: 15px; color: var(--ink); white-space: nowrap; } .top a:hover { background: rgba(255, 255, 255, .7); } .top .brand { display: flex; gap: 10px; align-items: center; } .top .cta { background: var(--ink); color: #fff; } .top .cta:hover { background: #3b4163; }
+.pane { position: relative; height: 100vh; min-height: 620px; overflow: hidden; scroll-snap-align: start; touch-action: pan-y; --x: 62%; --y: 50%; --r: 0px; }
+.ph { position: absolute; inset: 9% -9% -4% 25%; -webkit-mask: linear-gradient(90deg, transparent, #000 16%) intersect, linear-gradient(transparent, #000 14%); mask: linear-gradient(90deg, transparent, #000 16%) intersect, linear-gradient(transparent, #000 14%); } #radio .ph { inset: 2% 0 -2% 12%; } #jet .ph, #drone .ph, #car .ph { inset: 13% 0 -1% 14%; }
+.pane img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .pane img.in { clip-path: circle(var(--r) at var(--ix) var(--iy)); }
+.lens { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: calc(var(--r) * 2); height: calc(var(--r) * 2); transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .95), inset 0 0 34px color-mix(in srgb, var(--tint) 45%, transparent), 0 24px 60px rgba(40, 50, 90, .22); }
+.pane .t { position: absolute; z-index: 3; left: clamp(20px, 4vw, 60px); pointer-events: none; max-width: 480px; } .pane .t.a { top: 13vh; } .pane h1 { font-size: clamp(42px, 5.3vw, 92px); font-weight: 800; } .pane h2 { font-size: clamp(36px, 4.3vw, 70px); } .pane .t p { margin-top: 16px; font-size: 18px; max-width: 27em; } #top .t { max-width: min(640px, 42vw); } #top .t p { max-width: 20em; }
+.pane .who { color: color-mix(in srgb, var(--tint) 70%, #20243a); font-weight: 500; margin: 0 0 10px !important; }
+.pane ul { position: absolute; z-index: 3; left: clamp(20px, 4vw, 60px); bottom: 62px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 60vw; } .pane li { padding: 9px 16px; border-radius: 12px; background: color-mix(in srgb, var(--tint) 26%, transparent); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .65); color: var(--ink); font-weight: 500; font-size: 15px; }
+.pane button { position: absolute; z-index: 4; right: clamp(20px, 4vw, 60px); bottom: 62px; border: 0; padding: 14px 22px; border-radius: 99px; background: var(--tint); color: #10142b; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 10px 26px color-mix(in srgb, var(--tint) 45%, transparent); }
+.sheet { padding: clamp(80px, 10vw, 150px) clamp(20px, 4vw, 60px) 0; } .sheet > h2 { font-size: clamp(42px, 6.4vw, 108px); max-width: 12em; } .sheet > p { font-size: 19px; margin-top: 16px; max-width: 32em; }
+/* pieces of tinted plastic: where they overlap, the colours multiply */
+.stack { display: grid; grid-template-columns: repeat(4, 1fr); margin: 56px 0 0; isolation: isolate; } .ac { position: relative; mix-blend-mode: multiply; border-radius: 34px; padding: 32px 34px 34px; min-height: 420px; display: flex; flex-direction: column; background: linear-gradient(155deg, color-mix(in srgb, var(--k) 34%, transparent), color-mix(in srgb, var(--k) 62%, transparent)); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6), inset 0 0 40px rgba(255, 255, 255, .35); color: #262a44; }
+.stack .ac { margin-right: -34px; padding-right: 58px; } .stack .ac:nth-child(even) { margin-top: 64px; margin-bottom: -64px; } .stack .ac:last-child { margin-right: 0; } .ac h3 { font-size: clamp(24px, 2.2vw, 34px); } .ac p { margin-top: 12px; } .ac ul { margin-top: auto; font-weight: 500; line-height: 1.9; } .ac .big { font: 800 clamp(80px, 10vw, 150px)/.8 "Red Hat Display"; letter-spacing: -.07em; color: #262a44; margin-bottom: auto; }
+#process, #record { padding-top: 190px; } .rows { margin-top: 50px; isolation: isolate; } .rows .ac { min-height: 0; display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; margin-bottom: -26px; padding: 40px 44px 60px; align-items: end; } .rows .ac:nth-child(2) { margin-left: 9vw; } .rows .ac:nth-child(3) { margin-left: 3vw; margin-right: 8vw; } .rows .y { font: 800 clamp(40px, 5.8vw, 96px)/.9 "Red Hat Display"; letter-spacing: -.06em; color: #262a44; }
+.bits { display: flex; flex-wrap: wrap; margin-top: 44px; isolation: isolate; } .bits .ac { min-height: 0; border-radius: 99px; padding: 26px 44px; margin: 0 -14px -10px 0; } .bits p { margin: 4px 0 0; }
+.ask { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding-bottom: 130px; } .ask h2 { font-size: clamp(42px, 5.6vw, 92px); } .ask form { border-radius: 34px; padding: 34px; background: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1.5px #fff, 0 30px 70px rgba(40, 50, 90, .12); } .field { margin-bottom: 14px; } .field label { font-weight: 500; color: var(--ink); } .field input, .field textarea { display: block; width: 100%; margin-top: 5px; padding: 14px; border: 1px solid #c4c8d8; border-radius: 14px; font: inherit; background: #fff; color: var(--ink); } .ask form button { border: 0; border-radius: 99px; background: var(--ink); color: #fff; padding: 15px 26px; font-weight: 500; } .ask a { margin-right: 18px; } .ask small { display: block; margin-top: 60px; }
+@media (max-width: 860px) { .top a:not(.brand):not(.cta) { display: none; } .pane .ph.ph { inset: 26% -30% 0 -30%; } #top .t p { max-width: none; } .pane img { object-position: 55% 50%; } .pane .t { right: 20px; } #top .t { max-width: none; } .pane ul { display: none; } .stack, .ask, .rows .ac { grid-template-columns: 1fr; } .stack .ac, .rows .ac { margin: 0 0 -22px !important; min-height: 0; padding: 28px 28px 50px; gap: 16px; } .ac ul { margin-top: 20px; } .bits .ac { border-radius: 26px; width: 100%; } }
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="#top"></a><a href="#services">Services</a><a href="#record">Track record</a><a href="#lab">Lab</a><a class="cta" href="#contact">Start a project</a></nav>
+<main id="m"></main>
+<script src="../shared/content.js"></script>
+<script>
+(() => {
+  const P = PEAK, $ = (s) => document.querySelector(s), T = { jet: '#6f93ff', drone: '#36cfd8', radio: '#9678ff', car: '#56aeff', speaker: '#ff6fa8' }, K = ['#6f93ff', '#36cfd8', '#9678ff', '#ff6fa8'];
+  $('.brand').innerHTML = `${P.mark(18)} Peak Solutions`;
+  const pane = (sec, id, txt, li) => `<section class="pane" id="${sec}" style="--tint:${T[id]}"><div class="ph"><img src="img/${id}-solid.webp" alt="${P.device[id].name}"><img class="in" src="img/${id}-clear.webp" alt=""></div><i class="lens"></i><div class="t a">${txt}</div>${li}<button aria-pressed="false">Clear the shell</button></section>`;
+  $('#m').innerHTML = pane('top', 'speaker', `<h1>${P.title}</h1><p>${P.lede}</p>`, '') + ['radio', 'jet', 'drone', 'car'].map((id) => P.device[id]).map((d) => pane(d.id, d.id, `<p class="who">${d.who}, ${d.work ? d.when : d.when.toLowerCase()}</p><h2>${d.title}</h2><p>${d.lede}</p>`, `<ul>${d.tech.map(([a]) => `<li>${a}</li>`).join('')}</ul>`)).join('') +
+    `<section class="sheet" id="services"><h2>${P.services.title}</h2><p>${P.services.lede}</p><div class="stack">${P.services.items.map(([a, b, l], i) => `<article class="ac" style="--k:${K[i]}"><h3>${P.esc(a)}</h3><p>${b}</p><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></article>`).join('')}</div></section>
+    <section class="sheet" id="process"><h2>${P.process.title}</h2><div class="stack">${P.process.steps.map(([a, b], i) => `<article class="ac" style="--k:${K[3 - i]}"><div class="big">${i + 1}</div><h3>${a}</h3><p>${b}</p></article>`).join('')}</div></section>
+    <section class="sheet" id="record"><h2>${P.record.title}</h2><p>${P.record.lede}</p><div class="rows">${P.record.items.map(([y, w, t, x], i) => `<article class="ac" style="--k:${[K[2], K[0], K[1]][i]}"><div class="y">${y}</div><div><b>${w}</b><h3>${P.esc(t)}</h3><p>${x}</p></div></article>`).join('')}</div></section>
+    <section class="sheet" id="lab"><h2>${P.lab.title}</h2><div class="bits">${P.lab.items.map(([a, b], i) => `<article class="ac" style="--k:${K[i % 4]}"><h3>${a}</h3><p>${b}</p></article>`).join('')}</div></section>
+    <section class="sheet ask" id="contact"><div><h2>${P.contact.title}</h2><p style="margin:18px 0 26px;font-size:19px">${P.contact.lede}</p><a href="mailto:${P.contact.email}">${P.contact.shown}</a>${P.contact.links.map(([a, u]) => `<a href="${u}">${a}</a>`).join('')}<small>${P.footer}</small></div><form>${P.fields()}<button>Send message</button></form></section>`;
+  P.mail($('form')); if (P.query.has('at')) addEventListener('load', () => document.getElementById(P.query.get('at')).scrollIntoView({ behavior: 'instant' }));
+  const big = () => Math.max(innerWidth, innerHeight) * 1.3, base = () => Math.min(innerWidth, innerHeight) * (innerWidth < 860 ? .27 : .25);
+  const ps = [...document.querySelectorAll('.pane')].map((el) => { const s = { el, x: .62, y: .55, r: 0, tx: null, ty: null, open: false, seen: false };
+    el.addEventListener('pointermove', (e) => { const b = el.getBoundingClientRect(); s.tx = (e.clientX - b.left) / b.width; s.ty = (e.clientY - b.top) / b.height; }); el.addEventListener('pointerleave', () => { s.tx = null; });
+    const btn = el.querySelector('button'); btn.onclick = () => { s.open = !s.open; btn.setAttribute('aria-pressed', s.open); btn.textContent = s.open ? 'Close the shell' : 'Clear the shell'; }; new IntersectionObserver(([e]) => { s.seen = e.intersectionRatio > .4; }, { threshold: [0, .41, 1] }).observe(el); return s; });
+  const f = (t) => { ps.forEach((s, i) => { if (!s.seen) { s.r *= .9; return; }
+    const px = s.tx ?? (P.still || P.query.has('bare') ? .6 : .58 + Math.sin(t / 2300 + i) * .2), py = s.ty ?? (P.still || P.query.has('bare') ? .5 : .52 + Math.sin(t / 3100 + i * 2) * .12), k = P.query.has('bare') ? 1 : s.tx === null ? .04 : .2; s.x += (px - s.x) * k; s.y += (py - s.y) * k; s.r += ((s.open ? big() : base()) - s.r) * (P.still || P.query.has('bare') ? 1 : .07);
+    s.el.style.setProperty('--x', `${(s.x * 100).toFixed(2)}%`); s.el.style.setProperty('--y', `${(s.y * 100).toFixed(2)}%`); const ph = s.ph ||= s.el.querySelector('.ph'); s.el.style.setProperty('--ix', `${(s.x * s.el.clientWidth - ph.offsetLeft).toFixed(1)}px`); s.el.style.setProperty('--iy', `${(s.y * s.el.clientHeight - ph.offsetTop).toFixed(1)}px`); s.el.style.setProperty('--r', `${s.r.toFixed(1)}px`); }); requestAnimationFrame(f); }; requestAnimationFrame(f);
+})();
+</script>
+</body>
+</html>

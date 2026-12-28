@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, Five colours</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+/* Five colours: the whole site is one row of stripes. Each device has a colour of its own; open a stripe and it takes the window. Nothing scrolls. */
+* { box-sizing: border-box; margin: 0; } html, body { height: 100%; } body { font: 400 18px/1.42 "Bricolage Grotesque", system-ui, sans-serif; background: #fff; overflow: hidden; -webkit-font-smoothing: antialiased; }
+ul, ol { list-style: none; padding: 0; } a { color: inherit; } button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; text-align: left; }
+h1, h2, h3 { font-weight: 800; font-stretch: 78%; letter-spacing: -.015em; line-height: .9; text-wrap: balance; }
+#row { display: flex; height: 100%; }
+.s { position: relative; flex: var(--w, 1) 1 0; min-width: 0; overflow: hidden; background: var(--c); color: var(--t, #fff); transition: flex-grow .85s cubic-bezier(.7, 0, .15, 1); }
+.s:hover { --w: 1.5; } .s.thin { --w: .42; } .s.thin:hover { --w: .62; } #row.open .s { --w: .16; } #row.open .s.on { --w: 9; }
+.hit { position: absolute; inset: 0; z-index: 4; width: 100%; } .on .hit { display: none; } .hit:focus-visible { outline: 5px solid var(--t, #fff); outline-offset: -9px; }
+.hit span { position: absolute; left: 50%; bottom: 26px; transform-origin: 0 50%; transform: rotate(-90deg); white-space: nowrap; font-weight: 800; font-stretch: 78%; letter-spacing: -.03em; font-size: clamp(26px, 4.4vw, 74px); line-height: 1; transition: font-size .6s; } .thin .hit span { font-size: clamp(20px, 2.3vw, 38px); } .open .hit span { font-size: 20px !important; }
+.s canvas { position: absolute; z-index: 1; top: 50%; left: 50%; width: 88vh; height: 88vh; transform: translate(-50%, -62%); pointer-events: none; transition: transform .85s cubic-bezier(.7, 0, .15, 1), width .85s, height .85s; } [data-id=jet] canvas { filter: brightness(1.5) saturate(.85); } .s.on canvas { width: 104vh; height: 104vh; transform: translate(-18%, -52%); } .open .s:not(.on) canvas { opacity: 0; } .s canvas { transition-property: transform, opacity; }
+.body { position: absolute; z-index: 2; inset: 0; width: 82vw; padding: 34px 40px 60px; opacity: 0; visibility: hidden; transition: opacity .25s; display: flex; flex-direction: column; } .on .body { opacity: 1; visibility: visible; transition: opacity .5s .55s; }
+.body h1, .body h2 { font-size: clamp(54px, 9.4vw, 168px); max-width: 7.2em; } .dev .body h2 { font-size: clamp(54px, 8.4vw, 150px); max-width: 5.4em; } .body .foot { margin-top: auto; display: flex; gap: 44px; align-items: flex-end; max-width: 1000px; } .body .foot p { max-width: 21em; font-size: 20px; } .body .foot ul { display: grid; gap: 3px; font-weight: 600; } .body .who { font-weight: 600; font-size: 20px; margin-bottom: 14px; }
+.x { position: absolute; z-index: 5; right: 24px; top: 24px; width: 56px; height: 56px; border-radius: 50%; background: var(--t, #fff); color: var(--c); font-size: 30px; line-height: 56px; text-align: center; display: none; } .on .x { display: block; } #row:not(.open) .x { display: none; } .x:focus-visible { outline: 4px solid #000; }
+.start { position: relative; } .start .body { width: 100%; } .grid { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; } .grid h3 { font-size: clamp(28px, 2.7vw, 46px); margin-bottom: 12px; line-height: .95; } .grid ul { margin-top: 14px; font-weight: 600; } .grid.three { grid-template-columns: repeat(3, 1fr); } .grid .y { font: 800 clamp(48px, 6.4vw, 112px)/.8 "Bricolage Grotesque"; font-stretch: 75%; letter-spacing: -.05em; margin-bottom: 16px; } .grid .n { font: 800 clamp(90px, 13vw, 230px)/.75 "Bricolage Grotesque"; font-stretch: 75%; margin-bottom: 22px; }
+.scroll { overflow-y: auto; } .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: auto; align-items: end; } .field { margin-bottom: 12px; } .field label { font-weight: 600; } .field input, .field textarea { display: block; width: 100%; padding: 12px 14px; margin-top: 4px; border: 0; background: #fff; color: #111; font: inherit; } .send { background: #111; color: #fff; padding: 16px 26px; font-weight: 600; } .lk a { margin-right: 18px; font-weight: 600; }
+.brand { display: flex; gap: 14px; align-items: center; font-weight: 600; font-size: 20px; margin-bottom: 30px; }
+@media (max-width: 860px) { #row { flex-direction: column; } .hit span { left: 18px; bottom: 50%; transform: translateY(50%); font-size: 30px !important; } .thin .hit span { font-size: 20px !important; } .open .hit span { font-size: 15px !important; } #row.open .s.on { --w: 14; } #row.open .s { --w: .34; } .s canvas { width: 46vh; height: 46vh; left: 74%; transform: translate(-50%, -50%); } .s.on canvas { width: 62vh; height: 62vh; left: 50%; transform: translate(-50%, -46%); } .body { width: 100%; padding: 20px 18px 24px; overflow-y: auto; } .body .foot { flex-direction: column; align-items: flex-start; gap: 10px; } .body .foot p { font-size: 15px; } .body .foot ul { display: none; } .grid, .grid.three, .cols { grid-template-columns: 1fr; margin-top: 24px; gap: 18px; } .grid .n { font-size: 60px; margin-bottom: 6px; } .grid ul { display: none; } .x { width: 42px; height: 42px; line-height: 42px; right: 12px; top: 12px; } .brand { margin-bottom: 14px; font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .s, .s canvas, .body, .hit span { transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="row"></main>
+<script src="../shared/content.js"></script>
+<script>
+(() => {
+  const P = PEAK, row = document.getElementById('row'), C = { jet: ['#2f49ff', 'Radar'], drone: ['#00b495', 'Drone'], radio: ['#6b2fe8', '5G radio'], car: ['#f0407a', 'Car'], speaker: ['#ffdf2e', 'Speaker', '#231f00'] };
+  const s = (id, c, t, cls, name, body) => `<section class="s ${cls}" data-id="${id}" style="--c:${c};--t:${t}"><button class="hit" aria-label="Open ${name}"><span>${name}</span></button><button class="x" aria-label="Close">×</button><div class="body">${body}</div></section>`;
+  row.innerHTML = s('peak', '#fff', '#141414', 'thin start', 'Peak Solutions', `<div class="brand">${P.mark(30)} Peak Solutions</div><h1>${P.title}</h1><div class="foot"><p>${P.lede}</p><p>${P.promise}</p></div>`) +
+    P.devices.map((d) => s(d.id, C[d.id][0], C[d.id][2] || '#fff', 'dev', C[d.id][1], `<p class="who">${d.who}, ${d.work ? d.when : d.when.toLowerCase()}</p><h2>${d.title}</h2><div class="foot"><p>${d.lede}</p><ul>${d.tech.map(([a]) => `<li>${a}</li>`).join('')}</ul></div>`)).join('') +
+    s('services', '#141414', '#fff', 'thin', 'Services', `<h2>${P.services.title}</h2><div class="grid">${P.services.items.map(([a, b, l]) => `<div><h3>${P.esc(a)}</h3><p>${b}</p><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`) +
+    s('process', '#d9dde6', '#141414', 'thin', 'Process', `<h2>${P.process.title}</h2><div class="grid">${P.process.steps.map(([a, b], i) => `<div><div class="n">${i + 1}</div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>`) +
+    s('record', '#141414', '#fff', 'thin', 'Track record', `<h2 style="font-size:clamp(48px,7.4vw,130px)">${P.record.title}</h2><div class="grid three">${P.record.items.map(([y, w, t, x]) => `<div><div class="y">${y.replace('–', '–<br>')}</div><h3>${P.esc(t)}</h3><p><b>${w}.</b> ${x}</p></div>`).join('')}</div>`) +
+    s('contact', '#b9f3e4', '#0b2b25', 'thin', 'Contact', `<h2 style="font-size:clamp(46px,7vw,124px)">${P.contact.title}</h2><div class="cols"><div><p>${P.contact.lede}</p><p class="lk" style="margin:14px 0 30px"><a href="mailto:${P.contact.email}">${P.contact.shown}</a>${P.contact.links.map(([a, u]) => `<a href="${u}">${a}</a>`).join('')}</p><p><b>${P.lab.title}</b> ${P.lab.items.map(([a, b]) => `${a}: ${b[0].toLowerCase() === b[0] ? b : b.replace(/\.$/, '')}`).join('. ')}.</p><p style="font-size:14px;margin-top:20px">${P.footer}</p></div><form>${P.fields()}<button class="send">Send message</button></form></div>`);
+  P.mail(document.querySelector('form'));
+  const films = {}; document.querySelectorAll('.dev').forEach((el) => { const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); el.appendChild(cv); const f = films[el.dataset.id] = P.strip(cv, (i) => `img/${el.dataset.id}/${String(i).padStart(2, '0')}.webp`, 26, { at: 1 }); f.show(1);
+    el.addEventListener('pointerenter', () => { if (!row.classList.contains('open')) f.play(.45, 800); }); el.addEventListener('pointerleave', () => { if (!row.classList.contains('open')) f.play(1, 700); }); });
+  const all = [...document.querySelectorAll('.s')], open = (el) => { all.forEach((x) => x.classList.toggle('on', x === el)); row.classList.toggle('open', !!el); const f = el && films[el.dataset.id]; if (f && !P.query.has('done')) { f.show(0); f.play(1, 2300); } if (el) history.replaceState(null, '', `#${el.dataset.id}`); };
+  row.addEventListener('click', (e) => { const h = e.target.closest('.hit'), x = e.target.closest('.x'); if (h) open(h.parentNode); else if (x) { const o = x.parentNode; open(null); o.querySelector('.hit').focus({ preventScroll: true }); history.replaceState(null, '', location.pathname + location.search); } });
+  addEventListener('keydown', (e) => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; const i = all.findIndex((x) => x.classList.contains('on')); if (e.key === 'Escape') open(null); const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); open(all[(i + d + all.length) % all.length]); } });
+  const h = P.query.get('at') || location.hash.slice(1); if (h && h !== 'none') open(all.find((x) => x.dataset.id === h)); else if (!h && !P.query.has('bare')) { open(all[0]); setTimeout(() => { if (all[0].classList.contains('on')) open(null); }, 2600); }
+})();
+</script>
+</body>
+</html>

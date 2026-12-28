@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions design 15, Spatial</title>
+<meta name="description" content="Design study 15 for the Peak Solutions site: the model stands in a bright room and everything else floats in front of it as frosted glass.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Poppins:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root {
+  /* Spatial: a bright room with the model standing in it. Everything else is frosted glass floating in front, shifting a little with the pointer; loose parts blur as they pass behind. */
+  --ink: #0B0B0E; --ink-2: #3B3B44; --mute: #6C6C76; --hair: rgba(12, 12, 24, .1); --wall: #F4F4F7; --floor: #E3E3E9;
+  --ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ps-ink: var(--ink); --ps-mono: var(--mono); --ps-line: var(--hair); --ps-mute: var(--mute); --ps-paper-rgb: 246, 246, 249;
+  --edge: clamp(14px, 2.6vw, 40px);
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--wall); color: var(--ink); font-family: var(--ui); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.label { font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.label b { font-weight: 500; color: var(--ink); }
+
+/* ---------- the room: a wall, a floor, and far-off shapes for the glass to catch ---------- */
+.room { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(180deg, #FDFDFE 0%, #F5F5F8 46%, #EEEEF2 61.6%, var(--floor) 62%, #ECECF0 76%, #F7F7F9 100%); }
+.room > * { position: absolute; opacity: var(--below, 0); will-change: transform; }
+.room .ps-mark { right: -4vw; top: 9vh; height: 78vh; width: auto; fill: rgba(12, 12, 20, .075); transform: translateY(calc(var(--sy, 0) * -70px)); }
+.room .ring { left: 6vw; top: 20vh; width: 46vh; height: 46vh; border-radius: 50%; border: 1px solid rgba(12, 12, 20, .16); box-shadow: inset 0 0 0 5vh rgba(12, 12, 20, .028); transform: translateY(calc(var(--sy, 0) * -150px)); }
+.room .pool { left: 30vw; top: 58vh; width: 44vw; height: 30vh; border-radius: 50%; background: radial-gradient(closest-side, rgba(12, 12, 24, .17), rgba(12, 12, 24, 0)); transform: translateY(calc(var(--sy, 0) * -40px)); }
+.room .slab { left: 52vw; top: 6vh; width: 20vw; height: 34vh; border-radius: 28px; background: linear-gradient(160deg, rgba(12, 12, 24, .1), rgba(12, 12, 24, .02)); transform: translateY(calc(var(--sy, 0) * -220px)) rotate(-8deg); }
+@media (prefers-reduced-motion: reduce) { .room > * { transform: none !important; } .room .slab { transform: rotate(-8deg) !important; } }
+
+/* ---------- glass ---------- */
+.glass { background: linear-gradient(170deg, rgba(255, 255, 255, .58), rgba(255, 255, 255, .26)); -webkit-backdrop-filter: blur(28px) saturate(1.4); backdrop-filter: blur(28px) saturate(1.4); border-radius: 32px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), inset 0 1.5px 0 rgba(255, 255, 255, .98), inset 0 -1px 0 rgba(16, 16, 20, .05), 0 0 0 1px rgba(16, 16, 20, .045), 0 40px 80px -22px rgba(16, 16, 20, .28), 0 8px 20px rgba(16, 16, 20, .07); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font: 600 15px/1 var(--ui); text-decoration: none; cursor: pointer; transition: background .2s; }
+.btn:hover { background: #2A2A31; }
+.btn-glass { background: rgba(255, 255, 255, .6); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 1px 3px rgba(16, 16, 20, .1); }
+.btn-glass:hover { background: #FFFFFF; }
+
+/* ---------- the sequence ---------- */
+.seq { position: relative; }
+.pin { position: sticky; top: 0; height: 100vh; min-height: 600px; overflow: hidden; --mx: 0; --my: 0; }
+.shadow { position: absolute; left: 39%; width: 52%; top: 72%; height: 15%; border-radius: 50%; background: radial-gradient(closest-side, rgba(14, 14, 18, .2), rgba(14, 14, 18, .07) 55%, rgba(14, 14, 18, 0)); }
+#stage { position: absolute; inset: 0; }
+/* what floats: each piece shifts and tilts a little with the pointer, the nearer ones more (--d) */
+.float { position: absolute; z-index: 3; --d: 8; --bx: 0px; --by: 0px; transform: perspective(1300px) translate3d(calc(var(--bx) + var(--mx) * var(--d) * -1px), calc(var(--by) + var(--my) * var(--d) * -1px), 0) rotateY(calc(var(--mx) * 1.4deg)) rotateX(calc(var(--my) * -1.2deg)); }
+@media (prefers-reduced-motion: reduce) { .float { transform: translate(var(--bx), var(--by)); } }
+
+.chip { left: var(--edge); top: 20px; --d: 4; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 20px 0 16px; border-radius: 999px; text-decoration: none; font: 500 12px/1 "Poppins", var(--ui); letter-spacing: .3em; }
+.cta { right: var(--edge); top: 20px; --d: 4; min-height: 48px; box-shadow: 0 18px 40px -14px rgba(16, 16, 20, .5); }
+
+.tabs { left: 50%; top: 20px; --bx: -50%; --d: 6; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; }
+.tabs button { height: 40px; border-radius: 999px; font: 500 14px/1 var(--ui); color: var(--ink-2); transition: background .25s, color .25s, box-shadow .25s; }
+.tabs .pp { width: 40px; display: grid; place-items: center; background: var(--ink); color: #FFFFFF; }
+.tabs .pp svg { width: 11px; height: 11px; fill: currentColor; }
+.tabs ol { display: flex; gap: 2px; }
+.tabs ol button { padding: 0 16px; }
+.tabs ol button:hover { background: rgba(255, 255, 255, .5); color: var(--ink); }
+.tabs ol button.on { background: #FFFFFF; color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(16, 16, 20, .12), 0 6px 16px -6px rgba(16, 16, 20, .22); }
+
+.window { left: var(--edge); top: 50%; --by: -46%; --d: 12; width: clamp(330px, 28.5vw, 410px); height: min(520px, 68vh); padding: 30px 30px 26px; }
+.caps { position: relative; height: 100%; }
+.cap { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.cap[data-cap="hero"] { opacity: 1; visibility: visible; }
+.cap h1 { font-size: clamp(30px, min(2.7vw, 4.8vh), 40px); font-weight: 600; line-height: 1.06; letter-spacing: -.03em; }
+.cap h2 { font-size: clamp(26px, min(2.3vw, 4.2vh), 34px); font-weight: 600; line-height: 1.08; letter-spacing: -.028em; }
+.cap .lede { font-size: 15.5px; line-height: 1.48; color: var(--ink-2); }
+.cap .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.cap .hint { margin-top: auto; }
+.cap .who { margin-top: auto; align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7); color: var(--ink-2); }
+.cap .ps-wordmark { width: min(230px, 70%); height: auto; margin: 4px 0; }
+.tech { margin-top: 4px; }
+.tech li { display: grid; grid-template-columns: minmax(0, 124px) 1fr; gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--hair); opacity: .22; transition: opacity .45s; }
+.tech li.on { opacity: 1; }
+.tech b { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; }
+.tech span { font-size: 13px; line-height: 1.38; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .tech li { transition: none; } }
+
+.reader { right: calc(var(--edge) + 24px); top: 96px; --d: 14; width: 304px; padding: 22px 24px; border-radius: 28px; opacity: 0; visibility: hidden; }
+.orn { right: var(--edge); bottom: 24px; --d: 9; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; }
+.orn button { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; line-height: 1; color: var(--ink-2); }
+.orn button:hover { background: #FFFFFF; color: var(--ink); }
+.orn button span { transform: translateY(-1.5px); }
+.orn p { min-width: 74px; text-align: center; color: var(--ink); }
+.site { left: 50%; bottom: 24px; --bx: -50%; --d: 7; display: flex; gap: 2px; padding: 6px; border-radius: 999px; font-size: 13px; }
+.site a { padding: 10px 14px; border-radius: 999px; text-decoration: none; color: var(--ink-2); white-space: nowrap; }
+.site a:hover { background: rgba(255, 255, 255, .7); color: var(--ink); }
+
+@media (max-height: 700px) and (min-width: 901px) { .cap .lede { display: none; } .site { display: none; } }
+@media (max-width: 1180px) and (min-width: 901px) { .site { display: none; } .tabs ol button { padding: 0 12px; } }
+@media (max-width: 900px) {
+  .chip { top: 12px; height: 42px; padding: 0 14px 0 12px; }
+  .chip span { display: none; }
+  .cta { top: 12px; min-height: 42px; padding: 0 16px; font-size: 14px; }
+  .tabs { top: 64px; left: var(--edge); right: var(--edge); --bx: 0px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs ol button { padding: 0 14px; white-space: nowrap; }
+  .tabs .pp { flex: none; }
+  .shadow { left: 12%; width: 76%; top: 41%; height: 9%; }
+  .window { left: 10px; right: 10px; top: auto; bottom: 10px; --by: 0px; width: auto; height: min(44vh, 380px); padding: 22px 22px 18px; border-radius: 28px; }
+  .cap { gap: 9px; }
+  .cap h1 { font-size: 27px; }
+  .cap h2 { font-size: 24px; }
+  .cap .lede { font-size: 14px; }
+  .cap .hint { display: none; }
+  .tech li { padding: 5px 0; grid-template-columns: minmax(0, 112px) 1fr; }
+  .tech li:nth-child(n+4) { display: none; }
+  .cap .who { display: none; }
+  .reader, .orn, .site { display: none; }
+  #stage .callout, #stage .callout-lines { display: none; }               /* no room for labels round a model this small */
+}
+@media (max-width: 900px) and (max-height: 720px) { .cap .lede { display: none; } }
+
+/* ---------- below: the same room, the rest of the site as windows ---------- */
+.below { position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(40px, 8vh, 96px) clamp(16px, 4vw, 56px) clamp(56px, 10vh, 120px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 44px 28px; align-items: start; }
+.win { padding: clamp(24px, 3vw, 42px); display: grid; gap: 14px; align-content: start; }
+.win > h2 { font-size: clamp(28px, 3.3vw, 46px); font-weight: 600; line-height: 1.05; letter-spacing: -.032em; }
+.win > p { font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 36em; }
+#services { grid-column: 1 / span 8; }
+#process { grid-column: 9 / span 4; margin-top: 120px; border-radius: 36px; }
+#lab { grid-column: 1 / span 4; margin-top: 96px; margin-left: 2%; }
+#record { grid-column: 5 / span 8; margin-left: 4%; border-radius: 36px; }
+#contact { grid-column: 3 / span 8; margin-top: 28px; }
+.well { border-radius: 22px; background: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .66); }
+.svc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.svc article { display: grid; gap: 8px; align-content: start; padding: 22px; }
+.svc .ps-icon { width: 30px; height: 30px; margin-bottom: 6px; }
+.win h3 { font-size: 19px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+.win article p, .win li p { font-size: 14.5px; line-height: 1.48; color: var(--ink-2); }
+.svc ul { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.svc ul li { padding: 6px 10px; border-radius: 999px; background: rgba(255, 255, 255, .7); font: 500 10.5px/1 var(--mono); letter-spacing: .04em; color: var(--ink-2); }
+.steps { display: grid; margin-top: 4px; }
+.steps li { display: grid; grid-template-columns: 38px 1fr; column-gap: 14px; row-gap: 4px; padding: 16px 0; border-top: 1px solid var(--hair); }
+.steps .n { grid-row: span 2; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .7); font: 500 12px/1 var(--mono); }
+.jobs { display: grid; gap: 12px; margin-top: 6px; }
+.jobs li { display: grid; grid-template-columns: minmax(0, 190px) 1fr; gap: 8px 26px; padding: 22px 24px; }
+.jobs .when { font-size: 24px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.jobs .label { margin-top: 6px; }
+.jobs h3 { margin-bottom: 6px; }
+.made { display: grid; gap: 10px; margin-top: 4px; }
+.made li { display: grid; grid-template-columns: 64px 1fr; gap: 2px 14px; align-items: center; padding: 10px 14px 10px 10px; }
+.made .pic { grid-row: span 2; width: 64px; height: 50px; display: grid; place-items: center; border-radius: 14px; background: rgba(255, 255, 255, .6); font: 500 12px/1 var(--mono); color: #9C9CA6; }
+.made .pic img { width: 92%; height: 92%; object-fit: contain; mix-blend-mode: multiply; }
+.made h3 { align-self: end; font-size: 16px; }
+.made p { align-self: start; font-size: 13px !important; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.field { position: relative; display: grid; }
+.field:nth-child(3) { grid-column: 1 / -1; }
+.field label { position: absolute; left: 18px; top: 12px; font: 500 10px/1 var(--mono); letter-spacing: .14em; color: var(--mute); pointer-events: none; }
+.field input, .field textarea { width: 100%; padding: 30px 18px 12px; border: 0; border-radius: 20px; background: rgba(255, 255, 255, .56); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), inset 0 1px 3px rgba(16, 16, 20, .05); font: 400 16px/1.4 var(--ui); resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; background: #FFFFFF; box-shadow: inset 0 0 0 2px var(--ink); }
+form .btn { justify-self: start; min-width: 180px; border: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 15px; }
+.links a { text-underline-offset: 4px; }
+.foot { grid-column: 1 / -1; justify-self: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 26px; margin-top: 20px; padding: 16px 28px; border-radius: 999px; font: 500 10.5px/1.6 var(--mono); letter-spacing: .12em; color: var(--mute); }
+.foot .ps-wordmark { width: 96px; height: auto; color: var(--ink); }
+@media (max-width: 980px) {
+  .below { grid-template-columns: 1fr; gap: 22px; }
+  .below > * { grid-column: 1 !important; margin: 0 !important; }
+  #process { margin-left: 9% !important; }
+  #lab { margin-right: 9% !important; }
+  .svc { grid-template-columns: 1fr; }
+  .jobs li { grid-template-columns: 1fr; }
+  form { grid-template-columns: 1fr; }
+  .foot { border-radius: 28px; }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<div class="room" id="room" aria-hidden="true"><span class="ring"></span><span class="slab"></span><span class="pool"></span></div>
+
+<main>
+<section class="seq" id="top" aria-label="Introduction">
+  <div class="pin" id="pin">
+    <div class="shadow" aria-hidden="true"></div>
+    <div id="stage"></div>
+
+    <a class="glass float chip" href="#top" aria-label="Peak Solutions, back to top" data-ps-ui></a>
+    <nav class="glass float tabs" data-ps-ui aria-label="Devices">
+      <button class="pp" type="button" id="pp" aria-label="Play the sequence"><svg viewBox="0 0 12 12"><path d="M2 0 L12 6 L2 12 Z"/></svg></button>
+      <ol id="tabs"></ol>
+    </nav>
+    <a class="btn float cta" href="#contact" data-ps-ui>Start a project</a>
+
+    <div class="glass float window"><div class="caps" id="caps"></div></div>
+    <div class="glass float reader" id="reader"><div id="readout"></div></div>
+    <div class="glass float orn" data-ps-ui>
+      <button type="button" id="prev" aria-label="Previous device"><span aria-hidden="true">‹</span></button>
+      <p class="label" id="count" aria-live="off"></p>
+      <button type="button" id="next" aria-label="Next device"><span aria-hidden="true">›</span></button>
+    </div>
+    <nav class="glass float site" data-ps-ui aria-label="Sections">
+      <a href="#services">Services</a><a href="#process">Process</a><a href="#record">Track record</a><a href="#lab">Lab</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</section>
+
+<div class="below">
+  <section class="glass win" id="services"></section>
+  <section class="glass win" id="process"></section>
+  <section class="glass win" id="lab"></section>
+  <section class="glass win" id="record"></section>
+  <section class="glass win" id="contact"></section>
+  <footer class="glass foot" id="foot"></footer>
+</div>
+</main>
+
+<script src="../../js/models/jet.js"></script>
+<script src="../../js/models/drone.js"></script>
+<script src="../../js/models/radio.js"></script>
+<script src="../../js/models/car.js"></script>
+<script src="../../js/models/speaker.js"></script>
+<script src="../../js/models/mark.js"></script>
+<script src="../../js/main.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { C, N, esc, two, clamp } = PSKit;
+  const $ = (s) => document.querySelector(s);
+
+  /* ---------- words ---------- */
+  $('.chip').innerHTML = `${PSKit.mark(18)}<span>${C.brand}</span>`;
+  $('#room').insertAdjacentHTML('afterbegin', PSKit.mark(600));
+  $('#caps').innerHTML = `
+    <div class="cap" data-cap="hero">
+      <p class="label">${C.hero.eyebrow}</p>
+      <h1>${C.hero.title}</h1>
+      <p class="lede">${C.hero.lede}</p>
+      <div class="actions"><a class="btn" href="#contact">${C.hero.cta}</a><a class="btn btn-glass" href="#record">${C.hero.cta2}</a></div>
+      <p class="label hint">↓ Scroll to go on</p>
+    </div>` + C.devices.map((d) => (d.id === 'mark' ? `
+    <div class="cap" data-cap="mark">
+      <p class="label"><b>${d.no}</b> · ${d.kind}</p>
+      ${PSKit.wordmark()}
+      <p class="lede">${d.title} ${d.lede}</p>
+      <div class="actions"><a class="btn" href="#contact">${C.hero.cta}</a><a class="btn btn-glass" href="#services">Services</a></div>
+    </div>` : `
+    <div class="cap" data-cap="${d.id}">
+      <p class="label"><b>${d.no}</b> · ${d.kind}</p>
+      <h2>${esc(d.title)}</h2>
+      <p class="lede">${esc(d.lede)}</p>
+      ${PSKit.tech(d)}
+      <p class="label who">${d.meta}</p>
+    </div>`)).join('');
+  $('#tabs').innerHTML = C.devices.map((d, i) => `<li><button type="button" data-go="${i + 1}">${d.short}</button></li>`).join('');
+
+  $('#services').innerHTML = `<p class="label">Services</p><h2>${C.services.title}</h2><p>${C.services.lede}</p><div class="svc">${
+    C.services.items.map((s, i) => `<article class="well">${PSKit.icon(i)}<h3>${esc(s.title)}</h3><p>${s.text}</p><ul>${s.list.map((x) => `<li>${x}</li>`).join('')}</ul></article>`).join('')}</div>`;
+  $('#process').innerHTML = `<p class="label">Process</p><h2>${C.process.title}</h2><ol class="steps">${
+    C.process.steps.map(([t, x], i) => `<li><span class="n">${two(i + 1)}</span><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>`;
+  $('#lab').innerHTML = `<p class="label">The lab</p><h2>${C.lab.title}</h2><ul class="made">${
+    C.lab.items.map((l, i) => `<li class="well"><span class="pic">${l.id ? `<img src="../kit/img/${l.id}.png" alt="" loading="lazy">` : two(i + 1)}</span><h3>${l.title}</h3><p>${l.text}</p></li>`).join('')}</ul>`;
+  $('#record').innerHTML = `<p class="label">Track record</p><h2>${C.record.title}</h2><p>${C.record.lede}</p><ol class="jobs">${
+    C.record.items.map((r) => `<li class="well"><div><p class="when">${r.when}</p><p class="label">${r.who}</p></div><div><h3>${esc(r.title)}</h3><p>${r.text}</p></div></li>`).join('')}</ol>`;
+  $('#contact').innerHTML = `<p class="label">Contact</p><h2>${C.contact.title}</h2><p>${C.contact.lede}</p><form id="contact-form">${PSKit.fields()}<button class="btn" type="submit">${C.contact.send}</button></form>
+    <p class="links"><a href="mailto:${C.contact.email}">${C.contact.emailShown}</a>${C.contact.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</p>`;
+  $('#foot').innerHTML = `${PSKit.wordmark()}<span>${C.footer.org}</span><span>${C.footer.place} · © ${new Date().getFullYear()}</span>`;
+  PSKit.mailto('#contact-form');
+
+  /* ---------- the stage: the whole room; the finished model keeps clear of the glass, loose parts need not ---------- */
+  const wide = () => innerWidth > 900;
+  PSKit.stage({
+    host: '#stage',
+    area: () => (wide() ? { x0: 0.38, y0: 0.17, x1: 0.93, y1: 0.85 } : { x0: 0.04, y0: 0.17, x1: 0.96, y1: 0.5 }),
+    cloud: () => (wide() ? { x0: 0.02, y0: 0.1, x1: 0.98, y1: 0.94 } : { x0: 0, y0: 0.12, x1: 1, y1: 0.86 }),
+    labels: () => (wide() ? { x0: 0.36, y0: 0.14, x1: 0.965, y1: 0.86 } : { x0: 0.02, y0: 0.15, x1: 0.98, y1: 0.52 }),
+    fill: { x: 0.74, y: 0.9 },
+    readout: '#readout',
+  });
+
+  /* ---------- playing it ---------- */
+  // The first device builds by itself on opening; after that one turn of the
+  // wheel, an arrow key, a tab or an arrow of the ornament plays the whole move to the next.
+  const P = PSKit.player({ speed: 1.15, dwell: 2600, sway: 1.6 }).pin('#top', { lead: true });
+  // A device's text stays in its window while the device comes apart, and gives
+  // way as its loose parts turn into the next one's: the window is never left empty for long.
+  const stay = (n, v, S) => {
+    const burst = n && PSKit.segOf('explode', n), next = n && PSKit.segOf('morph', n + 1);
+    if (!burst || !next || S.p < burst.from) return v;
+    return 1 - PSKit.smooth(PSKit.lerp(next.from, next.to, 0.2), PSKit.lerp(next.from, next.to, 0.5), S.p);
+  };
+  PSKit.captions(P, '#caps', { shift: 16, adjust: stay });
+
+  const tabs = [...document.querySelectorAll('#tabs button')], pp = $('#pp'), pin = $('#pin'), room = $('#room'), reader = $('#reader'), count = $('#count'), seq = $('#top');
+  // (A control clicked with the pointer gives the focus back, so that the arrow keys step straight after; one worked from the keyboard keeps it.)
+  const done = (e) => { if (e.detail > 0) e.currentTarget.blur(); };
+  tabs.forEach((b) => b.addEventListener('click', (e) => { P.pause(); P.go(+b.dataset.go); done(e); }));
+  pp.addEventListener('click', (e) => { P.toggle(); done(e); });
+  $('#prev').addEventListener('click', (e) => { P.pause(); P.prev(); done(e); });
+  $('#next').addEventListener('click', (e) => { P.pause(); P.next(); done(e); });
+
+  let playing = null, shown = 0, mx = 9, my = 9, card = -1, below = -1, sy = -1, text = '';
+  const FROZEN = new URLSearchParams(location.search).has('p');           // (?p= holds the sequence still, for a picture: then the tabs show what is on the stage)
+  P.on((S) => {
+    const n = Math.max(1, FROZEN ? S.n : S.chapter);                       // the chapter it is at, or on its way to: a tab answers at once
+    if (n !== shown) {
+      shown = n;
+      tabs.forEach((b, i) => { b.classList.toggle('on', i + 1 === n); b.setAttribute('aria-current', i + 1 === n ? 'true' : 'false'); });
+      const scroller = $('.tabs');
+      if (scroller.scrollWidth > scroller.clientWidth) { const b = tabs[n - 1]; scroller.scrollTo({ left: b.offsetLeft - scroller.clientWidth / 2 + b.offsetWidth / 2, behavior: S.reduce ? 'instant' : 'smooth' }); }
+    }
+    const label = `<b>${two(n)}</b> / ${two(N)}`;
+    if (label !== text) { text = label; count.innerHTML = label; }
+    if (S.playing !== playing) {
+      playing = S.playing;
+      pp.setAttribute('aria-label', playing ? 'Pause the sequence' : 'Play the sequence');
+      pp.querySelector('path').setAttribute('d', playing ? 'M2 0 H5 V12 H2 Z M7 0 H10 V12 H7 Z' : 'M2 0 L12 6 L2 12 Z');
+    }
+    // depth: the glass leans a little to the pointer (the kit's own smoothed pointer; still under reduced motion)
+    const at = P.pointer;
+    if (Math.abs(at.x - mx) > 0.002 || Math.abs(at.y - my) > 0.002) { mx = at.x; my = at.y; pin.style.setProperty('--mx', mx.toFixed(3)); pin.style.setProperty('--my', my.toFixed(3)); }
+    // the bring-up read-out gets a window of its own while it shows
+    const c = (window.PS3D && window.PS3D.card) || 0;
+    if (c !== card) { card = c; reader.style.opacity = c.toFixed(3); reader.style.visibility = c > 0.02 ? 'visible' : 'hidden'; }
+    // past the sequence the far-off shapes of the room come up, and drift as the page moves
+    const end = seq.offsetTop + seq.offsetHeight - innerHeight, b = clamp((scrollY - end - innerHeight * 0.08) / (innerHeight * 0.5));
+    if (Math.abs(b - below) > 0.004) { below = b; room.style.setProperty('--below', b.toFixed(3)); }
+    const y = S.reduce ? 0 : clamp((scrollY - end) / Math.max(1, document.documentElement.scrollHeight - innerHeight - end));
+    if (Math.abs(y - sy) > 0.002) { sy = y; room.style.setProperty('--sy', y.toFixed(3)); }
+  });
+})();
+</script>
+<script src="../../js/stage3d.js"></script>
+</body>
+</html>

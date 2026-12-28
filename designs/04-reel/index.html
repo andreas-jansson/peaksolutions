@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions design 04, Reel</title>
+<meta name="description" content="Design study 04 for the Peak Solutions site: the whole site as one horizontal reel, with an editor's timeline along the bottom to scrub, step and play it.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Poppins:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root {
+  /* Reel: the window never scrolls. The site is one strip of clips; a timeline along the bottom is the map, the scrubber and the nav. */
+  --ink: #0C0C0D; --ink-2: #3B3B40; --mute: #6F6F76; --line: #D8D8DD; --desk: #F2F2F4; --paper: #FFFFFF;
+  --display: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ps-ink: var(--ink); --ps-mono: var(--mono); --ps-line: var(--line); --ps-mute: var(--mute);
+  --pad: clamp(18px, 3.2vw, 48px);
+  --insp: clamp(232px, 20vw, 284px);   /* the inspector's width */
+  color-scheme: light;
+}
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--paper); color: var(--ink); font-family: var(--display); font-size: 15px; line-height: 1.5; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mono { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 20px; border: 1px solid var(--ink); font: 500 14px/1 var(--display); text-decoration: none; background: var(--ink); color: var(--paper); cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: var(--paper); color: var(--ink); }
+.btn.line { background: transparent; color: var(--ink); }
+.btn.line:hover { background: var(--ink); color: var(--paper); }
+
+.app { height: 100%; min-height: 540px; display: grid; grid-template-rows: 48px minmax(0, 1fr) auto; }
+
+/* ---------- top ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 var(--pad); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 11px; font: 500 11px/1 "Poppins", var(--display); letter-spacing: .3em; }
+.top .btn { min-height: 30px; padding: 0 14px; font-size: 13px; }
+.top .how { margin: 0 auto 0 clamp(20px, 5vw, 80px); font-size: 10.5px; }
+@media (max-width: 900px), (prefers-reduced-motion: reduce) { .top .how { display: none; } }
+@media (max-width: 400px) { .brand span { display: none; } }
+
+/* ---------- the view ---------- */
+.view { position: relative; overflow: hidden; }
+.seq { position: absolute; inset: 0; will-change: transform, opacity; }
+.seq.covered { display: none; }
+#stage { position: absolute; inset: 0 var(--insp) 0 0; }
+.caps { position: absolute; z-index: 2; left: var(--pad); bottom: clamp(20px, 4vh, 40px); width: min(450px, 30vw); }
+.cap { position: absolute; inset: auto 0 0 0; display: grid; gap: 12px; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.cap[data-cap="hero"] { opacity: 1; visibility: visible; }
+/* in a close-up the model is larger than its share of the view and may pass behind the text: a soft veil keeps it readable */
+.caps .cap::before { content: ""; position: absolute; inset: -16px -30px -20px -36px; z-index: -1; background: rgba(255, 255, 255, .9); filter: blur(14px); }
+.cap h1, .cap h2 { font-size: clamp(30px, min(3.7vw, 6.6vh), 58px); font-weight: 600; line-height: 1; letter-spacing: -.045em; }
+.cap .lede { font-size: clamp(14px, 1.12vw, 16px); line-height: 1.5; color: var(--ink-2); }
+.cap .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.cap .ps-wordmark { width: min(230px, 70%); height: auto; }
+.caps .tech { display: none; }
+/* the inspector: what is on the stage is made of, in rows that come on as it is built */
+.insp { position: absolute; z-index: 2; inset: 0 0 0 auto; width: var(--insp); padding: clamp(16px, 3.4vh, 30px) 46px 20px 22px; background: #FAFAFB; border-left: 1px solid var(--line); }
+.insp > div { position: relative; height: 100%; }
+.insp .cap { inset: 0 0 auto 0; gap: 0; }
+.insp h3 { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+.insp h3 b { display: block; margin-top: 3px; font-weight: 500; color: var(--ink); }
+.tech li { padding: 10px 0 9px; border-bottom: 1px solid var(--line); opacity: .2; transition: opacity .45s; }
+.tech li.on { opacity: 1; }
+.tech b { display: block; font: 500 11px/1.3 var(--mono); letter-spacing: .1em; }
+.tech span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.38; color: var(--mute); }
+.insp .list button { display: grid; grid-template-columns: 26px 1fr; gap: 4px; width: 100%; padding: 10px 0 9px; border-bottom: 1px solid var(--line); text-align: left; font: 500 11px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.insp .list button span { color: var(--mute); }
+.insp .list button:hover { color: var(--ink); background: linear-gradient(90deg, transparent, #EFEFF2); }
+#readout { position: absolute; inset: 58px 0 auto 0; background: #FAFAFB; }
+#readout .ps-readout { gap: 10px; }
+#readout .ps-readout .eyebrow { display: none; }
+#readout .lanes li { height: 36px; grid-template-columns: 56px 54px 1fr; column-gap: 10px; letter-spacing: .06em; font-size: 10.5px; }
+#readout .eye { width: 54px; height: 22px; }
+#readout .lane-state::before { margin-right: 6px; }
+@media (prefers-reduced-motion: reduce) { .tech li { transition: none; } }
+
+/* ---------- the five sections, side by side on one track ---------- */
+.track { position: absolute; z-index: 3; inset: 0 auto 0 0; width: 500%; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--paper); will-change: transform; transform: translate3d(20%, 0, 0); }
+.panel { position: relative; min-width: 0; height: 100%; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); grid-template-rows: minmax(min-content, 1fr); gap: 20px clamp(24px, 4vw, 64px); padding: clamp(22px, 5vh, 48px) clamp(56px, 5vw, 76px) clamp(18px, 3.4vh, 30px) var(--pad); border-left: 1px solid var(--ink); }
+.panel > header { display: grid; align-content: start; gap: 14px; }
+.panel h2 { font-size: clamp(28px, min(3.5vw, 6.4vh), 56px); font-weight: 600; line-height: 1; letter-spacing: -.045em; }
+.panel > header p:not(.mono) { color: var(--ink-2); max-width: 26em; font-size: clamp(14px, 1.15vw, 16px); }
+.cells { display: grid; grid-auto-rows: minmax(min-content, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--line); }
+.cell { display: grid; align-content: start; gap: 9px; padding: clamp(14px, 2.6vh, 26px) clamp(14px, 1.6vw, 24px); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.cell h3 { font-size: clamp(17px, 1.55vw, 23px); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; }
+.cell p:not(.mono):not(.big) { font-size: clamp(13.5px, 1.05vw, 15.5px); line-height: 1.5; color: var(--ink-2); }
+.cell ul { margin-top: auto; padding-top: 6px; font: 400 11.5px/1.8 var(--mono); letter-spacing: .03em; color: var(--mute); }
+.cell .ps-icon { width: clamp(28px, 2.8vw, 40px); height: clamp(28px, 2.8vw, 40px); margin-bottom: 6px; }
+.cell .big { font: 400 clamp(34px, 4.6vw, 68px)/.9 var(--mono); letter-spacing: -.06em; margin-bottom: 8px; }
+.cell img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.cell .blank { aspect-ratio: 4 / 3; display: grid; place-items: center; font: 400 28px/1 var(--mono); color: #C4C4CA; background: repeating-linear-gradient(135deg, transparent 0 7px, #EFEFF2 7px 8px); }
+.cells.svc .cell { grid-template-rows: auto auto auto auto 1fr; }
+.cells.lab .cell { grid-template-rows: 1fr auto auto auto; align-content: stretch; }
+.cells.lab .cell > :first-child { align-self: center; }
+.cells.lab h3 { font-size: clamp(14px, 1.25vw, 19px); overflow-wrap: anywhere; }
+.cells.steps .cell { grid-template-rows: 1fr auto auto; align-content: stretch; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c4 { grid-template-columns: repeat(4, 1fr); }
+.c5 { grid-template-columns: repeat(5, 1fr); }
+.jobs { display: grid; grid-auto-rows: minmax(min-content, 1fr); border-top: 1px solid var(--ink); }
+.job { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 4px 24px; align-content: center; padding: clamp(12px, 2.4vh, 24px) 0; border-bottom: 1px solid var(--line); }
+.job .when { font: 400 clamp(20px, 2.3vw, 34px)/1.1 var(--mono); letter-spacing: -.05em; margin-bottom: 6px; }
+.job h3 { font-size: clamp(18px, 1.65vw, 25px); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; margin-bottom: 6px; }
+.job p:not(.mono):not(.when) { font-size: clamp(13.5px, 1.05vw, 15.5px); color: var(--ink-2); max-width: 48em; }
+.panel.end { grid-template-rows: minmax(min-content, 1fr) auto; }
+form { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(120px, 1fr) auto; gap: 14px; }
+.field { display: grid; gap: 6px; grid-template-rows: auto 1fr; }
+.field:nth-child(3) { grid-column: 1 / -1; }
+.field label { font: 500 11px/1 var(--mono); letter-spacing: .1em; color: var(--mute); }
+.field input, .field textarea { width: 100%; height: 100%; min-height: 46px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 0; background: var(--paper); font: 400 15px/1.4 var(--display); resize: none; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+form .btn { justify-self: start; }
+.links { display: grid; gap: 4px; margin-top: 6px; font-size: 14px; }
+.links a { text-underline-offset: 4px; }
+.small { grid-column: 1 / -1; padding-top: 12px; border-top: 1px solid var(--line); font: 400 10.5px/1.6 var(--mono); letter-spacing: .1em; color: var(--mute); }
+
+/* ---------- the timeline ---------- */
+.timeline { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 clamp(16px, 2.4vw, 34px); align-items: center; padding: 12px clamp(52px, 4.4vw, 68px) 16px var(--pad); background: var(--desk); border-top: 1px solid var(--ink); user-select: none; -webkit-user-select: none; }
+.transport { display: flex; align-items: center; gap: 14px; }
+#pp { display: grid; place-items: center; width: 46px; height: 46px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); transition: background .2s, color .2s; }
+#pp:hover { background: var(--paper); color: var(--ink); }
+#pp svg { width: 13px; height: 13px; fill: currentColor; }
+@media (prefers-reduced-motion: reduce) { #pp { display: none; } }   /* nothing plays by itself then */
+.where { display: grid; gap: 3px; min-width: 150px; font: 500 11px/1.25 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
+.where b { font-weight: 500; font-size: 13px; color: var(--ink); letter-spacing: .04em; }
+.lane { position: relative; height: 84px; cursor: ew-resize; touch-action: none; }
+.ruler { position: absolute; inset: 0 0 auto 0; height: 26px; border-bottom: 1px solid var(--ink); background: repeating-linear-gradient(90deg, #B9B9C0 0 1px, transparent 1px 8px) left bottom / 100% 5px no-repeat; }
+.ruler span { position: absolute; bottom: 0; height: 12px; border-left: 1px solid var(--ink); padding-left: 4px; font: 400 9.5px/1 var(--mono); letter-spacing: .06em; color: var(--mute); transform: translateY(-9px); }
+.ruler span::after { content: ""; position: absolute; left: -1px; top: 100%; height: 9px; border-left: 1px solid var(--ink); }
+.ruler span:last-child { transform: translate(-100%, -9px); border-left: 0; border-right: 1px solid var(--ink); padding: 0 4px 0 0; }
+.ruler span:last-child::after { left: auto; right: -1px; }
+.clips { position: absolute; inset: 34px 0 0 0; }
+.clip { position: absolute; top: 0; bottom: 0; display: grid; align-content: space-between; justify-items: start; padding: 6px 7px; text-align: left; background: var(--paper); border: 1px solid var(--line); border-left-color: var(--paper); font: 500 10px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); cursor: pointer; overflow: hidden; transition: background .2s, color .2s; }
+.clip:first-child { border-left-color: var(--line); }
+.clip.sec { background: repeating-linear-gradient(135deg, #FFFFFF 0 6px, #F4F4F6 6px 7px); }
+.clip small { font: 400 9.5px/1 var(--mono); color: var(--mute); letter-spacing: .06em; }
+.clip:hover { color: var(--ink); border-color: var(--ink); z-index: 1; }
+.clip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); z-index: 1; }
+.clip.on small { color: rgba(255, 255, 255, .62); }
+.keys { position: absolute; inset: 26px 0 auto 0; height: 0; pointer-events: none; }
+.keys i { position: absolute; top: 0; width: 9px; height: 9px; margin: -1px 0 0 -4.5px; background: var(--desk); border: 1px solid var(--ink); transform: rotate(45deg); }
+.keys i.on { background: var(--ink); }
+.playhead { position: absolute; z-index: 3; top: -4px; bottom: -6px; left: 0; width: 0; border-left: 1.5px solid var(--ink); pointer-events: none; will-change: transform; }
+.playhead::before { content: ""; position: absolute; left: -7.5px; top: 0; width: 14px; height: 11px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 45%, 50% 100%, 0 45%); }
+
+/* ---------- small screens: the view on top, one row of clips under it ---------- */
+@media (max-width: 760px) {
+  .caps { left: 16px; right: 16px; bottom: 14px; width: auto; }
+  .cap { gap: 8px; }
+  .cap h1, .cap h2 { font-size: clamp(26px, 7.4vw, 34px); }
+  .cap .lede { font-size: 13.5px; }
+  .caps .tech { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; border-top: 1px solid var(--ink); }
+  .caps .tech li { padding: 6px 0 5px; }
+  .caps .tech li:nth-child(n+5) { display: none; }
+  .caps .tech span { font-size: 12px; }
+  .caps .tech { margin-right: 30px; }   /* (clear of the tab between studies) */
+  .insp { display: none; }
+  #stage { inset: 0; }
+  .panel, .panel.end { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; align-content: start; padding: 22px 16px 28px; gap: 18px; }
+  .cells, .jobs { grid-auto-rows: auto; }
+  .cells.steps .cell, .cells.lab .cell, .cells.svc .cell { grid-template-rows: none; }
+  .c2, .c4, .c5 { grid-template-columns: 1fr 1fr; }
+  .job { grid-template-columns: minmax(0, 1fr); }
+  form { grid-template-columns: 1fr; grid-template-rows: none; }
+  .field:nth-child(3) textarea { min-height: 130px; }
+  .timeline { grid-template-columns: auto minmax(0, 1fr); padding: 8px 0 8px 12px; gap: 0 10px; }
+  .where { display: none; }
+  #pp { width: 44px; height: 44px; }
+  .lane { height: 44px; display: flex; gap: 6px; overflow-x: auto; cursor: default; touch-action: pan-x; padding-right: 52px; scrollbar-width: none; }
+  .lane::-webkit-scrollbar { display: none; }
+  .ruler, .keys, .playhead { display: none; }
+  .clips { position: static; display: contents; }
+  .clip { position: static; flex: none; width: auto !important; align-content: center; padding: 0 14px; border-color: var(--line); font-size: 11px; }
+  .clip small { display: none; }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <p class="brand" id="brand"></p>
+    <p class="mono how" aria-hidden="true">Drag the playhead · ← → step · Space plays</p>
+    <button class="btn" type="button" data-rest="contact">Start a project</button>
+  </header>
+
+  <main class="view" id="view">
+    <section class="seq" id="seq" aria-label="The devices">
+      <div id="stage"></div>
+      <div class="caps" id="caps"></div>
+      <aside class="insp" id="insp" aria-label="What is on the stage"><div id="insp-in"></div></aside>
+    </section>
+    <div class="track" id="track"></div>
+  </main>
+
+  <footer class="timeline" data-ps-ui>
+    <div class="transport">
+      <button type="button" id="pp" aria-label="Play the sequence"><svg viewBox="0 0 12 12"><path d="M2 0 L12 6 L2 12 Z"/></svg></button>
+      <p class="where" id="where" aria-live="off"><b></b><span></span><span></span></p>
+    </div>
+    <div class="lane" id="lane">
+      <div class="ruler" id="ruler" aria-hidden="true"></div>
+      <div class="clips" id="clips"></div>
+      <div class="keys" id="keys" aria-hidden="true"></div>
+      <div class="playhead" id="playhead" aria-hidden="true"></div>
+    </div>
+  </footer>
+</div>
+
+<script src="../../js/models/jet.js"></script>
+<script src="../../js/models/drone.js"></script>
+<script src="../../js/models/radio.js"></script>
+<script src="../../js/models/car.js"></script>
+<script src="../../js/models/speaker.js"></script>
+<script src="../../js/models/mark.js"></script>
+<script src="../../js/main.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { C, N, CH, esc, two, clamp } = PSKit;
+  const $ = (s) => document.querySelector(s);
+  const QUERY = new URLSearchParams(location.search);
+  const small = matchMedia('(max-width: 760px)');
+
+  // The reel has twelve rests: 0 the opening, 1…6 each device finished, and
+  // 7…11 the five sections. A clip is the move to a rest, so clip j ends at
+  // rest j. The device clips share the first 60 % of the timeline by how long
+  // their moves are; the sections share the rest evenly.
+  const SECTIONS = C.sections.map(([id, label]) => ({ id, label })), LAST = N + SECTIONS.length;
+  const A = 0.6, B = (1 - A) / SECTIONS.length;
+  const X = Array.from({ length: LAST + 1 }, (_, j) => (j <= N ? A * CH[j] / CH[N] : A + (j - N) * B));
+  const restOf = (name) => N + 1 + SECTIONS.findIndex((s) => s.id === name);
+
+  /* ---------- words ---------- */
+  $('#brand').innerHTML = `${PSKit.mark(18)}<span>${C.brand}</span>`;
+  $('#caps').innerHTML = `
+    <div class="cap" data-cap="hero">
+      <p class="mono">${C.hero.eyebrow}</p>
+      <h1>${C.hero.title}</h1>
+      <p class="lede">${C.hero.lede}</p>
+      <div class="actions"><button class="btn" type="button" data-rest="contact">${C.hero.cta}</button><button class="btn line" type="button" data-rest="record">${C.hero.cta2}</button></div>
+    </div>` + C.devices.map((d) => (d.id === 'mark' ? `
+    <div class="cap" data-cap="mark">
+      <p class="mono">${d.no} · ${d.kind}</p>
+      ${PSKit.wordmark()}
+      <h2>${d.title}</h2>
+      <p class="lede">${d.lede}</p>
+      <div class="actions"><button class="btn" type="button" data-rest="contact">${C.hero.cta}</button><button class="btn line" type="button" data-rest="services">Services</button></div>
+    </div>` : `
+    <div class="cap" data-cap="${d.id}">
+      <p class="mono">${d.no} · ${d.kind}<br>${d.meta}</p>
+      <h2>${esc(d.title)}</h2>
+      <p class="lede">${esc(d.lede)}</p>
+      ${PSKit.tech(d)}
+    </div>`)).join('');
+  // The inspector: at the opening the six chapters, for each device its rows, at the end what follows.
+  $('#insp-in').innerHTML = `
+    <div class="cap" data-cap="hero"><h3>In this reel<b>${two(N)} chapters · ${two(SECTIONS.length)} sections</b></h3><ol class="list">${C.devices.map((d, i) => `<li><button type="button" data-dev="${i + 1}"><span>${d.no}</span>${d.kind}</button></li>`).join('')}</ol></div>`
+    + C.devices.map((d) => `<div class="cap" data-cap="${d.id}"><h3>${d.no} · ${d.kind}<b>${d.meta || 'What follows'}</b></h3>${
+      d.id === 'mark' ? `<ol class="list">${SECTIONS.map((x, i) => `<li><button type="button" data-rest="${x.id}"><span>${two(N + 1 + i)}</span>${x.label}</button></li>`).join('')}</ol>` : PSKit.tech(d)}</div>`).join('')
+    + '<div id="readout"></div>';
+
+  const head = (j, label, title, lede) => `<header><p class="mono">${two(j)} · ${label}</p><h2>${title}</h2>${lede ? `<p>${lede}</p>` : ''}</header>`;
+  const PANELS = {
+    services: (j) => head(j, 'Services', C.services.title, C.services.lede) + `<div class="cells c2 svc">${C.services.items.map((s, i) => `<article class="cell">${PSKit.icon(i)}<p class="mono">/${two(i + 1)}</p><h3>${esc(s.title)}</h3><p>${s.text}</p><ul>${s.list.map((x) => `<li>${x}</li>`).join('')}</ul></article>`).join('')}</div>`,
+    process: (j) => head(j, 'Process', C.process.title, '') + `<div class="cells c4 steps">${C.process.steps.map(([t, x], i) => `<article class="cell"><p class="big">${two(i + 1)}</p><h3>${t}</h3><p>${x}</p></article>`).join('')}</div>`,
+    record: (j) => head(j, 'Track record', C.record.title, C.record.lede) + `<div class="jobs">${C.record.items.map((r) => `<article class="job"><div><p class="when">${r.when}</p><p class="mono">${r.who}</p></div><div><h3>${esc(r.title)}</h3><p>${r.text}</p></div></article>`).join('')}</div>`,
+    lab: (j) => head(j, 'The lab', C.lab.title, '') + `<div class="cells c5 lab">${C.lab.items.map((l, i) => `<article class="cell">${l.id ? `<img src="../kit/img/${l.id}.png" alt="">` : `<div class="blank">${two(i + 1)}</div>`}<p class="mono">${l.tag}</p><h3>${l.title}</h3><p>${l.text}</p></article>`).join('')}</div>`,
+    contact: (j) => head(j, 'Contact', C.contact.title, C.contact.lede).replace('</header>', `<p class="links"><a href="mailto:${C.contact.email}">${C.contact.emailShown}</a>${C.contact.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</p></header>`)
+      + `<form id="contact-form">${PSKit.fields()}<button class="btn" type="submit">${C.contact.send}</button></form><p class="small">${C.footer.org} · ${C.footer.place} · © ${new Date().getFullYear()}</p>`,
+  };
+  $('#track').innerHTML = SECTIONS.map((s, i) => `<section class="panel${s.id === 'contact' ? ' end' : ''}" id="${s.id}" aria-label="${s.label}">${PANELS[s.id](N + 1 + i)}</section>`).join('');
+  PSKit.mailto('#contact-form');
+
+  /* ---------- the timeline ---------- */
+  const pct = (v) => `${(v * 100).toFixed(3)}%`;
+  $('#ruler').innerHTML = X.map((x, j) => `<span style="left:${pct(x)}">${two(j)}</span>`).join('');
+  $('#keys').innerHTML = X.map((x) => `<i style="left:${pct(x)}"></i>`).join('');
+  $('#clips').innerHTML = X.slice(1).map((x, i) => {
+    const j = i + 1, d = C.devices[i], s = SECTIONS[i - N];
+    return `<button type="button" class="clip ${d ? 'dev' : 'sec'}" data-rest="${j}" style="left:${pct(X[i])};width:${pct(x - X[i])}" aria-label="${d ? d.kind : s.label}"><span>${d ? d.short : s.label}</span><small>${two(j)}</small></button>`;
+  }).join('');
+  const lane = $('#lane'), playhead = $('#playhead'), track = $('#track'), seq = $('#seq'), pp = $('#pp'), where = $('#where');
+  const clips = [...document.querySelectorAll('.clip')], keysEl = [...document.querySelectorAll('#keys i')], panels = [...document.querySelectorAll('.panel')];
+
+  /* ---------- the stage: between the text at the left and the rows at the right ---------- */
+  // The text column takes the left of the view (its width is the stylesheet's:
+  // the pad, then min(450px, 30vw)); the model has the rest, up to the inspector.
+  const textEnd = (w) => (Math.min(48, Math.max(18, innerWidth * 0.032)) + Math.min(450, innerWidth * 0.3) + 22) / w;
+  PSKit.stage({
+    host: '#stage',
+    callouts: innerWidth >= 1360,                                          // (on a narrower window there is no room for labels beside the model; the inspector says the same)
+    area: (w) => (small.matches ? { x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.47 } : { x0: textEnd(w), y0: 0.04, x1: 0.985, y1: 0.95 }),
+    cloud: (w) => (small.matches ? { x0: 0, y0: 0, x1: 1, y1: 0.5 } : { x0: textEnd(w) - 0.01, y0: 0.02, x1: 0.99, y1: 0.98 }),
+    labels: (w) => (small.matches ? { x0: 0, y0: 0, x1: 1, y1: 0.5 } : { x0: textEnd(w) - 0.01, y0: 0.02, x1: 0.995, y1: 0.98 }),
+    avoid: () => (small.matches ? 'bottom' : 'left'),
+    fill: { x: 0.84, y: 0.88 },
+    readout: '#readout',
+  });
+
+  /* ---------- where the reel is ---------- */
+  const at = QUERY.has('at') ? clamp(parseInt(QUERY.get('at'), 10) || 0, 0, LAST) : null;   // ?at=9 opens on a section, for pictures
+  // Left alone for a few seconds, the reel starts to play by itself; anything the visitor does stops it.
+  // (Not with reduced motion: then nothing plays by itself, and every step is a plain jump.)
+  const P = PSKit.player({ speed: 1.2, film: 1, dwell: 4200, autoplay: at === null && !PSKit.reduce ? 'film' : '', wait: 5200, start: at === null ? 0 : Math.min(at, N) });
+  let card = 0;
+  PSKit.captions(P, '#caps', { shift: 18 });
+  PSKit.captions(P, '#insp-in', { shift: 0 });
+
+  let target = P.state.chapter, secGoal = 0, secOff = 0, filming = false, dragging = null, lastNow = 0;
+  if (at !== null && at > N) { target = at; secGoal = secOff = at - N; }
+  let startFilm = false;                                                    // play was asked for from a section: it starts once the reel is back at the opening
+  const stopFilm = () => { filming = false; startFilm = false; P.pause(); };
+
+  // To rest j. Inside the sequence the player plays there (a move to the next
+  // device plays right through; a further one cuts across). A section slides
+  // in over the last device.
+  function goRest(j, settle) {
+    j = clamp(Math.round(j), 0, LAST);
+    target = j;
+    if (j <= N) {
+      const fromSection = secOff > 0.5;
+      secGoal = 0;
+      if (settle) P.seek(CH[j], true);
+      else P.go(j, fromSection && P.state.chapter !== j ? { cut: true } : undefined);
+    } else {
+      secGoal = j - N;
+      if (P.state.chapter !== N || Math.abs(P.state.p - CH[N]) > 0.002) P.go(N);
+    }
+  }
+  const step = (dir) => { stopFilm(); goRest(target + dir); };
+
+  // Scrubbing: the playhead follows the pointer. Inside the sequence that
+  // seeks the animation itself; past it, it slides the sections.
+  function scrub(clientX) {
+    const r = lane.getBoundingClientRect(), f = clamp((clientX - r.left) / r.width);
+    if (f <= A) {
+      secGoal = secOff = 0;
+      P.seek(f / A * CH[N], false);
+      target = P.state.chapter;
+    } else {
+      if (Math.abs(P.state.p - CH[N]) > 1e-4) P.seek(CH[N], false);
+      secGoal = secOff = (f - A) / B;
+      target = N + Math.round(secOff);
+    }
+  }
+  function settle() {
+    if (secOff > 0.0005) goRest(N + Math.round(secOff));
+    else goRest(CH.reduce((best, m, i) => (Math.abs(m - P.state.p) < Math.abs(CH[best] - P.state.p) ? i : best), 0), true);
+  }
+  lane.addEventListener('pointerdown', (e) => {
+    if (small.matches || e.button) return;
+    dragging = { x: e.clientX, moved: false, clip: e.target.closest('.clip') };
+    lane.setPointerCapture?.(e.pointerId);
+    stopFilm();
+    if (!dragging.clip) { dragging.moved = true; scrub(e.clientX); }      // on the ruler the playhead comes to the pointer at once
+    e.preventDefault();
+  });
+  lane.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    if (!dragging.moved && Math.abs(e.clientX - dragging.x) < 4) return;
+    dragging.moved = true;
+    scrub(e.clientX);
+  });
+  const drop = () => {
+    if (!dragging) return;
+    const d = dragging;
+    dragging = null;
+    if (!d.moved && d.clip) goRest(+d.clip.dataset.rest); else settle();
+  };
+  lane.addEventListener('pointerup', drop);
+  lane.addEventListener('pointercancel', drop);
+  // a clip chosen from the keyboard, or tapped on a small screen (where there is no scrubbing)
+  lane.addEventListener('click', (e) => { const c = e.target.closest('.clip'); if (c && (small.matches || e.detail === 0)) { stopFilm(); goRest(+c.dataset.rest); } });
+  document.addEventListener('click', (e) => {
+    const dev = e.target.closest('[data-dev]');
+    if (dev) { stopFilm(); goRest(+dev.dataset.dev); return; }
+    const b = e.target.closest('[data-rest]');
+    if (!b || b.classList.contains('clip')) return;
+    stopFilm();
+    goRest(restOf(b.dataset.rest));
+  });
+
+  // Play: from where the reel is; from a section, or from the end of the
+  // sequence, it first cuts back to the opening and plays from there.
+  pp.addEventListener('click', () => {
+    if (P.state.playing || startFilm) { stopFilm(); return; }
+    if (target > N || (target === N && !P.state.moving)) { target = 0; secGoal = 0; P.go(0, { cut: true }); startFilm = true; return; }
+    filming = true;
+    P.play();
+  });
+
+  // One gesture of the wheel (either way round), or an arrow key, moves one clip.
+  const scrollsInside = (e) => {
+    const el = e.target.closest && e.target.closest('.panel');
+    if (!el || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return false;
+    return el.scrollHeight > el.clientHeight + 1 && (e.deltaY > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0);
+  };
+  const wheel = PSKit.wheelSteps(window, (dir) => (dir > 0 ? target < LAST : target > 0), step, { sideways: true, skip: scrollsInside });
+  addEventListener('keydown', (e) => {
+    if (PSKit.typing(e)) return;
+    const inControl = !!(e.target.closest && e.target.closest('button, a'));
+    if (e.key === ' ' && !inControl) { e.preventDefault(); pp.click(); return; }
+    const dir = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key];
+    if (dir) { e.preventDefault(); if (dir > 0 ? target < LAST : target > 0) step(dir); return; }
+    if (e.key === 'Home') { stopFilm(); goRest(0); }
+    if (e.key === 'End') { stopFilm(); goRest(LAST); }
+    if (/^[1-9]$/.test(e.key) && +e.key <= N) { stopFilm(); goRest(+e.key); }
+  });
+  // …and so does a sideways swipe across the view.
+  let touch = null;
+  const view = $('#view');
+  view.addEventListener('touchstart', (e) => { const t = e.touches[0]; touch = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, t: performance.now() } : null; }, { passive: true });
+  view.addEventListener('touchend', (e) => {
+    if (!touch) return;
+    const t = e.changedTouches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y, quick = performance.now() - touch.t < 900;
+    touch = null;
+    if (!quick || Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    const dir = dx < 0 ? 1 : -1;
+    if (dir > 0 ? target < LAST : target > 0) step(dir);
+  }, { passive: true });
+
+  /* ---------- once a frame ---------- */
+  const readout = $('#readout');
+  let shown = {}, onClip = -1, inertFor = -2, playing = null;
+  const put = (key, el, text) => { if (shown[key] !== text) { shown[key] = text; el.textContent = text; } };
+  P.on((S) => {
+    const dt = clamp(S.now - lastNow, 0, 100) / 1000;
+    lastNow = S.now;
+    wheel.poll(S.now);
+    card = (window.PS3D && window.PS3D.card) || 0;
+    readout.style.opacity = card.toFixed(3);
+    readout.style.visibility = card > 0.02 ? 'visible' : 'hidden';
+
+    // hands-free: the clip the film is on; and when it has run out on the last device, on to the first section
+    if (startFilm && !S.moving && S.fade === 1 && S.chapter === 0) { startFilm = false; filming = true; P.play(); }
+    if (S.playing && target <= N) { target = S.chapter; filming = true; }
+    if (filming && !S.playing) { filming = false; if (S.chapter === N && target === N && !S.reduce) goRest(N + 1); }
+
+    // the sections slide
+    if (!dragging) {
+      if (S.reduce) secOff = secGoal;
+      else { secOff += (secGoal - secOff) * (1 - Math.exp(-dt * 8)); if (Math.abs(secGoal - secOff) < 0.0008) secOff = secGoal; }
+    }
+    const over = Math.min(secOff, 1), covered = secOff >= 0.999 && secGoal >= 1;
+    track.style.transform = `translate3d(${((1 - secOff) * 20).toFixed(4)}%, 0, 0)`;
+    if (seq.classList.contains('covered') !== covered) seq.classList.toggle('covered', covered);
+    seq.style.transform = over > 0 ? `translate3d(${(-over * 10).toFixed(3)}%, 0, 0)` : '';
+    seq.style.opacity = over > 0 ? (1 - 0.6 * over).toFixed(3) : '';
+
+    // the playhead, the clip it is in, and the read-out beside the button
+    const f = secOff > 0.0005 ? A + secOff * B : A * clamp(S.p / CH[N]);
+    playhead.style.transform = `translate3d(${(f * lane.clientWidth).toFixed(1)}px, 0, 0)`;
+    // the clip the playhead is in (a clip ends at its rest, so at rest on a device it is that device's)
+    const inSeq = CH.findIndex((m) => S.p <= m + 1e-6);
+    const clip = secOff > 0.0005 ? N + Math.ceil(secOff - 1e-6) : Math.max(1, inSeq < 0 ? N : inSeq);
+    if (clip !== onClip) {
+      onClip = clip;
+      clips.forEach((c, i) => c.classList.toggle('on', i + 1 === clip));
+      if (small.matches && clips[clip - 1]) clips[clip - 1].scrollIntoView({ inline: 'center', block: 'nearest', behavior: S.reduce ? 'auto' : 'smooth' });
+    }
+    keysEl.forEach((k, j) => { const on = j === target && !S.moving && Math.abs(secOff - secGoal) < 0.01; if (k._on !== on) { k._on = on; k.classList.toggle('on', on); } });
+    const sec = target > N ? SECTIONS[target - N - 1] : null, n = Math.max(1, S.n);
+    put('a', where.children[0], sec ? `Section ${target - N} / ${SECTIONS.length}` : `Chapter ${two(n)} / ${two(N)}`);
+    put('b', where.children[1], sec ? sec.label : C.devices[n - 1].kind);
+    put('c', where.children[2], `Sequence ${Math.round(clamp(S.p / CH[N]) * 100)} %`);
+
+    // only what is in view takes the keyboard
+    const live = secGoal >= 1 ? Math.round(secGoal) - 1 : -1;
+    if (live !== inertFor) {
+      inertFor = live;
+      panels.forEach((el, i) => el.toggleAttribute('inert', i !== live));
+      seq.toggleAttribute('inert', live >= 0);
+    }
+    if (S.playing !== playing) {
+      playing = S.playing;
+      pp.setAttribute('aria-label', playing ? 'Pause the sequence' : 'Play the sequence');
+      pp.querySelector('path').setAttribute('d', playing ? 'M2 0 H5 V12 H2 Z M7 0 H10 V12 H7 Z' : 'M2 0 L12 6 L2 12 Z');
+    }
+  });
+})();
+</script>
+<script src="../../js/stage3d.js"></script>
+</body>
+</html>

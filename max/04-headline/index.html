@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Solutions, headline</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Headline. One word fills the window. The device flies in front of it, and you fly out through the letters. */
+body { font: 400 15.5px/1.5 Archivo, system-ui, sans-serif; } h1, h2 { font-weight: 700; letter-spacing: -.035em; line-height: 1.02; } b, h3 { font-weight: 650; }
+.words { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; } .words span { position: absolute; left: 0; top: 0; font-weight: 900; line-height: .74; white-space: nowrap; color: var(--ink); transform-origin: 50% 50%; will-change: transform, opacity; visibility: hidden; letter-spacing: -.045em; font-size: 100px; }
+.top { mix-blend-mode: normal; } .brand { font-weight: 700; letter-spacing: -.02em; } .top nav { font-weight: 600; font-size: 14.5px; } .top nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; } .top .go { background: var(--ink); color: #fff; padding: 11px 17px; text-decoration: none !important; }
+.route { left: 0; right: 0; bottom: 0; display: flex; } .route a { flex: 1; position: relative; padding: 14px 0 0; } .route i { display: block; height: 6px; background: #e3e5ec; transition: background .3s; } .route a[aria-current] i { background: var(--run); } .route a:hover i { background: var(--ink); } .route span { position: absolute; bottom: 14px; left: 0; padding: 4px 8px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 600; opacity: 0; white-space: nowrap; pointer-events: none; } .route a:last-child span { left: auto; right: 0; } .route a:hover span, .route a:focus-visible span { opacity: 1; }
+.tag b { display: block; transform: translate(-50%, -170%); background: #fff; padding: 6px 11px; font-size: 14px; box-shadow: 0 0 0 2px var(--ink); }
+section { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr); grid-template-rows: 1fr auto; column-gap: 5vw; align-items: end; padding: 96px var(--side) 42px; } .device > h2 { grid-column: 1; grid-row: 2; font-size: clamp(26px, 2.5vw, 42px); } .device .who { position: absolute; left: var(--side); top: 86px; } .who b::after { content: ", "; } .device .lede { grid-column: 1; grid-row: 3; margin-top: 10px; min-height: 4.6em; } .device .rows { grid-column: 2; grid-row: 2 / 4; align-self: start; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 22px; font-size: 14px; line-height: 1.4; border-top: 3px solid var(--ink); padding-top: 12px; } .rows b { display: block; font-size: 15.5px; } .device .ctl { position: absolute; right: var(--side); top: 84px; } .apart { font-weight: 650; color: var(--ink); padding: 8px 13px; box-shadow: inset 0 0 0 2px var(--ink); background: #fff; } .apart:hover, .apart[aria-pressed=true] { background: var(--ink); color: #fff; }
+#top { grid-template-columns: 1.5fr 1fr; } h1 { grid-column: 1; grid-row: 2; font-size: clamp(34px, 4.2vw, 70px); max-width: 11em; } #top .lede { grid-column: 2; grid-row: 2; font-size: 17px; } #top .hint { position: absolute; right: var(--side); top: 92px; font-weight: 650; color: var(--ink); } .hint i::before { content: "↓ "; font-style: normal; }
+.wide { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .wide > * { width: 100%; max-width: 480px; } .wide h2 { font-size: clamp(32px, 3.3vw, 54px); } .wide .lede { margin-top: 12px; } .choice { margin-top: 24px; border-top: 3px solid var(--ink); } .choice > li { border-bottom: 1px solid #cfd2db; } .choice button { width: 100%; padding: 12px 0; font-size: 21px; font-weight: 700; letter-spacing: -.02em; color: #8b8f9c; display: flex; gap: 16px; align-items: baseline; } .choice button b { font-weight: inherit; color: inherit; } .choice button span { min-width: 5.2em; font-size: 15px; letter-spacing: 0; } .choice .on button, .choice button:hover { color: var(--ink); } .choice > li.on > div > div { padding-bottom: 16px; } .choice ul { margin-top: 6px; color: var(--ink); font-weight: 550; }
+form { margin-top: 22px; display: grid; gap: 12px; } .field label { font-weight: 650; color: var(--ink); margin-bottom: 5px; } .field input, .field textarea { padding: 12px 13px; border: 2px solid var(--ink); background: #fff; color: var(--ink); } .field textarea { height: 86px; } .send { padding: 16px; background: var(--ink); color: #fff; font-weight: 750; font-size: 18px; } .send:hover { background: #1f47ff; } .links { margin-top: 16px; display: flex; gap: 20px; font-weight: 650; color: var(--ink); } footer { margin-top: 10px; font-size: 12.5px; }
+@media (max-height: 800px) and (min-width: 901px) { section { padding-bottom: 32px; } .choice button { padding: 8px 0; font-size: 19px; } .device .lede { min-height: 4.4em; font-size: 14.5px; } }
+@media (max-width: 900px) { section, #top { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; padding: 50svh var(--side) 34px; } .device .who { top: 74px; } .device .ctl { top: 70px; } .device > h2 { font-size: 28px; } .device .lede { min-height: 0; font-size: 14.5px; } .device .rows { grid-auto-flow: row; gap: 5px; margin-top: 12px; font-size: 13.5px; } .rows li { display: grid; grid-template-columns: 8.4em 1fr; gap: 10px; } .rows b { font-size: 13.5px; } h1 { font-size: 36px; } #top .lede { margin-top: 12px; font-size: 15.5px; } #top .hint { top: 76px; } .choice { margin-top: 14px; } .choice button { font-size: 18px; padding: 9px 0; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script src="../shared/list.js"></script>
+<script src="../../styles/shared/content.js"></script>
+<script src="../shared/engine.js"></script>
+<script src="../shared/flight.js"></script>
+<script>
+const WORDS = { top: 'WORKS', jet: 'RADAR', drone: 'FLIGHT', radio: 'SIGNAL', car: 'CAMERA', speaker: 'BASS', services: 'CODE', process: 'BUILD', record: 'PROOF', lab: 'LAB', contact: 'HELLO' }; WORDS.record = 'WORK';
+let words = [];
+const fit = (a) => { const t = a.tall(), W = innerWidth, H = innerHeight; words.forEach((w, i) => { const wide = i > 5 && !t, bw = wide ? W * .53 : W * .935, bh = t ? H * .30 : wide ? H * .46 : H * .56; w.style.fontSize = '100px'; w.style.fontStretch = '62%'; let best = 62; for (const s of [62, 70, 80, 90, 100, 112, 125]) { w.style.fontStretch = `${s}%`; const r = w.offsetWidth / 74; if (r <= bw / bh * 1.02) best = s; } w.style.fontStretch = `${best}%`; const k = bw / w.offsetWidth; w.style.fontSize = `${100 * k}px`; const sy = Math.min(1.9, bh / (74 * k)); w.dataset.sy = sy.toFixed(3); w.dataset.x = (wide ? W * .975 - bw : W * .018).toFixed(1); w.dataset.y = ((t ? H * .29 : wide ? H * .5 : H * .435) - 37 * k).toFixed(1); }); };
+FLIGHT({
+  dust: .3, faint: 0, fov: 36,
+  ink: { hw: 1.5, lamp: [-.45, .9, .55], skin: `vec3 skin(Bit b) { vec3 h = hue(.5 + (b.w.x - near.x) * .36 - (b.w.y - near.y) * .25), r = reflect(-b.v, b.n); float l = mix(.70, 1., b.sun) * (.80 + .22 * (.5 + .5 * b.n.y)); vec3 c = b.tone < .3 ? vec3(.04, .045, .06) : b.mat > 1.5 && b.mat < 2.5 ? vec3(.88) * l : b.mat > 2.5 && b.mat < 3.5 ? mix(vec3(.80, .85, .94), vec3(1.), clamp(room(r) - .5, 0., 1.)) : vec3(1.) * l; c *= mix(vec3(.62, .66, .78), vec3(1.), b.ao); return mix(c, h, b.picked * .8); }` },
+  view: (i, id, t) => ({ x: t ? 0 : i > 5 ? .45 : { jet: -.06, drone: .02, radio: .12, car: 0, speaker: 0 }[id], y: t ? .40 : i > 5 ? 0 : .12, size: t ? .42 : i > 5 ? .60 : { jet: i ? .86 : .80, drone: .78, radio: .74, car: .84, speaker: .66 }[id], ry: { jet: i ? .05 : .25, radio: -.3, speaker: -.15 }[id] || 0, rx: id === 'jet' ? -.1 : -.05, reach: .8 }),
+  quiet: '(asp < 1. ? smoothstep(.02, -.16, s.y) : smoothstep(-.44, -.56, s.y))', swarm: { pool: false, rest: .1, size: 1.05, look: 'c = mix(c, vec3(1.), .12);' },
+  async setup(a) { await document.fonts.load('900 100px Archivo'); a.$('#app').insertAdjacentHTML('afterbegin', `<div class="words" aria-hidden="true">${a.secs.map((s) => `<span>${WORDS[s.id]}</span>`).join('')}</div>`); words = a.$$('.words span'); fit(a); addEventListener('resize', () => fit(a)); },
+  frame(a) { words.forEach((w, i) => { const d = a.T - i, on = d > -.6 && d < .62; w.style.visibility = on ? 'visible' : 'hidden'; if (!on) return; const e = d > 0 ? Math.exp(d * d * 26 + d * 1.2) : 1 - a.F.ease(-d / .6) * .72, o = d > 0 ? 1 - a.F.ease((d - .17) / .15) : a.F.ease((d + .6) / .4); w.style.opacity = o.toFixed(3); w.style.transform = `translate(${(+w.dataset.x - a.F.mouse.nx * 7).toFixed(1)}px, ${(+w.dataset.y - a.F.mouse.ny * 5).toFixed(1)}px) scale(${e.toFixed(4)}, ${(e * w.dataset.sy).toFixed(4)})`; }); },
+});
+</script>
+</body>
+</html>
