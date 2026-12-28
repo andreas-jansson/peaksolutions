@@ -34,6 +34,7 @@
     <a class="go" href="#contact">Contact</a>
   </nav>
 </header>
+<div class="bars" aria-hidden="true"></div>
 <nav class="route" aria-label="On this page"></nav>
 <p class="tag" aria-hidden="true"></p>
 <div class="spots" role="group" aria-label="Parts I have worked on"></div>
@@ -63,6 +64,20 @@
   <img class="still" src="assets/stills/jet.png" alt="" loading="lazy">
 </section>
 
+<section id="heli" class="device" data-stop="heli" data-name="Helikopter 14">
+  <p class="who"><b>Saab via Nexer</b><span>2022–2024</span></p>
+  <h2>Radar warning for Helikopter 14.</h2>
+  <p class="lede">A warning system hears the radars that look for the helicopter, and shows the crew where they are.</p>
+  <p class="ctl"><button class="apart" type="button" aria-pressed="false">Take it apart</button></p>
+  <ul class="rows">
+    <li><b>Radar warning</b><span>antennas in every direction, one computer</span></li>
+    <li><b>C++ and VxWorks</b><span>real-time software on a new computer board</span></li>
+    <li><b>MIL-STD-1553</b><span>the aircraft’s data bus</span></li>
+    <li><b>U-Boot</b><span>start-up of the board</span></li>
+  </ul>
+  <img class="still" src="assets/stills/heli.png" alt="" loading="lazy">
+</section>
+
 <section id="drone" class="device" data-stop="drone" data-name="FPV drone">
   <p class="who"><b>The lab</b><span>built after hours</span></p>
   <h2>A flight controller on an ESP32.</h2>
@@ -84,10 +99,11 @@
   <p class="lede">Low-level C/C++ for base-station radios, down at the links between the chips.</p>
   <p class="ctl"><button class="apart" type="button" aria-pressed="false">Take it apart</button></p>
   <ul class="rows">
-    <li><b>ASIC</b><span>diagnostics, and test software ported to a new SoC</span></li>
-    <li><b>SERDES</b><span>link bring-up and verification</span></li>
-    <li><b>PCIe, CPRI, Ethernet</b><span>interface diagnostics</span></li>
-    <li><b>I2C</b><span>a new driver for a secondary SoC</span></li>
+    <li><b>SERDES</b><span>every link configured and brought up</span></li>
+    <li><b>PCIe</b><span>stress tests and diagnostics between the chips</span></li>
+    <li><b>CPRI</b><span>the links out to the fibre</span></li>
+    <li><b>Ethernet</b><span>tested all the way to the port</span></li>
+    <li><b>ASIC and I2C</b><span>test software on a new SoC, and a new driver</span></li>
   </ul>
   <img class="still" src="assets/stills/radio.png" alt="" loading="lazy">
 </section>
@@ -112,10 +128,10 @@
   <p class="lede">A Bluetooth speaker built round an ESP32: the radio, the audio path and the amplifier in one home-made box.</p>
   <p class="ctl"><button class="apart" type="button" aria-pressed="false">Take it apart</button></p>
   <ul class="rows">
-    <li><b>ESP32</b><span>Bluetooth and control</span></li>
-    <li><b>Audio</b><span>from the radio to the amplifier</span></li>
-    <li><b>Amplifier</b><span>drives the drivers</span></li>
-    <li><b>Bass</b><span>a woofer with room to move</span></li>
+    <li><b>Bluetooth</b><span>music over A2DP, track and controls over AVRCP</span></li>
+    <li><b>ESP32</b><span>own firmware, and it finds the last phone again</span></li>
+    <li><b>I2S</b><span>digital sound to the amplifier</span></li>
+    <li><b>Screen</b><span>track, artist, volume and battery</span></li>
   </ul>
   <img class="still" src="assets/stills/speaker.png" alt="" loading="lazy">
 </section>

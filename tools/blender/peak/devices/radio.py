@@ -18,8 +18,10 @@ The mast is along Z; the antenna panel faces -Y.
 from ..lib import *
 
 
-def build():
-    g = group("radio")
+def build(name="radio", links=False):
+    """links: the board for the site's radio (radio5g.py), laid out round its links: a wide PCIe bus to a second SoC
+    (p0…p3), Ethernet through a PHY to its own port (e0, e1), and an I2C bus from that SoC to the SFP cages (i0)."""
+    g = group(name)
     P = {}
 
     def add(name, build, ex=(0, 0, 0), seq=(0.0, 1.0), **kw):
@@ -30,7 +32,9 @@ def build():
     XS = (0.02, 0.16, 0.30, 0.44)                 # SFP cages along the bottom edge
     XT = (-0.36, -0.12, 0.12, 0.36)               # transceivers along the top
     AX, AZ, AW = 0.10, -0.08, 0.36                # the ASIC: centre and size
-    SX, SZ, SW = -0.34, -0.06, 0.18               # the host processor
+    SX, SZ, SW, SH = -0.34, -0.06, 0.18, 0.18     # the host processor
+    if links:
+        AX, SX, SW, SH = 0.16, -0.38, 0.16, 0.28
     TZ, TW = 0.60, 0.15                           # the transceivers: height on the board and size
     HOLES = ((-.49, -.91), (-.49, 0), (-.49, .91), (.49, .91), (.49, .30), (-.12, -.90))
     SCREWS = [(x, z) for x in (-.6, .6) for z in (-.8, -.25, .35, .95)]
@@ -186,14 +190,14 @@ def build():
     for x, z in HOLES:                                                           # screws through the board
         hexhead(d, Vector((x, BY, z)), (0, -1, 0), .02, .014)
         ring("asic_board", "panel", (x, BY - .0022, z), .03)
-    chip(d, SX, SZ, SW, SW, .022)                                                # host processor
-    outline("asic_board", SX, SZ, SW * .7, SW * .7, .0245)
+    chip(d, SX, SZ, SW, SH, .022)                                                # host processor
+    outline("asic_board", SX, SZ, SW * .7, SH * .7, .0245)
     for z in (.16, .28):                                                         # its memory
         chip(d, SX - .03, z, .15, .09, .014)
     chip(d, SX + .1, .22, .06, .07, .012)                                        # flash
     for i in range(9):                                                           # memory bus
         x = SX - .09 + i * .015
-        line("asic_board", "panel", [B(x, SZ + SW / 2), B(x, .115)])
+        line("asic_board", "panel", [B(x, SZ + SH / 2), B(x, .115)])
     for j, x in enumerate(XT):                                                   # transceivers and what follows them
         chip(d, x, TZ, TW, TW, .02)
         outline("asic_board", x, TZ, TW * .62, TW * .62, .0225)
@@ -204,24 +208,39 @@ def build():
             line("asic_board", "panel", [B(px, pz) for px, pz in round2([(x + sx * .03, TZ + TW / 2), (x + sx * .03, .705), (x + sx * .05, .73)], .01, 2)])
             line("asic_board", "panel", [B(x + sx * .05, .77), B(x + sx * .05, .845)])
             chip(d, x + sx * .095, TZ + .03, .012, .022, .01)                    # decoupling
-    for x, z in ((-.42, -.62), (-.30, -.62), (-.18, -.62)):                      # power stage: inductors…
-        chip(d, x, z, .09, .09, .06)
-        outline("asic_board", x, z, .05, .05, .0625)
-    for i in range(6):                                                           # …bulk capacitors…
-        cyl(d, .028, .06, (-.45 + i * .068, BY - .03, -.49), "Y", 10)
-    for x in (-.42, -.30, -.18):                                                 # …and their controllers
-        chip(d, x, -.74, .06, .06, .012)
-        for sx in (-1, 1):
-            chip(d, x + sx * .045, -.74, .016, .03, .01)
-    box(d, (.2, .07, .09), (-.33, BY - .035, -.87))                              # power inlet
-    for i in range(4):
-        line("asic_board", "panel", [B(-.39 + i * .04, -.915, .0725), B(-.39 + i * .04, -.825, .0725)])
+    if links:
+        for z in (-.42, -.54, -.66):                                             # power stage, in a column beside the lanes
+            chip(d, -.2, z, .09, .09, .06)
+            outline("asic_board", -.2, z, .05, .05, .0625)
+            chip(d, -.12, z, .045, .06, .012)
+        for i in range(6):
+            cyl(d, .026, .06, (-.068, BY - .03, -.42 - i * .064), "Y", 10)
+        box(d, (.13, .07, .09), (-.23, BY - .035, -.87))                         # power inlet
+        chip(d, -.40, -.47, .11, .11, .018)                                      # Ethernet PHY…
+        outline("asic_board", -.40, -.47, .07, .07, .0205)
+        box(d, (.17, .1, .15), (-.385, BY - .05, -.86))                          # …and its port
+        outline("asic_board", -.385, -.86, .12, .1, .1025)
+    else:
+        for x, z in ((-.42, -.62), (-.30, -.62), (-.18, -.62)):                      # power stage: inductors…
+            chip(d, x, z, .09, .09, .06)
+            outline("asic_board", x, z, .05, .05, .0625)
+        for i in range(6):                                                           # …bulk capacitors…
+            cyl(d, .028, .06, (-.45 + i * .068, BY - .03, -.49), "Y", 10)
+        for x in (-.42, -.30, -.18):                                                 # …and their controllers
+            chip(d, x, -.74, .06, .06, .012)
+            for sx in (-1, 1):
+                chip(d, x + sx * .045, -.74, .016, .03, .01)
+        box(d, (.2, .07, .09), (-.33, BY - .035, -.87))                              # power inlet
+        for i in range(4):
+            line("asic_board", "panel", [B(-.39 + i * .04, -.915, .0725), B(-.39 + i * .04, -.825, .0725)])
     chip(d, -.485, .42, .06, .08, .03)                                           # oscillator can
     chip(d, -.485, .60, .06, .07, .014)                                          # clock generator
     line("asic_board", "panel", [B(-.485, .46), B(-.485, .565)])                 # clock lines
     line("asic_board", "panel", [B(-.455, .60), B(XT[0] - TW / 2, .60)])
     for x, z in ((.44, -.2), (.44, -.3), (.44, -.4), (.45, .2), (.45, .13), (-.44, -.3), (-.36, -.3), (.2, .38), (.28, .38),
                  (-.44, .7), (-.44, .8), (.46, .05), (-.2, -.3), (-.2, -.38), (-.22, .05), (-.15, .05)):
+        if links and x < -.1 and -.5 < z < .1:
+            continue
         chip(d, x, z, .03, .016, .01)                                            # small parts
     line("asic_board", "rivet", [B(.5, -.3), B(.5, -.08)])                       # test points
     line("asic_board", "rivet", [B(.5, .45), B(.5, .75)])
@@ -274,8 +293,13 @@ def build():
         path += wiggle((xb, z1), (xb, z1 - n * .07), .014, n) if n else []
         path += [(xb, -.725)]
         caps(lane("asic_board", f"c{k}_{'tr'[sub]}", path), .86)
-    for i in range(4):                                                           # ASIC to the host processor
+    for i in range(8 if links else 4):                                           # ASIC to the host processor
         k, sub = divmod(i, 2)
+        if links:
+            z, n = SZ - .1225 + .035 * i, 2 + sub
+            path = [(AX - AW / 2, z)] + wiggle((AX - AW / 2 - .04, z), (AX - AW / 2 - .04 - .05 * n, z), .009, n) + [(SX + SW / 2, z)]
+            caps(lane("asic_board", f"p{k}_{'tr'[sub]}", path), .9)
+            continue
         z = SZ - .06 + .04 * i
         path = [(AX - AW / 2, z)] + wiggle((AX - AW / 2 - .03, z), (AX - AW / 2 - .03 - .06 * (1 + sub), z), .012, 1 + sub) + [(SX + SW / 2, z)]
         caps(lane("asic_board", f"p{k}_{'tr'[sub]}", path), .82)
@@ -290,6 +314,12 @@ def build():
         path += wiggle((xb, z1), (xb, z1 + n * .07), -.012, n) if n else []
         path += [(xb, TZ - TW / 2)]
         lane("asic_board", f"j{k}_{'tr'[sub]}", path)
+    if links:
+        for sub, dx in ((0, -.022), (1, .022)):                                  # Ethernet: SoC to PHY, PHY to port
+            x = -.40 + dx
+            lane("asic_board", f"e0_{'tr'[sub]}", [(x, SZ - SH / 2)] + wiggle((x, -.24), (x, -.36), .009 if sub else -.009, 2) + [(x, -.415)])
+            lane("asic_board", f"e1_{'tr'[sub]}", [(x, -.525)] + wiggle((x, -.56), (x, -.74), .009 if sub else -.009, 3) + [(x, -.785)])
+        lane("asic_board", "i0_t", [(-.32, SZ - SH / 2), (-.32, -.36), (-.285, -.395), (-.285, -.70), (.47, -.70)])   # I2C, past every cage
     # via fences beside the lane bundles
     line("asic_board", "rivet", [B(AX - .175, -.31), B(AX - .175, -.6)])
     line("asic_board", "rivet", [B(.5, -.5), B(.5, -.72)])
