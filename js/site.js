@@ -8,7 +8,7 @@
  * In the address: ?at=radio, ?t=2.4 (stop in mid-flight), ?apart, ?debug.
  */
 (async (cfg) => {
-  'use strict';
+  'use strict'; cfg = window.PEAK_LOOKS?.(cfg) || cfg;   // particles/index.html tries other looks of the points on this page
   const root = document.documentElement, $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const Q = new URLSearchParams(location.search), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SPEED = 0.72, DIVE = 2.4, LAND = 1.15, RISE = 0.75, WAKE = 1.1, FAINT = cfg.faint ?? 0.62;   // stops a second: to the next one, into the stream, out of it; then how fast a device comes to life
@@ -51,8 +51,8 @@
         if (mode == 7) { float l = fract((floor(b * 6.) + .55 * fract(b * 6.) * fract(b * 6.)) / 6. + fract(floor(a * 13.) * .37 + step(.5, c) * .5) + now * .11), g = (floor(a * 13.) + .5) / 13. * 2. - 1., s = g > 0. ? l : 1. - l; float bend = smoothstep(.45, .55, s) * (fract(g * 7.7) - .5) * .3; return c < .5 ? vec3(mix(-.95, .95, s), .06 + .02 * c, g * .60 + bend) : vec3(g * .92 + bend, .06 + .02 * c, mix(-.64, .64, s)); }
         float l = fract(b + now * .1), ph = c * 6.283 + l * 7.; return vec3(cos(ph) * (.2 + l * .95), -.95 + l * 2.1, sin(ph) * (.2 + l * .95)); }`;
   const AGE = `float age(float a, float b) { return mode == 1 ? fract(floor(a * 6.) / 6. + now * .13) : mode == 2 ? fract(b + now * .55) : mode == 3 ? fract(floor(a * 7.) / 7. + now * .11) : mode == 4 ? (a < .5 ? .2 : fract(floor(b * 8.) / 8. + now * .14)) : mode == 5 ? fract(floor(a * 6.) / 6. + now * .32) : mode == 7 ? .25 : mode == 8 ? (a < .5 ? .15 + .85 * fract(floor(b * 5.) / 5. - now * .13) : .3) : fract(b + now * .1); }`;
-  const swarm = F.cloud(N, { trail: SW.trail, steps: SW.steps, dot: SW.dot, uniforms: { push: { value: 0.16 }, loose: { value: 0.02 }, rest: { value: 1 }, dots: { value: SW.size || 1 }, words: { value: 0 }, on: { value: 0 }, pool: { value: SW.pool === false ? 0 : 1 }, mode: { value: 1 }, mD: { value: new THREE.Matrix4() }, hubs: { value: Array.from({ length: 4 }, () => new THREE.Vector4()) }, here: { value: V() }, tip: { value: V(1, 0, 0) }, wide: { value: 1 }, reach: { value: 1 }, tPath: { value: pathTex }, tWho: { value: whoTex }, flow: { value: 0 }, share: { value: 0 }, selH: { value: 0 }, selK: { value: 0 } },
-    move: `${HELP} ${SW.work || WORK} ${AGE}
+  const swarm = F.cloud(N, { trail: SW.trail, steps: SW.steps, dot: SW.dot, uniforms: { push: { value: 0.16 }, loose: { value: 0.02 }, rest: { value: 1 }, dots: { value: SW.size || 1 }, words: { value: 0 }, on: { value: 0 }, pool: { value: SW.pool === false ? 0 : 1 }, mode: { value: 1 }, mD: { value: new THREE.Matrix4() }, hubs: { value: Array.from({ length: 4 }, () => new THREE.Vector4()) }, here: { value: V() }, tip: { value: V(1, 0, 0) }, wide: { value: 1 }, reach: { value: 1 }, tPath: { value: pathTex }, tWho: { value: whoTex }, flow: { value: 0 }, share: { value: 0 }, selH: { value: 0 }, selK: { value: 0 }, ...(SW.uniforms || {}) },
+    move: `${HELP} ${SW.work || WORK} ${AGE} ${SW.more || ''}
       void move(inout vec3 p, float f, float sd) {
         float a = fract(sd * 71.3), b = fract(sd * 613.7), c = fract(sd * 3571.1);
         if (mode > 0) {
