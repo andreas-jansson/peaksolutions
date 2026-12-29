@@ -115,5 +115,5 @@
     .route:is(.d-flight, .d-icons, .d-pulse, .d-peak, .d-orbit, .d-chip) a > span { bottom: calc(100% + 7px); padding: 3px 9px; border-radius: 8px; background: rgba(255,255,255,.94); box-shadow: 0 3px 12px rgba(20,24,50,.14); z-index: 30; }`;
   document.head.append(Object.assign(document.createElement('style'), { textContent: base + D.map((d) => d.css).join('\n') }));
   // dress up a <nav class="route">; gives back what moves it
-  window.DOTS = { list: D, SHORT, names: { }, dress(nav, k) { nav.classList.add(`d-${D[k].key}`); return D[k].make(nav, [...nav.querySelectorAll('a')]); } };
+  window.DOTS = { list: D, SHORT, kit: { still, idOf, el, ease, out, mix, cl, mover, tone, grad, svg, place, ICON, NS }, dress(nav, k) { nav.classList.add(`d-${this.list[k].key}`); return this.list[k].make(nav, [...nav.querySelectorAll('a')]); } };
 })();
