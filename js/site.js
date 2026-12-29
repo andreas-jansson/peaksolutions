@@ -345,7 +345,7 @@
       else c = vec3(.075, .085, .13) * (.6 + .6 * lit) + (.06 + .3 * f) * e;
       c *= mix(vec3(.40, .45, .60), vec3(1.), b.ao); float gap = smoothstep(.12, .75, 1. - b.ao);
       c = mix(c, h * 1.15, gap * glow * .85); c = mix(c, h * (.55 + .6 * e), owned(b.part) * mineK * .34); return mix(c, h, b.picked * .5); }` },
-  view: (i, id, t, a, dev) => i && !dev ? { x: t ? 0 : .46, y: t ? .5 : -.02, size: t ? .34 : id === 'board' ? .50 : .58, ry: id === 'mark' ? -.1 : 0, wait: { x: t ? .6 : .84, y: t ? .8 : .56, size: .11 } }
+  view: (i, id, t, a, dev) => i && !dev ? { x: t ? 0 : id === 'heli' ? .42 : .46, y: t ? .5 : -.02, size: t ? (id === 'heli' ? .32 : .34) : id === 'board' ? .50 : id === 'heli' ? .53 : .58, ...(id === 'heli' ? { reach: t ? .34 : .5 } : {}), ry: id === 'mark' ? -.1 : 0, wait: { x: t ? .6 : .84, y: t ? .8 : .56, size: .11 } }
     : { x: 0, y: t ? (i ? .06 : -.30) : i ? (id === 'jet' ? -.05 : -.10) : -.27, size: t ? (id === 'heli' ? .34 : .46) : { radio: .50, car: .60, drone: .62, speaker: .50, heli: .60, jet: i ? .66 : .60 }[id], ry: { jet: i ? .05 : .1, car: .2, drone: 0, radio: -.25, speaker: .1, heli: 0 }[id] || 0, rx: id === 'jet' ? (i ? .02 : -.2) : -.06, rz: id === 'jet' ? (i ? .36 : .30) : 0, reach: id === 'jet' && i ? .52 : id === 'heli' && t ? .38 : .62, wait: { x: t ? .60 : .66, y: t ? [-.02, .36, .30, .25][i] ?? .36 : i ? .30 : .16, size: .12 } },
   quiet: 'smoothstep(-.52, -.66, s.y)', swarm: { rest: .12, hush: 1, pool: false }, dust: .5, faint: .5,
   setup(a) { a.floor = a.F.floor([.10, .12, .24], .42); },
