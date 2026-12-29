@@ -5,7 +5,9 @@ The hull is a set of thick shells with facetted sides, the way the real one
 is; inside are the cockpit, the engines and gearbox, and the parts this device
 is about: four warning antennas looking out to the corners (rwr_fl, rwr_fr,
 rwr_rl, rwr_rr), the computer they lead to (rwr_computer), the data bus
-between them (bus) and the crew's display (rwr_display). Proportions follow
+between them (bus) and the crew's display (rwr_display). The search radar sits
+where the maritime version has it: in a flat round radome under the front of
+the fuselage (radome, with the antenna, radar, inside). Proportions follow
 the published outside dimensions; what is inside, and where, is schematic.
 
 Metres. The nose is along +X, left is +Y, up is +Z, the ground is z = 0 and
@@ -20,7 +22,7 @@ def build():
     g = group("heli")
     P = {}
     ORDER = ("cabin", "floor", "cockpit", "tailcone", "boom", "fin", "gearbox", "engine_l", "engine_r", "bus", "rwr_computer",
-             "rwr_display", "seat_l", "seat_r", "rwr_fl", "rwr_fr", "rwr_rl", "rwr_rr", "gear_nose", "gear_l", "gear_r",
+             "rwr_display", "seat_l", "seat_r", "rwr_fl", "rwr_fr", "rwr_rl", "rwr_rr", "radar", "radome", "gear_nose", "gear_l", "gear_r",
              "sponson_l", "sponson_r", "stabiliser", "nose", "windscreen", "cowl", "exhaust_l", "exhaust_r", "door_l", "door_r",
              "tail_rotor", "rotor_hub", "blade_1", "blade_2", "blade_3", "blade_4", "hub_bolts")
 
@@ -267,6 +269,22 @@ def build():
         def seat(bm, s=s):
             box(bm, (.5, .48, .1), (2.75, s * .52, 1.22)); box(bm, (.12, .48, .85), (2.48, s * .52, 1.66), (0, D(-8), 0)); box(bm, (.1, .28, .24), (2.42, s * .52, 2.2)); box(bm, (.36, .3, .3), (2.72, s * .52, 1.02))
         add(f"seat_{n}", seat, (.2, s * .5, 1.2))
+
+    # ------------------------------------------------------------ the search radar, under the belly behind the nose wheel
+    RX, RR = 2.42, .80
+    def radome(bm):
+        prof = [(.56, RR * .93), (.49, RR * .985), (.36, RR), (.23, RR * .985), (.15, RR * .93), (.105, RR * .80), (.09, RR * .5)]
+        skin(bm, [circle_ring_z(RX, z, q) for z, q in prof] + [circle_ring_z(RX, z + .03, q - .03) for z, q in reversed(prof)], loop=True)
+        cyl(bm, RR * .52, .03, (RX, 0, .105), "Z", 40)
+    circle_ring_z = lambda x, z, q, n=48: [Vector((x + q * math.cos(2 * math.pi * k / n), q * math.sin(2 * math.pi * k / n), z)) for k in range(n)]
+    add("radome", radome, (1.75, 0, -1.5))
+    line("radome", "seam", circle_ring_z(RX, .50, RR * .985 + .005), closed=True); line("radome", "panel", circle_ring_z(RX, .23, RR * .975 + .004), closed=True)
+    def radar(bm):
+        cyl(bm, .16, .06, (RX, 0, .51), "Z", 24); cyl(bm, .07, .14, (RX, 0, .40), "Z", 16)
+        box(bm, (.10, 1.2, .22), (RX + .05, 0, .30)); box(bm, (.12, .34, .10), (RX - .06, 0, .30))      # the flat antenna, and what drives it
+    add("radar", radar, (1.6, 0, -1.2))
+    for k in range(-5, 6):
+        line("radar", "panel", [Vector((RX + .102, k * .1, .20)), Vector((RX + .102, k * .1, .40))])
 
     # ------------------------------------------------------------ the radar warning system
     CORNER = {"fl": (4.30, 1, 40), "fr": (4.30, -1, 40), "rl": (-4.55, 1, 140), "rr": (-4.55, -1, 140)}
