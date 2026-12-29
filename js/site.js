@@ -152,8 +152,10 @@
   const arrive = (i) => { if (cur >= 0) { wide = false; label(secs[cur]); } cur = i; root.dataset.at = secs[i].id; secs.forEach((s) => s.classList.remove('in')); dots.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); navs.forEach((a) => (a.hash === `#${secs[i].id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); chosen = false; if (secs[i].id === 'process') { phaseAt = 0; const f = $('.choice > li', secs[i]); f && choose(f); } else phase = -1; api.cur = i; cfg.arrive?.(i, api); };
 
   /* ---------- one gesture, one stop ---------- */
-  const LOCK = 300, SOON = 160, steps = matchMedia('(hover: hover) and (min-width: 901px)').matches; if (steps) root.classList.add('stepping');
-  let glide = null, pushed = 0, lastWheel = -1e9, lastStep = -1e9, lastPush = 0, falling = 0, fresh = true, native = false, pending = 0, moved = 0, busy = false;
+  // How much scrolling moves on: PUSH px for a new gesture (no single event counts for more than half, so a mouse wheel takes
+  // two notches), KEEP px for one that just goes on, at least LOCK ms after the last stop. Half a push is remembered for HOLD ms.
+  const PUSH = 120, KEEP = 600, LOCK = 600, HOLD = 900, SOON = 160, steps = matchMedia('(hover: hover) and (min-width: 901px)').matches; if (steps) root.classList.add('stepping');
+  let glide = null, pushed = 0, lastWheel = -1e9, lastStep = -1e9, lastPush = 0, falling = 0, fresh = true, native = false, pending = 0, moved = 0, busy = false, apart1 = false;
   const top = (i) => secs[i].getBoundingClientRect().top + scrollY, room = (i) => Math.max(0, secs[i].offsetHeight - innerHeight);
   const slide = (y, i) => { if (still) { scrollTo({ top: y, behavior: 'instant' }); return; } glide = { from: scrollY, to: y, i, t0: performance.now(), ms: 340 }; };
   const target = () => { if (glide) return glide.i; const y = innerHeight * (tall() ? 0.55 : 0.5); let i = secs.findIndex((s) => s.getBoundingClientRect().bottom > y); return i < 0 ? n - 1 : i; }, hereAt = () => (glide ? glide.i : target());
@@ -163,9 +165,9 @@
     addEventListener('wheel', (e) => {
       const now = performance.now(), d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1), dir = Math.sign(d), size = Math.abs(d), pause = now - lastWheel; lastWheel = now; moved = now;
       if (!dir || e.ctrlKey || Math.abs(e.deltaX) > size || e.target.closest('textarea:focus') || !can(dir)) { native = true; pending = 0; return; }
-      e.preventDefault(); if (pause > 200 || (falling >= 3 && size > lastPush * 1.3 + 2)) { pushed = 0; fresh = true; } else if (native) { lastStep = now; fresh = false; }
+      e.preventDefault(); const alone = pause > 50 && size >= 4, notches = alone && apart1 && pause < HOLD; apart1 = alone; if (pause > 200 || (falling >= 3 && size > lastPush * 1.3 + 2)) { if (!fresh || pause > HOLD || pushed * dir < 0) pushed = 0; fresh = true; } else if (native) { lastStep = now; fresh = false; }
       native = false; falling = size < lastPush - 0.5 ? falling + 1 : size > lastPush + 0.5 ? 0 : falling; const counts = fresh || size >= lastPush - 0.5; lastPush = size;
-      const locked = now - lastStep < (fresh ? SOON : LOCK); if (locked && !fresh) { pushed = 0; return; } if (counts) pushed += d; if (Math.abs(pushed) < (fresh ? 40 : 300)) return; if (locked) pending = dir; else take(dir, now);
+      const locked = now - lastStep < (fresh ? SOON : LOCK); if (locked && !fresh) { pushed = 0; return; } if (counts) pushed += fresh ? dir * (notches && pushed ? PUSH : Math.min(size, PUSH / 2)) : d; if (Math.abs(pushed) < (fresh ? PUSH : KEEP)) return; if (locked) pending = dir; else take(dir, now);
     }, { passive: false });
     addEventListener('keydown', (e) => { const dir = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key]; moved = performance.now(); if (!dir || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea') || (e.key === ' ' && e.target.closest('button, a'))) return; if (can(dir)) { e.preventDefault(); if (!e.repeat || moved - lastStep > 220) { lastStep = moved; step(dir); } } });
     addEventListener('pointerdown', () => { busy = true; }); ['pointerup', 'pointercancel', 'blur'].forEach((k) => addEventListener(k, () => { busy = false; moved = performance.now(); })); addEventListener('scroll', () => { if (!glide) moved = performance.now(); }, { passive: true });
