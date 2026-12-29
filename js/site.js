@@ -126,7 +126,9 @@
 
   /* ---------- the devices ---------- */
   const D = {}, near = {}, far = {}, load = {}, get = (k) => (load[k] ||= (async () => { if (DEVICE[k]) { const d = await F.device(k); d.obj.visible = false; F.scene.add(d.obj); near[k] = d.sample(N, 0.85); far[k] = d.sample(NF, 0.8); D[k] = d; if (k === 'drone') d.parts.filter((p) => /^prop_(f|r)[lr]$/.test(p.name)).forEach((p, i) => swarm.U.hubs.value[i].set(p.mid.x, p.mid.y, p.mid.z, /fl|rr/.test(p.name) ? 1 : -1)); } else { near[k] = F.form(N, k); far[k] = F.form(NF, k); } })());
-  const VIEW = (i, id) => { const t = tall(), a = F.cam.aspect, w = { x: t ? 0 : isDevice[i] || !i ? .40 : .46, y: t ? .42 : 0, size: t ? .40 : .62, rx: 0, ry: 0, rz: 0, ...(cfg.view ? cfg.view(i, id, t, a, isDevice[i]) : {}) }; w.wait = { x: t ? .3 : .52, y: .62, size: .17, ...(w.wait || {}) }; if (t) w.size = Math.min(w.size, a * .92); return w; };
+  const VIEW = (i, id) => { const t = tall(), a = F.cam.aspect, w = { x: t ? 0 : isDevice[i] || !i ? .40 : .46, y: t ? .42 : 0, size: t ? .40 : .62, rx: 0, ry: 0, rz: 0, ...(cfg.view ? cfg.view(i, id, t, a, isDevice[i]) : {}) }; w.wait = { x: t ? .3 : .52, y: .62, size: .17, ...(w.wait || {}) }; if (t) w.size = Math.min(w.size, a * .92);
+    // the first page: the jet keeps clear of the link above it, however low the window is. From its middle it reaches .40 up and .48 down.
+    if (!i) { const el = $('.offer', secs[0]), H = innerHeight, top = 1 - 2 * (el.offsetTop + el.offsetHeight + Math.max(18, H * .035)) / H; w.size = Math.max(.2, Math.min(w.size, (top + .74) / .88)); w.y = Math.min(w.y, top - .40 * w.size); } return w; };
   let W = [], pos = [], eyes = [], way = []; const plan = () => {
     W = secs.map((_, i) => VIEW(i, stops[i])); let z = 0; pos = W.map((w, i) => { const dist = 1 / (w.size * TAN); if (i > 1) z -= dist + 3.6; return V(i > 1 ? Math.sin(i * 1.7) * 1.3 : 0, i > 1 ? Math.sin(i * 2.1) * 0.6 : 0, z); });
     eyes = W.map((w, i) => { const d = 1 / (w.size * TAN), h = d * TAN; return V(pos[i].x - w.x * h * F.cam.aspect, pos[i].y - w.y * h, pos[i].z + d); });
@@ -196,7 +198,7 @@
   let T = target(), sx = 0, sy = 0, lx = 0, ly = 0, rev = 0, shown = -1, slow = 0, level = 1, frames = 0, lowered = 0, words = 0, hurry = false, haste = 0; const p = V(), l = V(), tmp = V(), M = secs.map(() => new THREE.Matrix4()), apart = secs.map(() => 0);
   const project = (v) => { tmp.copy(v).project(F.cam); return { x: (tmp.x * .5 + .5) * innerWidth, y: (-tmp.y * .5 + .5) * innerHeight, z: tmp.z }; };
   const api = { F, S, secs, stops, D, M, swarm, dust, ahead, root, $, $$, project, go, step, setWide, drag, held, still, tall, n, get W() { return W; }, get pos() { return pos; }, get eyes() { return eyes; }, get apartNow() { return apart; } };
-  addEventListener('resize', () => hush(secs[cur])); document.fonts?.ready.then(() => hush(secs[cur]));
+  addEventListener('resize', () => hush(secs[cur])); document.fonts?.ready.then(() => { plan(); hush(secs[cur]); });
   arrive(Math.round(T)); await cfg.setup?.(api); root.classList.add('ready');
   F.loop((time, dt) => {
     if (++frames > 40 && level > 0.45) { slow = dt > 0.024 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 45) { level *= 0.75; F.sharp(level); F.gentle(level < 0.6); slow = 0; frames = 0; } }
