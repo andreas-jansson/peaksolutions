@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ten designs: AI and iteration</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ideas.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<nav class="nums" aria-label="Designs"></nav>
+
+<section id="i1" data-name="Gearbox" class="side">
+  <div class="words"><h2>Speed in. Precision out.</h2><p class="lede">AI turns fast. Review, tests and hardware gear it down into steps that hold. Every full turn is a working release, and the next one starts from there.</p></div>
+  <div class="fill"><canvas class="gears" role="img" aria-label="A planetary gearbox: a small, coloured AI gear in the middle drives three gears, review, tests and hardware, which carry the release round."></canvas>
+    <b class="on3" data-at="ai">AI</b><b class="on3" data-at="p0">Review</b><b class="on3" data-at="p1">Tests</b><b class="on3" data-at="p2">Hardware</b></div>
+</section>
+
+<section id="i2" data-name="Ascent" class="over">
+  <canvas class="peak" role="img" aria-label="A mountain in contour lines. Coloured trial routes lead up from each camp, and one of them becomes the black route to the next."></canvas>
+  <div class="mid"><h2>Up in stages. Secured at each one.</h2><p class="lede">AI scouts the routes ahead. An engineer picks one, secures it and climbs on from there.</p></div>
+</section>
+
+<section id="i3" data-name="The sentence" class="type">
+  <p class="say" aria-live="off"></p>
+  <div class="learn"><div><b class="round"></b><p class="found"></p></div><ol class="steps" data-for="say"></ol></div>
+  <div class="foot"><h2 class="small">Every iteration asks a sharper question.</h2><p class="lede">AI makes it quick to build, try and find out. What each round shows goes into the next one. <span class="eg">Illustrative example.</span></p></div>
+</section>
+
+<section id="i4" data-name="Radar" class="side flip">
+  <div class="fill"><canvas class="radar" role="img" aria-label="A radar scope. With every sweep the coloured noise thins out, and what is real stands out in white."></canvas></div>
+  <div class="words"><h2>Every sweep, a clearer picture.</h2><p class="lede">AI covers a lot of ground in every pass. What is noise falls away. What is real comes back each time, and that is what gets built.</p><p class="count"><span>Iteration</span><b class="sweep">1</b></p></div>
+</section>
+
+<section id="i5" data-name="Short loops">
+  <div class="mid"><h2>Short loops settle. Long ones swing.</h2><p class="lede">The sooner a result comes back, the sooner the work is on target. AI shortens the loop, and an engineer steers it.</p></div>
+  <canvas class="settle" role="img" aria-label="A curve that finds its target. Often checked, it settles at once; seldom checked, it swings from side to side."></canvas>
+  <div class="ctrl"><label for="gap">Time between checks</label><input id="gap" type="range" min="0" max="100" value="10"><p><b class="off"></b> of the time off target</p></div>
+</section>
+
+<section id="i6" data-name="Many drafts" class="over">
+  <canvas class="tree" role="img" aria-label="A line that keeps branching into five coloured drafts. Four end, one turns black and carries on."></canvas>
+  <div class="mid"><h2>Many drafts. One goes forward.</h2><p class="lede">AI makes alternatives cheap. At every step they are compared, tested and cut down to the one worth building on.</p></div>
+</section>
+
+<section id="i7" data-name="Working from the start" class="over drone">
+  <canvas class="build" role="img" aria-label="The drone from the lab, built up in five iterations."></canvas>
+  <div class="mid"><h2>Something that works, every time.</h2><p class="lede">No waiting for the big reveal. Each iteration ends with something you can run, try and have an opinion on.</p></div>
+  <ol class="steps wide" data-for="build"></ol>
+</section>
+
+<section id="i8" data-name="Inside an iteration">
+  <div class="mid"><h2 class="small">One iteration, from the inside.</h2><p class="lede">What the board shows becomes the next goal. <span class="eg">Illustrative example.</span></p></div>
+  <div class="bench"><svg aria-hidden="true"><path/><rect width="9" height="9"/></svg>
+    <article data-k="0"><h3>Goal</h3><p class="goal"></p></article>
+    <article data-k="1"><h3>AI draft</h3><pre class="draft"></pre></article>
+    <article data-k="3"><h3>On the board</h3><svg class="trace" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path/></svg><p class="shown"></p></article>
+    <article data-k="2"><h3>Review and tests</h3><ul class="checks"></ul></article>
+    <p class="nr" aria-hidden="true"></p>
+  </div>
+</section>
+
+<section id="i9" data-name="Ribbon" class="side">
+  <div class="words"><h2>Round again. Further each time.</h2><p class="lede">AI drafts, an engineer verifies, and the result shapes the next turn. The line never breaks.</p><ul class="key"><li><i class="c"></i>Drafted with AI</li><li><i></i>Verified by an engineer</li></ul></div>
+  <div class="fill"><canvas class="ribbon" role="img" aria-label="A ribbon that winds upwards: coloured where AI drafts, black where an engineer verifies."></canvas></div>
+</section>
+
+<section id="i10" data-name="Change of plan" class="plan">
+  <div class="left"><h2>Plans change. Little is lost.</h2><p class="lede">With a check every few days, a new direction only touches the work since the last one. Move across the project to place the change.</p></div>
+  <canvas class="days" role="img" aria-label="Two rows of days. A change half way touches everything since the last check: many days in a long plan, a few with short iterations."></canvas>
+  <p class="eg">Illustration: a project of 120 working days, checked once at the end or every five days.</p>
+</section>
+
+<script src="../js/models/drone.js"></script>
+<script src="ideas.js"></script>
+</body>
+</html>
