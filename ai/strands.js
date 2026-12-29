@@ -1,6 +1,6 @@
 // Strands and circuits: drafts are soft strands between chips; what is approved becomes a straight black track.
 (() => {
-  const { $, still, PI, TAU, cl, ease, mix, step, INK, SOFT, mixc, rgb, tone, rnd, font, stage, poly, sides, say, part } = window.KIT, GREY = [211, 214, 223], WHITE = [255, 255, 255];
+  const { line, last, sq, pulses, packageOf, bundle, spread, $, still, PI, TAU, cl, ease, mix, step, INK, SOFT, mixc, rgb, tone, rnd, font, stage, poly, sides, say, part } = window.KIT, GREY = [211, 214, 223], WHITE = [255, 255, 255];
   // strand i of M between a and b, seen from the side of a spindle; pa and pb move its ends along the pins
   const fan = (a, b, i, M, R, seed, { n = 1, turn = 0, pa = 0, pb = 0, N = 34, tw = 1.5 } = {}) => {
     const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, an = i / M * TAU + rnd(seed) * 6 + turn, r = .32 + .68 * Math.sqrt(rnd(i, seed + 3)), P = [];
@@ -11,8 +11,6 @@
   const track = (a, b, down) => { const dx = b[0] - a[0], dy = b[1] - a[1], X = Math.abs(dx), Y = Math.abs(dy), qx = Math.sign(dx), qy = Math.sign(dy); if (down ? X < Y : X >= Y) { if (down) { const f = (Y - X) / 2; return [a, [a[0], a[1] + qy * f], [b[0], b[1] - qy * f], b]; } const f = (X - Y) / 2; return [a, [a[0] + qx * f, a[1]], [b[0] - qx * f, b[1]], b]; } if (down) { const f = (X - Y) / 2; return [a, [a[0] + qx * Y / 2, a[1] + qy * Y / 2], [b[0] - qx * Y / 2, b[1] - qy * Y / 2], b]; } return [a, [a[0] + dx / 2, a[1] + qy * X / 2], [a[0] + dx / 2, b[1] - qy * X / 2], b]; };
   const even = (P, K = 40) => { const D = [0]; for (let i = 1; i < P.length; i++) D.push(D[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const L = D[D.length - 1], O = []; for (let k = 0, i = 1; k <= K; k++) { const d = k / K * L; while (i < P.length - 1 && D[i] < d) i++; const s = (d - D[i - 1]) / ((D[i] - D[i - 1]) || 1); O.push([mix(P[i - 1][0], P[i][0], s), mix(P[i - 1][1], P[i][1], s)]); } return O; };
   const morph = (A, B, k) => { if (k <= 0) return A; if (k >= 1) return B; const a = even(A), b = even(B); return a.map((p, i) => [mix(p[0], b[i][0], k), mix(p[1], b[i][1], k)]); };
-  const line = (g, P, c, a, w) => { poly(g, P); g.lineWidth = w; g.strokeStyle = rgb(c, a); g.stroke(); }, last = (P) => P[P.length - 1], sq = (g, p, r, c, a = 1) => { g.fillStyle = rgb(c, a); g.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); };
-  const pulses = (g, P, t, n, r, c = WHITE, a = 1) => { for (let i = 0; i < n; i++) sq(g, last(part(P, (t + i / n) % 1)), r, c, a); };
   // a chip; `on` from 0, only drawn, to 1, approved
   const chip = (g, x, y, S, on, name = '', { a = 1, pins = 7, H = S, size } = {}) => {
     const s = S / 2, u = H / 2, l = Math.max(3, S * .06), leg = Math.max(1.6, S * .028), c = rgb(mixc(GREY, INK, on), a); g.fillStyle = c; for (let j = 0; j < pins; j++) { const o = (j - (pins - 1) / 2) / (pins - 1) * .74; for (const q of [-1, 1]) { g.fillRect(x + q * (s + l / 2) - l / 2, y + o * H - leg / 2, l, leg); g.fillRect(x + o * S - leg / 2, y + q * (u + l / 2) - l / 2, leg, l); } }
@@ -31,42 +29,12 @@
       sides(g, w, h * .38, h * .6, small ? 16 : 70);
     }, 1.35); }
 
-  // the logo, `w` wide, with its middle at x, y (geometry from the logo specification)
-  const MARK = [[[100.8, 0], [139.2, 0], [162.24, 48], [128.96, 48], [120, 29.33], [111.04, 48], [77.76, 48]], [[71.52, 61], [104.8, 61], [33.28, 210], [0, 210]], [[135.2, 61], [168.48, 61], [240, 210], [206.72, 210]]];
-  const mark = (g, x, y, w, c) => { const k = w / 240; g.fillStyle = c; for (const P of MARK) { poly(g, P.map(([u, v]) => [x + (u - 120) * k, y + (v - 105) * k])); g.closePath(); g.fill(); } };
-  // A processor in its package, seen from above. Until it is mounted (`on` = 0) only its footprint shows: the outline, the
-  // pads and the ball grid. `pads` contacts sit on each side, `pitch` apart, so that every track ends on one. `shine` runs
-  // from 0 to 1 while light passes over the lid.
-  const box = (g, x, y, s, r) => { g.beginPath(); g.roundRect(x - s / 2, y - s / 2, s, s, r); };
-  const packageOf = (g, x, y, S, on, name, { a = 1, pads = 25, pitch = S * .03, shine = 0 } = {}) => {
-    const pad = (c, len, wide, out) => { g.fillStyle = c; for (let j = 0; j < pads; j++) { const o = (j - (pads - 1) / 2) * pitch; for (const q of [-1, 1]) { g.fillRect(x + q * (S / 2 + out) - len / 2, y + o - wide / 2, len, wide); g.fillRect(x + o - wide / 2, y + q * (S / 2 + out) - len / 2, wide, len); } } }, wide = Math.min(pitch * .55, 2.4), fs = cl(S * .112, 10.5, 18), r = S * .075;
-    if (on < 1) { const q = a * (1 - on); g.lineWidth = 1; box(g, x, y, S, r); g.fillStyle = `rgba(255,255,255,${q})`; g.fill(); g.strokeStyle = rgb([204, 208, 219], q); g.stroke(); pad(rgb([196, 200, 212], q), S * .05, wide, 0); const n = 9, st = S * .72 / (n - 1); g.fillStyle = rgb([221, 224, 232], q); for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) { if (Math.abs(k - 4) < 2 && Math.abs(i - 4) < 4) continue; g.beginPath(); g.arc(x + (i - 4) * st, y + (k - 4) * st, S * .0135, 0, TAU); g.fill(); } font(g, fs, 500); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = rgb([139, 144, 160], q); g.fillText(name, x, y + 1); }
-    if (on <= 0) return;
-    // it comes down onto its footprint: a little larger and further from its shadow at first
-    const k = 1 + (1 - on) * .14, up = 1 - on; g.save(); g.globalAlpha = a * cl(on * 1.7); g.translate(x, y - up * S * .10); g.scale(k, k); g.translate(-x, -y);
-    g.save(); g.shadowColor = `rgba(18,22,48,${.34 - up * .16})`; g.shadowBlur = S * (.17 + up * .28); g.shadowOffsetY = S * (.075 + up * .28); box(g, x, y, S, r); g.fillStyle = '#17181f'; g.fill(); g.restore();
-    pad('#b9bdca', S * .034, wide, S * .012); let q = g.createLinearGradient(x, y - S / 2, x, y + S / 2); q.addColorStop(0, '#30323d'); q.addColorStop(1, '#17181f'); box(g, x, y, S, r); g.fillStyle = q; g.fill(); pad('rgba(214,218,230,.55)', S * .022, wide * .8, -S * .018);
-    // small parts on the rim, then the lid: a dark, softly lit metal plate with a bevelled edge
-    g.fillStyle = 'rgba(196,201,216,.42)'; for (const [u, v] of [[-.30, -1], [-.245, -1], [-.19, -1], [.19, 1], [.245, 1], [.30, 1]]) { g.fillRect(x + u * S - S * .014, y + v * S * .438 - S * .008, S * .028, S * .016); g.fillRect(x + v * S * .438 - S * .008, y - u * S - S * .014, S * .016, S * .028); }
-    const L = S * .80, lr = S * .055; g.save(); g.shadowColor = 'rgba(0,0,0,.75)'; g.shadowBlur = S * .035; g.shadowOffsetY = S * .014; box(g, x, y, L, lr); g.fillStyle = '#0e0f15'; g.fill(); g.restore();
-    q = g.createLinearGradient(x - L * .42, y - L / 2, x + L * .42, y + L / 2); q.addColorStop(0, '#474a58'); q.addColorStop(.38, '#262833'); q.addColorStop(1, '#0d0e14'); box(g, x, y, L, lr); g.fillStyle = q; g.fill();
-    g.save(); box(g, x, y, L, lr); g.clip(); q = g.createRadialGradient(x - L * .30, y - L * .52, 0, x - L * .30, y - L * .52, L * .95); q.addColorStop(0, 'rgba(255,255,255,.17)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(x - L / 2, y - L / 2, L, L);
-    if (shine > 0 && shine < 1) { const c = mix(-1.1, 1.1, shine) * L; q = g.createLinearGradient(x + c - L * .22, y - L * .10, x + c + L * .22, y + L * .10); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(.5, 'rgba(255,255,255,.26)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(x - L / 2, y - L / 2, L, L); } g.restore();
-    q = g.createLinearGradient(x, y - L / 2, x, y + L / 2); q.addColorStop(0, 'rgba(255,255,255,.42)'); q.addColorStop(.25, 'rgba(255,255,255,.12)'); q.addColorStop(1, 'rgba(255,255,255,.05)'); box(g, x, y, L - 1, lr); g.lineWidth = 1; g.strokeStyle = q; g.stroke(); box(g, x, y, L - S * .055, lr * .6); g.lineWidth = .7; g.strokeStyle = 'rgba(255,255,255,.075)'; g.stroke();
-    // what is etched into it
-    g.fillStyle = 'rgba(255,255,255,.42)'; poly(g, [[x - L * .42, y + L * .42], [x - L * .42, y + L * .355], [x - L * .355, y + L * .42]]); g.closePath(); g.fill(); mark(g, x, y - S * .075, S * .27, 'rgba(255,255,255,.93)'); font(g, fs, 500); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(255,255,255,.82)'; g.fillText(name, x, y + S * .185); g.restore();
-  };
-
   // 2: the same bundle in circuit-board geometry: everything at 45 degrees; upright, and one chip shorter, on a phone
-  { const EACH = 3.4, N = 25, HALF = 12;
+  { const EACH = 3.4;
     stage($('.fanout'), (g, w, h, t) => {
-      const up = w < 700, NAME = up ? ['Idea', 'Iteration 1', 'Release'] : ['Idea', 'Iteration 1', 'Iteration 2', 'Release'], K = NAME.length - 1, a0 = up ? 258 : w * .05, a1 = up ? h - 88 : w * .95, S = up ? Math.min(104, (a1 - a0) * .21) : Math.min(158, w * .104, h * .20), G = (a1 - a0 - S * (K + 1)) / K, mid = up ? w / 2 : h * .625, END = EACH * K, T = t % (END + 4), over = 1 - step(END + 3.3, END + 3.95, T), p0 = S * .76 / (N - 1), p1 = Math.min(up ? w * .43 / HALF : h * .245 / HALF, G * .39 / HALF + p0), at = (u, v) => up ? [mid + v, u] : [u, mid + v], C = (k) => a0 + S / 2 + k * (S + G), thin = up ? 1.2 : 1.7;
-      g.lineCap = 'butt'; g.lineJoin = 'miter';
-      for (let k = 0; k < K; k++) { const f = (T - k * EACH) / EACH; if (f <= 0) continue; const u0 = C(k) + S / 2 + S * .02, u1 = C(k + 1) - S / 2 - S * .02, is = [4, -7, 2][k], gone = step(.56, .76, f);
-        const lane = (j) => { const q = Math.abs(j), lead = 5 + (HALF - q) * p0 * .7, d = q * (p1 - p0), P = [at(u0, j * p0), at(u0 + lead, j * p0), at(u0 + lead + d, j * p1)], e0 = u0 + lead + d, e1 = u1 - lead - d; if ((j + 30) % 4 === k && e1 - e0 > p1 * 7) { const m = Math.floor(Math.min(6, (e1 - e0) / p1 / 1.6)), st = p1 * .72, s0 = (e0 + e1) / 2 - m * st / 2, am = p1 * .30; P.push(at(s0, j * p1)); for (let i = 0; i < m; i++) { const v = j * p1 + (i % 2 ? -am : am); P.push(at(s0 + i * st, v), at(s0 + (i + 1) * st, v)); } P.push(at(s0 + m * st, j * p1)); } P.push(at(e1, j * p1), at(u1 - lead, j * p0), at(u1, j * p0)); return P; };
-        for (let j = -HALF; j <= HALF; j++) { if (j === is) continue; const P = lane(j), stop = .30 + rnd(j + 40, k) * .52, n = Math.min(stop, ease(cl((f - rnd(j, k + 5) * .08) / .44))), Z = part(P, n), c = tone((j + HALF) / (N - 1)), al = (1 - .66 * gone) * over; line(g, Z, c, al, thin); const e = last(Z); if (n >= stop) { g.fillStyle = '#fff'; g.beginPath(); g.arc(e[0], e[1], up ? 2.4 : 3.5, 0, TAU); g.fill(); g.lineWidth = thin; g.strokeStyle = rgb(c, al); g.stroke(); } else sq(g, e, 2.2, c); }
-        const P = lane(is), n = ease(cl(f / .50)), dk = step(.56, .80, f); line(g, part(P, n), tone((is + HALF) / (N - 1)), over, thin + .2); if (dk > 0) line(g, part(P, dk), INK, over, up ? 2.8 : 4); if (f > .95) pulses(g, P, T * .4, 3, up ? .8 : 1.2, WHITE, over); }
-      for (let k = 0; k <= K; k++) { const [x, y] = at(C(k), 0), on = k ? step(k * EACH - .80, k * EACH - .10, T) * over : 1; packageOf(g, x, y, S, on, NAME[k], { pads: N, pitch: p0, shine: cl((T - k * EACH - (k ? 0 : .3)) / 1.3) }); }
+      const up = w < 700, NAME = up ? ['Idea', 'Iteration 1', 'Release'] : ['Idea', 'Iteration 1', 'Iteration 2', 'Release'], K = NAME.length - 1, a0 = up ? 258 : w * .05, a1 = up ? h - 88 : w * .95, S = up ? Math.min(104, (a1 - a0) * .21) : Math.min(158, w * .104, h * .20), G = (a1 - a0 - S * (K + 1)) / K, mid = up ? w / 2 : h * .625, END = EACH * K, T = t % (END + 4), over = 1 - step(END + 3.3, END + 3.95, T), at = (u, v) => up ? [mid + v, u] : [u, mid + v], C = (k) => a0 + S / 2 + k * (S + G), { pitch, lay } = spread(S, G, up ? w * .43 : h * .245);
+      for (let k = 0; k < K; k++) bundle(g, { at, u0: C(k) + S * .52, u1: C(k + 1) - S * .52, f: (T - k * EACH) / EACH, T, is: [4, -7, 2][k], seed: k, over, thin: up ? 1.2 : 1.7, fat: up ? 2.8 : 4, lay, small: up });
+      for (let k = 0; k <= K; k++) { const [x, y] = at(C(k), 0), on = k ? step(k * EACH - .80, k * EACH - .10, T) * over : 1; packageOf(g, x, y, S, on, NAME[k], { pitch, shine: cl((T - k * EACH - (k ? 0 : .3)) / 1.3) }); }
     }, 3.4 * 3 + 2); }
 
   // a view of the board from above and in front: x to the right, y up, z towards the eye
