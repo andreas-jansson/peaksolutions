@@ -1,9 +1,9 @@
 """The site's FPV drone: a low, faceted racing quad round a home-made ESP32 flight controller.
 
-A tub and an upper shell with sharp chines, a dark canopy that ends in a visor over
-the camera, two pointed side plates that guard the lens, arms that rise from the body and
-drop to the motors, a blade under each motor to stand on, slim props with swept-back
-tips, and two canted tail fins. The battery is inside, behind the stack. The boards are those of
+A tub and an upper shell with sharp chines, a dark canopy that stops short of the camera,
+two side plates that guard the lens, flat arms with the motor leads tied along the top,
+a short foot under each motor, three-bladed racing props held by lock nuts, and two
+receiver antennas in a mount at the tail. The battery is inside, behind the stack. The boards are those of
 drone.py (the older pages keep that one, whose parts their scripts know by name), made
 a little smaller and set in this body. Everything is schematic.
 
@@ -21,7 +21,7 @@ def build():
 
     # ---------------------------------------------------------------- build order
     ORDER = ("frame_bottom", "esc", "fc", "stack_bolts", "stack_nuts", "vtx", "rx", "battery", "camera", "arm_fl", "arm_fr", "arm_rl", "arm_rr",
-             "motor_fl", "motor_fr", "motor_rl", "motor_rr", "cam_plates", "body", "fins", "canopy", "body_screws",
+             "motor_fl", "motor_fr", "motor_rl", "motor_rr", "cam_plates", "body", "antennas", "canopy", "body_screws",
              "prop_fl", "prop_fr", "prop_rl", "prop_rr", "prop_nuts")
     T_FIRST, FLIGHT = 0.12, 0.12                  # when the tub is seated; how long a part is on its way
 
@@ -95,15 +95,6 @@ def build():
     def hexhead(bm, p, d, r, tall):
         sweep(bm, [Vector(p), Vector(p) + Vector(d) * tall], r, 6)
 
-    def band(bm, o, a, b, n, ha, hb, wide, t):
-        """A tie round a rectangular section: middle o, half sizes ha along a and hb along b, `wide` along n, t thick."""
-        rings = []
-        for sa, sb in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
-            ci = o + a * (sa * ha) + b * (sb * hb)
-            co = o + a * (sa * (ha + t)) + b * (sb * (hb + t))
-            rings.append([co - n * wide / 2, co + n * wide / 2, ci + n * wide / 2, ci - n * wide / 2])
-        skin(bm, rings, loop=True)
-
     def ribbon(bm, pts, across, wide, t):
         """A flat cable along a path: `wide` along the unit vector `across`, t thick."""
         pts = [Vector(p) for p in pts]
@@ -137,10 +128,10 @@ def build():
     # top edge T, shoulder S, chine C (the widest), keel edge K. Each corner is a smooth curve along x.
     XS = (-1.00, -0.84, -0.56, -0.25, 0.06, 0.30, 0.55, 0.76, 0.92)
     CURVES = {  #      tail                                                    nose
-        "tw": (0.022, 0.030, 0.044, 0.056, 0.060, 0.052, 0.036, 0.022, 0.008), "tz": (0.176, 0.202, 0.238, 0.256, 0.246, 0.208, 0.148, 0.094, 0.052),
-        "sw": (0.066, 0.086, 0.122, 0.150, 0.158, 0.140, 0.102, 0.070, 0.034), "sz": (0.150, 0.166, 0.188, 0.200, 0.192, 0.163, 0.114, 0.070, 0.040),
-        "cw": (0.086, 0.116, 0.174, 0.226, 0.246, 0.220, 0.160, 0.112, 0.058), "cz": (0.116, 0.104, 0.084, 0.068, 0.056, 0.045, 0.032, 0.022, 0.014),
-        "kw": (0.048, 0.066, 0.100, 0.128, 0.134, 0.118, 0.082, 0.054, 0.022), "kz": (0.076, 0.040, -0.014, -0.046, -0.056, -0.052, -0.042, -0.030, -0.010)}
+        "tw": (0.050, 0.052, 0.044, 0.056, 0.060, 0.052, 0.036, 0.022, 0.008), "tz": (0.186, 0.206, 0.238, 0.256, 0.246, 0.208, 0.148, 0.094, 0.052),
+        "sw": (0.104, 0.112, 0.122, 0.150, 0.158, 0.140, 0.102, 0.070, 0.034), "sz": (0.150, 0.166, 0.188, 0.200, 0.192, 0.163, 0.114, 0.070, 0.040),
+        "cw": (0.140, 0.156, 0.174, 0.226, 0.246, 0.220, 0.160, 0.112, 0.058), "cz": (0.116, 0.104, 0.084, 0.068, 0.056, 0.045, 0.032, 0.022, 0.014),
+        "kw": (0.078, 0.088, 0.100, 0.128, 0.134, 0.118, 0.082, 0.054, 0.022), "kz": (0.076, 0.040, -0.014, -0.046, -0.056, -0.052, -0.042, -0.030, -0.010)}
     F = {k: pchip(XS, v) for k, v in CURVES.items()}
 
     def corners(x):
@@ -167,7 +158,7 @@ def build():
         dark(owner, [S(x, u, sy, 0.0012) for x, u in pts])
         on(owner, "seam", pts, sy, 0.0024, closed=True)
 
-    WALL, FRONT, REAR = 0.012, 0.74, -0.98       # thickness of the shells; where they begin and end
+    WALL, FRONT, REAR = 0.012, 0.70, -0.93       # thickness of the shells; where they begin and end
     ALONG = stations(REAR, FRONT, 0.07)
 
     # ================================================================ tub: everything is built in it
@@ -366,7 +357,7 @@ def build():
     box(d, (0.018, 0.05, 0.03), C(-0.086, 0.05), TILTED)                         # socket, and the cable to the flight controller's header
     for sy in (1, -1):                                                           # pivot screws
         hexhead(d, (CAM_X, sy * 0.095, CAM_Z), (0, sy, 0), 0.022, 0.03)
-    settle("camera", 0.52, (CAM_X, 0, CAM_Z), (0.690, 0, 0.028))
+    settle("camera", 0.62, (CAM_X, 0, CAM_Z), (0.722, 0, 0.030))
 
     def vtx(bm):
         box(bm, (0.18, 0.22, 0.014), (VX, 0, VZ + 0.007))                        # board
@@ -389,7 +380,7 @@ def build():
     add("rx", rx, (-0.84, 0, 0.22))
     d = det("rx")
     box(d, (0.022, 0.05, 0.016), (RX_X + 0.04, 0, 0.03))
-    for sy in (1, -1):                                                           # two leads, up to the antennas in the fins
+    for sy in (1, -1):                                                           # two leads, up to the antennas at the tail
         sweep(d, fillet([(RX_X - 0.02, sy * 0.055, 0.024), (RX_X - 0.01, sy * 0.07, 0.07), (RX_X + 0.08, sy * 0.075, 0.13)], 0.03, 2), 0.006, 6)
     flat("rx", "panel", rect(RX_X - 0.012, 0, 0.038, 0.085), 0.04 + LIFT)
     settle("rx", 0.78, (RX_X, 0, 0), (-0.775, 0, 0.045))
@@ -415,18 +406,18 @@ def build():
     for y in (0.018, -0.018):
         sweep(d, fillet([(BX1 - 0.01, y, 0.10), (BX1 + 0.03, y, 0.085), (BX1 + 0.045, y, 0.05)], 0.02, 2), 0.010, 6)
 
-    # ================================================================ arms, and the blade each motor stands on
-    ARM_T = 0.046
+    # ================================================================ arms: flat, with the motor leads along the top, and a foot under each motor
+    ARM_T = 0.044
     for tag, (mx, my) in MOTOR.items():
         name, sx, sy = f"arm_{tag}", math.copysign(1, mx), math.copysign(1, my)
         end = Vector((mx, my, -ARM_T / 2))
-        root = Vector((0.13 if sx > 0 else -0.13, sy * 0.10, 0.030))
-        out = Vector((0.235 if sx > 0 else -0.25, sy * 0.245, 0.044))            # where it leaves the body
-        knee = out.lerp(end, 0.42) + Vector((0, 0, 0.064))
-        way = (end - knee); way.z = 0; way.normalize()
-        tip = end + way * 0.205
-        path = [(root, 0.200, 0.056), (out, 0.210, 0.058), (out.lerp(knee, 0.55) + Vector((0, 0, 0.014)), 0.164, 0.054), (knee, 0.132, 0.050),
-                (knee.lerp(end, 0.55) + Vector((0, 0, 0.006)), 0.104, 0.046), (end - way * 0.10, 0.092, ARM_T), (end + way * 0.10, 0.092, ARM_T), (tip, 0.006, 0.012)]
+        root = Vector((0.13 if sx > 0 else -0.13, sy * 0.10, 0.022))
+        out = Vector((0.235 if sx > 0 else -0.25, sy * 0.245, 0.022))            # where it leaves the body
+        way = (end - out); way.z = 0; way.normalize()
+        across = Vector((-way.y, way.x, 0))
+        at = lambda f, z=0.0, out=out, end=end: out.lerp(end, f) + Vector((0, 0, z))
+        path = [(root, 0.190, 0.050), (out, 0.186, 0.050), (at(0.20, 0.004), 0.142, 0.048), (at(0.45, 0.004), 0.118, 0.046),
+                (end - way * 0.16, 0.112, ARM_T), (end + way * 0.05, 0.124, ARM_T)]
 
         def arm(bm, path=path, end=end, way=way):
             rings = []
@@ -434,22 +425,24 @@ def build():
                 tan = path[min(i + 1, len(path) - 1)][0] - path[max(i - 1, 0)][0]
                 tan.z = 0
                 side = Vector((-tan.y, tan.x, 0)).normalized()
-                rings.append([p + side * (w * a) + Vector((0, 0, t * b)) for a, b in ((0.5, 0), (0.24, 0.5), (-0.24, 0.5), (-0.5, 0), (-0.24, -0.5), (0.24, -0.5))])
+                rings.append([p + side * (w * a) + Vector((0, 0, t * b)) for a, b in ((0.5, 0), (0.41, 0.5), (-0.41, 0.5), (-0.5, 0), (-0.41, -0.5), (0.41, -0.5))])
             skin(bm, rings)
             cyl(bm, 0.118, ARM_T, end, "Z", 14)                                  # the pad under the motor
-            keel = [(-0.125, -ARM_T / 2 + 0.004), (0.090, -ARM_T / 2 + 0.004), (0.165, -0.205), (0.128, -0.222)]   # the blade it stands on, swept outwards
-            a = Vector((-way.y, way.x, 0)) * 0.010
-            skin(bm, [[end + way * r + Vector((0, 0, z)) - a * f for r, z in keel] for f in (1,)] + [[end + way * r + Vector((0, 0, z)) + a for r, z in keel]])
+            skin(bm, [circle((end.x, end.y, z), r, "Z", 12) for z, r in ((-ARM_T + 0.004, 0.050), (-ARM_T - 0.018, 0.040), (-0.128, 0.028))])      # the foot…
         add(name, arm, (sx * 0.42, sy * 0.42, -0.06))
+        skin(drk(name), [circle((end.x, end.y, z), r, "Z", 12) for z, r in ((-0.127, 0.031), (-0.146, 0.031), (-0.152, 0.024))])                 # …and its rubber
         d = det(name)
-        for i, (r0, r1) in enumerate(((1, 2), (3, 4))):                          # long dark insets along the top of the arm
-            (p0, w0, t0), (p1, w1, t1) = path[r0], path[r1]
-            tan = p1 - p0; tan.z = 0
-            side = Vector((-tan.y, tan.x, 0)).normalized()
-            q0, q1 = p0.lerp(p1, 0.22 if i == 0 else 0.10), p0.lerp(p1, 0.94)
-            pts = [q0 + side * w0 * 0.13, q1 + side * w1 * 0.12, q1 - side * w1 * 0.12, q0 - side * w0 * 0.13]
-            dark(name, [p + Vector((0, 0, (t0 + t1) / 4 + 0.0016)) for p in pts])
-            line(name, "seam", [p + Vector((0, 0, (t0 + t1) / 4 + 0.0030)) for p in pts], closed=True)
+        top = lambda f, y, up=0.0, at=at, across=across: at(f, 0.0255 + up) + across * y
+        for y in (-0.022, 0.0, 0.022):                                           # three leads to the motor, tied down twice
+            sweep(drk(name), [top(-0.10, y * 1.2, 0.006), top(0.20, y, 0.010), top(0.45, y, 0.008), top(0.72, y, 0.006), end - way * 0.098 + across * y + Vector((0, 0, ARM_T / 2 + 0.006))], 0.0085, 6)
+        for f, w in ((0.30, 0.132), (0.62, 0.115)):
+            tie = lambda e, o, f=f, w=w: [at(f) + across * y + UP * z + way * o for y, z in ((w * 0.50 + e, 0.002), (w * 0.42 + e, 0.025 + e), (0.034 + e, 0.045 + e), (-0.034 - e, 0.045 + e), (-w * 0.42 - e, 0.025 + e), (-w * 0.50 - e, 0.002), (-w * 0.42 - e, -0.024 - e), (w * 0.42 + e, -0.024 - e))]
+            skin(drk(name), [[r[i] for r in (tie(0.004, -0.012), tie(0.004, 0.012), tie(-0.001, 0.012), tie(-0.001, -0.012))] for i in range(8)], loop=True)
+        for s_ in (1, -1):                                                       # the edge of the plate
+            line(name, "panel", [top(f, s_ * w * 0.36, 0.0005) for f, w in ((0.10, 0.160), (0.26, 0.135), (0.45, 0.118), (0.70, 0.113))])
+        for f in (0.05, 0.14):                                                   # screws into the tub
+            for s_ in (1, -1):
+                hexhead(d, top(f, s_ * 0.055, -0.004), UP, 0.013, 0.010)
         for k in range(4):                                                       # motor bolts, from below
             a = math.atan2(way.y, way.x) + D(45 + 90 * k)
             hexhead(d, end + Vector((0.075 * math.cos(a), 0.075 * math.sin(a), -ARM_T / 2)), DOWN, 0.014, 0.010)
@@ -473,8 +466,8 @@ def build():
         cyl(drk(name), 0.105, 0.078, c + Vector((0, 0, 0.052)), "Z", 16)         # stator, dark inside the bell
         ring(name, "panel", c + Vector((0, 0, 0.034)), BELL_R + 0.001, n=24)
 
-    # ================================================================ camera plates: two pointed blades either side of the lens
-    JAW = [(0.50, -0.022), (0.70, -0.040), (0.86, -0.036), (1.035, 0.004), (0.90, 0.030), (0.80, 0.034), (0.755, 0.074), (0.66, 0.098), (0.50, 0.090)]
+    # ================================================================ camera plates: one either side of the lens
+    JAW = [(0.50, -0.022), (0.70, -0.040), (0.845, -0.040), (0.905, -0.014), (0.905, 0.026), (0.868, 0.062), (0.77, 0.090), (0.66, 0.100), (0.50, 0.090)]
     jy = lambda x: 0.100 - 0.030 * clamp((x - 0.60) / 0.44) - (0.0 if x > 0.6 else 0.0)
 
     def cam_plates(bm):
@@ -484,7 +477,7 @@ def build():
     for sy in (1, -1):
         rim = inset(JAW, 0.011)
         line("cam_plates", "panel", [(x, sy * (jy(x) + 0.009 + LIFT), z) for x, z in rim], closed=True)
-        win = [(0.775, -0.022), (0.86, -0.020), (0.955, 0.001), (0.895, 0.014), (0.785, 0.016)]
+        win = [(0.800, -0.024), (0.842, -0.024), (0.884, -0.006), (0.884, 0.020), (0.856, 0.044), (0.800, 0.058)]
         for t in (1, -1):
             dark("cam_plates", [(x, sy * (jy(x) + t * 0.0102), z) for x, z in win])
             line("cam_plates", "seam", [(x, sy * (jy(x) + t * 0.0114), z) for x, z in win], closed=True)
@@ -502,34 +495,33 @@ def build():
         skin(bm, rings)
         for sy in (1, -1):                                                       # a scoop on each flank, drawn in to nothing at the back
             rings = []
-            for x, o0, o1 in ((0.335, 0.044, 0.030), (0.30, 0.048, 0.034), (0.12, 0.040, 0.026), (-0.06, 0.018, 0.012), (-0.18, 0.001, 0.001)):
+            for x, o0, o1 in ((0.335, 0.028, 0.018), (0.30, 0.031, 0.021), (0.12, 0.026, 0.017), (-0.06, 0.012, 0.008), (-0.18, 0.001, 0.001)):
                 rings.append([S(x, 2.14, sy, -0.006), S(x, 2.22, sy, o1), S(x, 2.74, sy, o0), S(x, 2.90, sy, -0.006)])
             skin(bm, rings)
     add("body", shell, (0, 0, 1.12))
     for sy in (1, -1):
-        mouth = [S(0.3365, 2.20, sy, 0.001), S(0.3365, 2.26, sy, 0.025), S(0.3365, 2.70, sy, 0.037), S(0.3365, 2.82, sy, 0.001)]
+        mouth = [S(0.3365, 2.20, sy, 0.001), S(0.3365, 2.26, sy, 0.014), S(0.3365, 2.70, sy, 0.022), S(0.3365, 2.82, sy, 0.001)]
         dark("body", mouth)
         line("body", "seam", [p + Vector((0.0012, 0, 0)) for p in mouth], closed=True)
-        for k in range(4):                                                       # gills behind the canopy
+        for k in range(3):                                                       # gills behind the canopy
             x = -0.235 - 0.075 * k
             slash("body", [(x, 1.16), (x - 0.036, 1.16), (x - 0.090, 1.86), (x - 0.054, 1.86)], sy)
-        slash("body", [(0.715, 2.30), (0.715, 2.56), (0.50, 2.36), (0.47, 2.20)], sy)     # a narrow lamp each side of the nose
         on("body", "panel", [(-0.62, 0), (-0.62, 1), (-0.62, 2), (-0.62, 2.96)], sy)
         on("body", "panel", [(0.40, 1.9), (0.40, 2.96)], sy)
         on("body", "panel", [(-0.30, 2.0), (-0.30, 2.96)], sy)
-        on("body", "panel", [(0.70, 2.86), (0.36, 2.86)], sy, n=5)
+        on("body", "panel", [(0.66, 2.86), (0.36, 2.86)], sy, n=5)
         on("body", "panel", [(-0.20, 2.86), (-0.90, 2.86)], sy, n=10)
         on("body", "rivet", [(-0.33, 2.78), (-0.60, 2.78)], sy, n=5)
         on("body", "rivet", [(-0.65, 1.5), (-0.88, 1.5)], sy, n=4)
-    dark("body", [S(0.70, u, 1, -0.014) for u in (1, 2, 3)] + [S(0.70, u, -1, -0.014) for u in (3, 2, 1)])                 # the shadow behind the lens
-    dark("body", [S(-0.905, u, 1, -0.012) for u in (1, 2, 3)] + [S(-0.905, u, -1, -0.012) for u in (3, 2, 1)])           # the outlet in the tail
+    dark("body", [S(0.66, u, 1, -0.014) for u in (1, 2, 3)] + [S(0.66, u, -1, -0.014) for u in (3, 2, 1)])                 # the shadow behind the lens
+    dark("body", [S(-0.880, u, 1, -0.012) for u in (1, 2, 3)] + [S(-0.880, u, -1, -0.012) for u in (3, 2, 1)])           # the outlet in the tail
     for k in range(3):
-        z = F["cz"](-0.92) + 0.018 + 0.018 * k
-        box(det("body"), (0.012, 0.142 - 0.018 * k, 0.005), (-0.915, 0, z))
+        z = F["cz"](-0.89) + 0.018 + 0.018 * k
+        box(det("body"), (0.012, 0.250 - 0.022 * k, 0.005), (-0.890, 0, z))
 
-    # ================================================================ canopy: dark, pointed at the back, a visor over the camera in front
-    CX = (-0.17, -0.10, 0.02, 0.14, 0.26, 0.38, 0.50, 0.60, 0.70, 0.78, 0.86, 0.90)
-    CU = (0.05, 0.62, 1.26, 1.62, 1.78, 1.84, 1.86, 1.86, 1.84, 1.80, 1.60, 1.00)       # how far down the side it reaches at each of these
+    # ================================================================ canopy: dark, square at the back, ending above the camera
+    CX = (-0.13, -0.10, 0.02, 0.14, 0.26, 0.38, 0.50, 0.58, 0.66, 0.70)
+    CU = (1.12, 1.30, 1.44, 1.54, 1.62, 1.68, 1.72, 1.74, 1.72, 1.60)                   # how far down the side it reaches at each of these
 
     def canopy(bm):
         rings = []
@@ -541,31 +533,23 @@ def build():
             m = lambda p: Vector((p.x, -p.y, p.z))
             rings.append(list(reversed(top[1:])) + [top[0]] + [m(p) for p in top[1:]] + [m(p) for p in reversed(low[1:])] + [low[0]] + low[1:])
         skin(bm, rings)
-    add("canopy", canopy, (0.16, 0, 1.52))
+    add("canopy", canopy, (0.30, 0, 1.40))
 
-    # ================================================================ tail fins
-    CANT = D(34)
-
-    def fins(bm):
+    # ================================================================ receiver antennas, in a mount at the tail
+    def antennas(bm):
+        a, b = S(-0.76, 0), S(-0.88, 0)
+        skin(bm, [[Vector((x, y, z + dz)) for y, dz in ((w, -0.012), (w * 0.72, h), (-w * 0.72, h), (-w, -0.012))]
+                  for x, z, w, h in ((a.x, a.z, 0.050, 0.006), (a.x - 0.03, a.z - 0.004, 0.062, 0.034), (b.x + 0.012, b.z + 0.004, 0.062, 0.034), (b.x, b.z, 0.056, 0.020))])
         for sy in (1, -1):
-            up = Vector((0, sy * math.sin(CANT), math.cos(CANT)))
-            flat_ = Vector((0, sy * math.cos(CANT), -math.sin(CANT)))
-            base = S(-0.70, 1.42, sy, -0.012)
-            rings = []
-            for h, le, te, t in ((0.0, 0.215, -0.150, 0.013), (0.13, 0.030, -0.235, 0.010), (0.235, -0.120, -0.300, 0.005)):
-                c = le - te
-                sec = [(le, 0), (le - 0.30 * c, t), (le - 0.72 * c, t * 0.8), (te, 0.0008), (te, -0.0008), (le - 0.72 * c, -t * 0.8), (le - 0.30 * c, -t)]
-                rings.append([base + up * h + flat_ * y + Vector((x, 0, 0)) for x, y in sec])
-            skin(bm, rings)
-    add("fins", fins, (-0.38, 0, 1.24))
+            sweep(bm, [ROOT(sy) - AIM(sy) * 0.02, ROOT(sy) + AIM(sy) * 0.055], 0.017, 10)       # socket
+    ROOT = lambda sy: Vector((-0.835, sy * 0.036, F["tz"](-0.835) + 0.024))
+    AIM = lambda sy: Vector((-0.42, sy * 0.52, 1.0)).normalized()
+    add("antennas", antennas, (-0.38, 0, 1.24))
     for sy in (1, -1):
-        up = Vector((0, sy * math.sin(CANT), math.cos(CANT)))
-        side = Vector((0, sy * math.cos(CANT), -math.sin(CANT)))
-        base = S(-0.70, 1.42, sy, -0.012)
-        for face in (1, -1):
-            q = lambda x, h: base + up * h + side * face * 0.0135 + Vector((x, 0, 0))
-            line("fins", "panel", [q(-0.095, 0.045), q(-0.160, 0.13), q(-0.230, 0.205)])          # the hinge line of a rudder
-            line("fins", "panel", [q(0.045, 0.045), q(-0.045, 0.13), q(-0.135, 0.205)])          # the antenna in its leading edge
+        r, a = ROOT(sy), AIM(sy)
+        sweep(drk("antennas"), [r + a * 0.05, r + a * 0.215], 0.0085, 8)         # the wire in its tube…
+        sweep(drk("antennas"), [r + a * 0.205, r + a * 0.285], 0.0125, 8)        # …and the cap over its end
+        hexhead(det("antennas"), (-0.79, sy * 0.030, F["tz"](-0.79) + 0.028), UP, 0.009, 0.008)
 
     # ================================================================ screws that hold the shell to the tub
     AT_X = (0.56, 0.02, -0.40, -0.78)
@@ -578,9 +562,9 @@ def build():
                 sweep(bm, [p - n * 0.01, p + n * 0.006], 0.012, 8)
     add("body_screws", body_screws, (0, 0, 1.0), spin=1.0, w=0.55)
 
-    # ================================================================ props: slim blades with swept-back tips
-    BLADE = ((0.034, 0.050, 36), (0.09, 0.076, 33), (0.17, 0.104, 27), (0.26, 0.114, 21), (0.35, 0.108, 17), (0.44, 0.094, 14),
-             (0.52, 0.076, 12), (0.575, 0.056, 11), (0.608, 0.036, 10), (PROP_R, 0.010, 10))     # radius, chord, pitch (degrees)
+    # ================================================================ props: three broad blades each, as on a racing quad
+    BLADE = ((0.034, 0.056, 36), (0.09, 0.086, 33), (0.17, 0.116, 27), (0.26, 0.126, 21), (0.35, 0.122, 17), (0.44, 0.110, 14),
+             (0.52, 0.094, 12), (0.575, 0.080, 11), (0.608, 0.064, 10), (PROP_R, 0.040, 10))     # radius, chord, pitch (degrees)
     SECTION = ((0.0, 0), (0.07, 1), (0.3, 1), (0.62, 1), (1.0, 0), (0.62, -1), (0.3, -1), (0.07, -1))   # round a section: where along the chord, which face
     ZH, HUB_TOP = BELL_TOP + 0.005, BELL_TOP + 0.054
     ZP = (ZH + HUB_TOP) / 2
@@ -594,7 +578,7 @@ def build():
             along = fwd * math.cos(D(pitch)) + UP * math.sin(D(pitch))
             lift = UP * math.cos(D(pitch)) - fwd * math.sin(D(pitch))
             q = r / PROP_R
-            mid = c + out * r + fwd * (0.052 * math.sin(math.pi * min(1, q * 1.15)) - 0.115 * q ** 3.2) + Vector((0, 0, ZP))     # forward, then swept back
+            mid = c + out * r + fwd * (0.022 * math.sin(math.pi * q) - 0.030 * q ** 3) + Vector((0, 0, ZP))     # all but straight
             rings.append([mid + along * ((0.42 - xi) * chord) + lift * ((0.2 * xi * (1 - xi) + face * naca(xi, 0.10)) * chord) for xi, face in SECTION])
         skin(bm, rings)
 
@@ -607,9 +591,11 @@ def build():
                 blade(bm, c, D(PARKED[tag] + 120 * k), TURNS[tag])
         add(f"prop_{tag}", prop, (0, 0, 0.8))
 
-    def prop_nuts(bm):                                                           # a pointed spinner on each
+    def prop_nuts(bm):                                                           # a flanged lock nut on each
         for mx, my in MOTOR.values():
-            skin(bm, [circle((mx, my, HUB_TOP + z), r, "Z", 16) for z, r in ((0, 0.046), (0.012, 0.045), (0.038, 0.030), (0.062, 0.008))])
+            skin(bm, [circle((mx, my, HUB_TOP + z), r, "Z", 16) for z, r in ((0, 0.044), (0.007, 0.044), (0.010, 0.036))])
+            skin(bm, [circle((mx, my, HUB_TOP + z), r, "Z", 6) for z, r in ((0.008, 0.034), (0.034, 0.034))])
+            skin(bm, [circle((mx, my, HUB_TOP + z), r, "Z", 12) for z, r in ((0.032, 0.027), (0.041, 0.024))])
     add("prop_nuts", prop_nuts, (0, 0, 1.05), spin=1.0, w=0.55)
 
     for tag, (mx, my) in MOTOR.items():
