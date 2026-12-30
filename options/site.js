@@ -171,13 +171,13 @@
     const up = (R) => Math.max(R * 1.18, big ? R + 8 + tall : 0), down = (R) => Math.max(R * 1.13, big ? (R + 22) * .81 + tall * .86 : 0); let R = Math.min(H * .27, big ? (W / 2 - side - wide - 6) / .951 - 22 : ((b ? W - x : W / 2) - 10) / 1.18); while (R > 60 && up(R) + down(R) > foot - top) R -= 1;
     const y = top + Math.max(0, foot - top - up(R) - down(R)) * .35 + up(R); s.style.setProperty('--x', `${x}px`); s.style.setProperty('--y', `${y}px`); s.style.setProperty('--r', `${R}px`);
     li.forEach((e, i) => { const a = RING.CUT[i + 1]; e.style.setProperty('--sx', `${x + Math.sin(a) * (R + 22)}px`); e.style.setProperty('--sy', `${y - Math.cos(a) * (R + 22)}px`); }); return { x, y, R, low: .05, half: big ? R + 28 + wide : 0 }; };
-  const VIEW = (i, id) => { const t = tall(), a = F.cam.aspect, w = { x: t ? 0 : isDevice[i] || i < J ? .40 : .46, y: t ? .42 : 0, size: t ? .40 : .62, rx: 0, ry: 0, rz: 0, ...(cfg.view ? cfg.view(leg(i), id, t, a, isDevice[i]) : {}) }; w.wait = { x: t ? .3 : .52, y: .62, size: .17, ...(w.wait || {}) }; if (t) w.size = Math.min(w.size, a * .92); OPT.view(secs[i].id, w);
+  const VIEW = (i, id) => { const t = tall(), a = F.cam.aspect, w = { x: t ? 0 : isDevice[i] || i < J ? .40 : .46, y: t ? .42 : 0, size: t ? .40 : .62, rx: 0, ry: 0, rz: 0, ...(cfg.view ? cfg.view(leg(i), id, t, a, isDevice[i]) : {}) }; w.wait = { x: t ? .3 : .52, y: .62, size: .17, ...(w.wait || {}) }; if (t) w.size = Math.min(w.size, a * .92);
     // the first page: the jet stands under the words
     if (!i) { const el = $('.offer', secs[0]), H = innerHeight, top = 1 - 2 * (el.offsetTop + el.offsetHeight + Math.max(18, H * .035)) / H; w.size = Math.max(.2, Math.min(w.size, (top + .74) / .88)); w.y = Math.min(w.y, top - .40 * w.size); if (low.matches) Object.assign(w, { x: .44, y: -.02, size: .56, reach: .20, wait: { x: -.09, y: .70, size: .085 } }); }
     // the process: in the middle, in front of the word
     if (i === work.at) Object.assign(w, work.view(t));
     // and here in its ring
-    if (i === RS) { const q = ringAt.now = ringAt(); w.x = 2 * q.x / innerWidth - 1; w.y = 1 - 2 * (q.y + q.low * q.R) / innerHeight; w.size = q.R * JET / (innerHeight / 2); w.wait = low.matches ? { x: -.09, y: .70, size: .085 } : { x: .66, y: .30, size: .12 }; } return w; };
+    if (i === RS) { const q = ringAt.now = ringAt(); w.x = 2 * q.x / innerWidth - 1; w.y = 1 - 2 * (q.y + q.low * q.R) / innerHeight; w.size = q.R * JET / (innerHeight / 2); w.wait = low.matches ? { x: -.09, y: .70, size: .085 } : { x: .66, y: .30, size: .12 }; } OPT.view(secs[i].id, w); return w; };
   let W = [], pos = [], eyes = [], way = []; const plan = () => {
     W = secs.map((_, i) => VIEW(i, stops[i])); let z = 0; pos = W.map((w, i) => { const dist = 1 / (w.size * TAN); const g = leg(i); if (g > 1) z -= dist + 3.6; return V(g > 1 ? Math.sin(g * 1.7) * 1.3 : 0, g > 1 ? Math.sin(g * 2.1) * 0.6 : 0, z); });
     eyes = W.map((w, i) => { const d = 1 / (w.size * TAN), h = d * TAN; return V(pos[i].x - w.x * h * F.cam.aspect, pos[i].y - w.y * h, pos[i].z + d); });
@@ -316,7 +316,7 @@
 
     swarm.U.alpha.value = 1 - ease(open); swarm.U.words.value = stop ? words * (1 - ease(open)) : 0; words += (+secs[cur].classList.contains('in') - words) * (still ? 1 : 1 - Math.exp(-dt * 4)); if (dust) { dust.U.words.value = words * (1 - ease(open)); dust.U.sway.value.set(sx, sy); }
     F.LIT.near.value.copy(flying && u > .5 && i >= J ? pos[i + 1] : pos[Math.max(first, stop)]);
-    ring.frame(T, dt, lx, ly); swarm.U.sends.value = RING.step(.5, .92, Math.abs(T - RS));   // no radar waves while the ring is there
+    ring.frame(T, dt, lx, ly); swarm.U.sends.value = RING.step(.5, .92, T - RS);   // the radar waves come with the jet's own stop, not on the first page or in the ring
     cfg.frame?.(Object.assign(api, { T, i, u, e, trip, live, stop, cur, there, flying, time, dt, words, ph, on, k, open, spin }));
 
     // the links between the parts, while they are to be seen
