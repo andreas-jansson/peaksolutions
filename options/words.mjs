@@ -3,6 +3,15 @@ const each = (list, f) => list.map(f).join('\n');
 const MAIL = 'andreas.jansson@peaksolutions.com', mail = (subject, text, cls = 'cta') => `<a class="${cls}" href="mailto:${MAIL}?subject=${encodeURIComponent(subject)}">${text}</a>`;
 const foot = `<div class="foot"><p class="links"><a id="mail" href="mailto:${MAIL}">${MAIL}</a><a href="https://www.linkedin.com/in/andreas-jansson-1b14b6163/">LinkedIn</a><a href="https://github.com/andreas-jansson">GitHub</a></p><footer>Peak Solutions AB · Org.nr 559575-8383 · © <span id="year">2026</span> · Postiljonsvägen 31, 122 47 Enskede, Sweden</footer></div>`;
 
+// The black dust in the air: name and idea (for the board). How they are drawn is in dust.js.
+export const dust = [
+  { name: 'Fine and even', idea: 'The closest to today. Many more dots, all of them equally small and sharp, and spread evenly instead of at random. Distance only makes them lighter. A fine mist instead of specks.' },
+  { name: 'Open rings', idea: 'The dots near the visitor open into thin rings, like points out of focus in a lens. Far away they close to dots. Few, light and with a clear sense of depth.' },
+  { name: 'Reference marks', idea: 'Small crosses in an exact grid, as on a technical drawing. A slow scan goes through the room and darkens them row by row.' },
+  { name: 'Wind tunnel', idea: 'Short, thin lines of air that flow past the device and bend round it. The only version where the air itself moves all the time.' },
+  { name: 'One surface', idea: 'The air is completely clean. The dots lie in an exact pattern under the device, and a slow wave goes out from it.' },
+];
+
 export const contact = [
   { name: 'Familiar situations', stop: 'radio', idea: 'The company recognises its own problem, sees where it has been solved before, and writes about exactly that.', html: `
   <h2>Does this sound familiar?</h2>
