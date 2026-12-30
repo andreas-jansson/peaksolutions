@@ -187,21 +187,24 @@
   </ol>
 </section>
 
-<section id="process" class="wide" data-stop="drone" data-name="Process">
-  <h2>How we work together.</h2>
-  <ol class="choice">
-    <li class="on" data-phase="0"><button type="button" aria-expanded="true">Scope</button><div><div>
-      <p>We define the hardware, the constraints and the acceptance criteria.</p>
-    </div></div></li>
-    <li data-phase="1"><button type="button" aria-expanded="false">Build</button><div><div>
-      <p>Software developed in small, testable increments on your hardware.</p>
-    </div></div></li>
-    <li data-phase="2"><button type="button" aria-expanded="false">Verify</button><div><div>
-      <p>Stress testing and diagnostics to confirm that the solution is ready for production.</p>
-    </div></div></li>
-    <li data-phase="3"><button type="button" aria-expanded="false">Handover</button><div><div>
-      <p>Documented code that your team can maintain and develop further.</p>
-    </div></div></li>
+<!-- two ways to work, four steps each; the word of the step stands behind the drone (site.js, "the process") -->
+<section id="process" class="wide work" data-stop="drone" data-name="Process">
+  <h2>Two ways to work together</h2>
+  <div class="modes" role="group" aria-label="Two ways to work together">
+    <button type="button" aria-pressed="true">On site, in your team</button>
+    <button type="button" aria-pressed="false">Remote, as a package</button>
+  </div>
+  <ol class="steps on" aria-label="On site, in your team">
+    <li><button type="button">Join</button><p>I work on site as part of your team, with your tools and your way of working.</p></li>
+    <li><button type="button">Build</button><p>Embedded software developed in your code base, side by side with your engineers.</p></li>
+    <li><button type="button">Verify</button><p>Stress testing and diagnostics on your hardware, in your lab.</p></li>
+    <li><button type="button">Share</button><p>The knowledge stays in your team, because the work is done together.</p></li>
+  </ol>
+  <ol class="steps" aria-label="Remote, as a package">
+    <li><button type="button">Scope</button><p>We agree on what the package contains, and on how it will be proven.</p></li>
+    <li><button type="button">Build</button><p>Developed remotely in small increments that you can follow and test.</p></li>
+    <li><button type="button">Verify</button><p>Stress testing and diagnostics show that it meets what we agreed.</p></li>
+    <li><button type="button">Deliver</button><p>You receive tested, documented code that is ready for your team.</p></li>
   </ol>
 </section>
 

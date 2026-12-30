@@ -1,5 +1,5 @@
-/* What the twenty designs share. site.js calls OPT.view, OPT.setup and OPT.frame; each design is an entry in OPT.D (process.js,
- * contact.js):
+/* What the ten designs share. site.js calls OPT.view, OPT.setup and OPT.frame; each design is an entry in OPT.D
+ * (contact.js):
  *   view(w)          where the device of the stop stands: { x, y (-1..1), size, rx, ry, rz, reach, wait }
  *   setup(a)         once; may be async
  *   frame(a, q)      once a frame, while the section is near. q: k (0..1, how much of it is there), t (seconds since it

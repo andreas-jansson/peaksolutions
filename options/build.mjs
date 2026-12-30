@@ -1,7 +1,7 @@
-// Twenty designs: ten of the stop "Process" and ten of the stop "Contact". Each is the site itself with that one section changed.
-// This reads index.html and js/site.js and writes process-1.html to contact-10.html, index.html and site.js here.
+// Ten designs of the stop "Contact". Each is the site itself with that one section changed. This reads index.html and
+// js/site.js and writes contact-1.html to contact-10.html, index.html and site.js here.
 //   node options/build.mjs        after a change to the site, or to a design
-import { readFileSync, writeFileSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { process, contact } from './words.mjs';
+import { readFileSync, writeFileSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { contact } from './words.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), read = (f) => readFileSync(path.join(here, '..', f), 'utf8'), write = (f, s) => writeFileSync(path.join(here, f), s);
 const swap = (s, a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error(`${n} times: ${String(a).slice(0, 90)}`); return s.replace(a, () => b); };
 
@@ -11,7 +11,7 @@ js = swap(js, "form.addEventListener('submit'", "form?.addEventListener('submit'
 js = swap(js, 'if (t) w.size = Math.min(w.size, a * .92);', 'if (t) w.size = Math.min(w.size, a * .92); OPT.view(secs[i].id, w);');
 js = swap(js, 'U.on.value = ease(on) * busyNow;', 'U.on.value = ease(on) * busyNow * OPT.run;');
 js = swap(js, 'U.here.value.copy(pos[stop]);', 'U.here.value.copy(OPT.here || pos[stop]);');
-js = swap(js, '.choice, form)', '.choice, form, .words)');
+js = swap(js, '.choice, .modes, form)', '.choice, .modes, form, .words)');
 js = swap(js, '  ink: { hw: 0,', "  ink: { base: '../', ...OPT.ink, hw: 0,"); js = swap(js, "files: { radio: 'radio5g' }, veiled: {", "files: { radio: 'radio5g', ...OPT.files }, veiled: { ...OPT.veiled,");
 js = swap(js, 'apart: { radio: { asic_board', 'apart: { ...OPT.apart, radio: { asic_board');
 js = swap(js, "field: cfg.ink?.field || 'float field", "field: OPT.field || 'float field");
@@ -20,10 +20,9 @@ js = swap(js, "  quiet: 'smoothstep", "  arrive(i, a) { OPT.arrive?.(i, a); },\n
 write('site.js', `// Written by build.mjs from js/site.js. Do not edit.\n${js}`);
 
 /* ---------- the pages ---------- */
-const page = read('index.html'), sets = { process, contact };
+const page = read('index.html'), sets = { contact };
 for (const [set, list] of Object.entries(sets)) list.forEach((d, i) => { const a = page.indexOf(`<section id="${set}"`), z = page.indexOf('</section>', a), key = `${set[0]}${i + 1}`;
-  let h = page.slice(0, a) + `<section id="${set}" class="wide opt" data-stop="${d.stop}" data-name="${set === 'process' ? 'Process' : 'Contact'}">\n${d.html.trim()}\n` + page.slice(z);
-  if (set === 'process') h = h.replace(/<p class="links">[\s\S]*?<\/p>/, (m) => m);
+  let h = page.slice(0, a) + `<section id="${set}" class="wide opt" data-stop="${d.stop}" data-name="Contact">\n${d.html.trim()}\n` + page.slice(z);
   h = swap(h, '<html lang="en">', `<html lang="en" data-set="${set}" data-option="${key}">`).replace(/(href|src)="(css|js|assets|favicon\.svg)/g, '$1="../$2'); h = swap(h, '<title>', `<title>${i + 1} ${d.name} · `);
   h = swap(h, '<link rel="stylesheet" href="../css/site.css">', '<link rel="stylesheet" href="../css/site.css">\n<link rel="stylesheet" href="options.css">'); h = swap(h, '<script src="../js/site.js" defer></script>', `<script src="kit.js" defer></script>\n<script src="${set}.js" defer></script>\n<script src="site.js" defer></script>`);
   h = swap(h, '</body>', `<nav class="step" aria-label="Designs"><a href="${set}-${(i + 9) % 10 + 1}.html?at=${set}" aria-label="Previous design">←</a><a href="index.html#${set}"><b>${i + 1}</b> ${d.name}</a><a href="${set}-${(i + 1) % 10 + 1}.html?at=${set}" aria-label="Next design">→</a></nav>\n</body>`);
@@ -36,7 +35,7 @@ write('index.html', `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Process and Contact, ten designs each · Peak Solutions</title>
+<title>Contact, ten designs · Peak Solutions</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,16 +50,11 @@ h3 { font-size: 25px; margin-top: 16px; } h3 b { font-weight: 500; color: #9ea3b
 </head>
 <body>
 <header>
-  <h1>Process and Contact.</h1>
-  <p>Ten designs of each, with new text. Every one is the real site, moving. They are made for a computer screen; the ones you choose get their phone layout when they are built in. Open one and go between them with <kbd>←</kbd> and <kbd>→</kbd>. <a href="#process">Process</a> · <a href="#contact">Contact</a></p>
+  <h1>Contact.</h1>
+  <p>Ten designs that tell the company why it should get in touch, and give it one clear way to do it. Every one is the real site, moving. They are made for a computer screen; the one you choose gets its phone layout when it is built in. Open one and go between them with <kbd>←</kbd> and <kbd>→</kbd>.</p>
 </header>
-<h2 id="process">Process</h2>
-<p>How the work is done, and what the company has in hand after every step.</p>
-${cards('process', process)}
-<h2 id="contact">Contact</h2>
-<p>Why the company should get in touch, and one clear way to do it.</p>
 ${cards('contact', contact)}
 </body>
 </html>
 `);
-console.log('20 designs');
+console.log('10 designs');
