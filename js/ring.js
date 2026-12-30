@@ -14,7 +14,7 @@
 window.RING = (() => {
   'use strict';
   const PI = Math.PI, TAU = PI * 2, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, step = (a, b, x) => ease((x - a) / (b - a));
-  const RUN = [[10, 158, 199], [31, 71, 255], [125, 36, 250], [255, 51, 143]], INK = [11, 12, 18], GREY = [211, 214, 223], rgb = (c, a) => `rgba(${c.map(Math.round)},${a})`, tone = (h) => { const x = cl(h) * 3, i = Math.min(2, Math.floor(x)); return RUN[i].map((v, q) => mix(v, RUN[i + 1][q], x - i)); };
+  const RUN = [[10, 158, 199], [31, 71, 255], [125, 36, 250], [255, 51, 143]], INK = [11, 12, 18], GREY = [211, 214, 223], SOFT = [128, 133, 148], rgb = (c, a) => `rgba(${c.map(Math.round)},${a})`, tone = (h) => { const x = cl(h) * 3, i = Math.min(2, Math.floor(x)); return RUN[i].map((v, q) => mix(v, RUN[i + 1][q], x - i)); };
   const chance = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7 + 7.3) * 43758.5453; return x - Math.floor(x); };   // the same every time
 
   // the five iterations: how far each one swings, and how much of the ring it takes. The rest is the exact line.
@@ -33,6 +33,8 @@ window.RING = (() => {
       if (m) for (let j = 0; j < drafts; j++) { const h = j / (drafts - 1), v = OUT * SWING[i] * mix(.30, 1, h) * (1 + .05 * Math.sin(j * 2.1 + i)), lean = mix(.86, 1.16, chance(j, i)), P = []; for (let q = 0; q <= m; q++) P.push(map(mix(a, b, q / Q), v * bump((q / Q) ** lean))); line(P, tone(h), (m < Q ? 1 : .78) * al, thin); if (m < Q) sq(P[P.length - 1], 2, tone(h), al); }
       if (n) { const P = []; for (let q = 0; q <= n; q++) P.push(map(mix(a, b, q / Q), -IN * SWING[i] * bump(q / Q))); line(P, INK, al, fat); if (n < Q) sq(P[P.length - 1], dot * .75, INK, al); } }
     for (let i = 0; i <= k; i++) sq(map(CUT[i], 0), dot, INK, al);
+    // the number of each iteration, where it starts
+    g.font = `500 ${R > 170 ? 13 : 11}px Figtree, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let i = 0; i <= k; i++) { const p = map(CUT[i], (dot + 15) / R); g.fillStyle = rgb(i === k && rest <= 0 ? INK : SOFT, al); g.fillText(i + 1, p[0], p[1] + 1); }
     if (rest > 0) { const end = ease(rest); arc(CUT[N], mix(CUT[N], TAU, end), INK, al, fat); sq(map(CUT[N], 0), dot, INK, al); sq(map(0, 0), dot * mix(1, 1.8, end), INK, al); }
   };
 
