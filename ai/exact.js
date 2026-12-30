@@ -1,12 +1,7 @@
 // Ten pictures of one way of working: AI proposes in colour, an engineer measures in black, and every iteration starts closer.
 (() => {
-  const { line, last, sq, WHITE, $, $$, still, PI, TAU, cl, ease, mix, step, RUN, INK, SOFT, mixc, rgb, tone, rnd, font, live, pointer, stage, poly, say, part } = window.KIT;
+  const { line, last, sq, WHITE, $, $$, still, PI, TAU, cl, ease, mix, step, RUN, INK, SOFT, mixc, rgb, tone, rnd, font, live, pointer, stage, poly, say, part, set, rounds, run, pill } = window.KIT;
   const sec = (i) => $(`#i${i}`), cv = (i) => $('canvas', sec(i)), under = (i) => { const m = $('.mid', sec(i)); return m.offsetTop + m.offsetHeight; }, side = () => parseFloat(getComputedStyle(sec(1)).paddingLeft), GREY = [211, 214, 223];
-  const set = (e, q) => { if (e.dataset.q !== q) { e.dataset.q = q; e.innerHTML = q; } };
-  // time in rounds: which one (k), how far into it (f), how long since the last one ended (rest), and the fade before it starts again
-  const rounds = (t, n, each, hold) => { const T = still ? n * each + hold * .5 : t % (n * each + hold), k = Math.min(n - 1, Math.floor(T / each)); return { T, k, f: T / each - k, rest: T - n * each, over: 1 - step(n * each + hold - .7, n * each + hold - .05, T) }; };
-  const run = (g, x0, x1, a = 1, y0 = 0, y1 = 0) => { const q = g.createLinearGradient(x0, y0, x1, y1); [0, .34, .66, 1].forEach((s, i) => q.addColorStop(s, rgb(RUN[i], a))); return q; };
-  const pill = (g, q, x, y, ai, a = 1, al = 'left') => { if (a <= 0) return 0; font(g, 13.5, 600); const w = g.measureText(q).width + 18, x0 = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x; g.save(); g.globalAlpha *= a; g.beginPath(); g.roundRect(x0, y - 13, w, 26, 6); if (ai) { const c = g.createLinearGradient(x0, 0, x0 + w, 0); c.addColorStop(0, '#1f47ff'); c.addColorStop(1, '#7d24fa'); g.fillStyle = c; } else g.fillStyle = rgb(INK); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(q, x0 + 9, y + 1); g.restore(); return w; };
   // the bars at the bottom: each iteration is half AI, half engineer
   const rail = (i) => { const el = $('.rail', sec(i)), n = +el.dataset.n; el.innerHTML = Array.from({ length: n }, (_, k) => `<li>Iteration ${k + 1}<span><i></i><i></i></span></li>`).join(''); const L = [...el.children], B = L.map((l) => $$('i', l)); return (k, f, cut = .5) => L.forEach((l, q) => { const u = q < k ? 1 : q === k ? cl(f) : 0; l.classList.toggle('now', q === k); B[q][0].style.transform = `scaleX(${cl(u / cut)})`; B[q][1].style.transform = `scaleX(${cl((u - cut) / (1 - cut))})`; }); };
 

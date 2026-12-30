@@ -73,5 +73,10 @@ window.KIT = (() => {
   };
   // lanes that open evenly to both sides of a chip of size S, over a gap G, at most `room` up and down
   const spread = (S, G, room, half = 12) => { const p0 = S * .76 / (half * 2), p1 = Math.min(room / half, G * .39 / half + p0); return { pitch: p0, lay: (j) => [j * p0, j * p1, Math.min(5 + (half - Math.abs(j)) * p0 * .7, G * (.48 - .39 * Math.abs(j) / half))] }; };
-  return { line, last, sq, pulses, mark, packageOf, bundle, spread, WHITE, $, $$, still, PI, TAU, cl, ease, mix, step, RUN, INK, SOFT, WHY, mixc, rgb, tone, rnd, font, live, pointer, stage, poly, sides, say, part };
+  const set = (e, q) => { if (e.dataset.q !== q) { e.dataset.q = q; e.innerHTML = q; } };
+  // time in rounds: which one (k), how far into it (f), how long since the last one ended (rest), and the fade before it starts again
+  const rounds = (t, n, each, hold) => { const T = still ? n * each + hold * .5 : t % (n * each + hold), k = Math.min(n - 1, Math.floor(T / each)); return { T, k, f: T / each - k, rest: T - n * each, over: 1 - step(n * each + hold - .7, n * each + hold - .05, T) }; };
+  const run = (g, x0, x1, a = 1, y0 = 0, y1 = 0) => { const q = g.createLinearGradient(x0, y0, x1, y1); [0, .34, .66, 1].forEach((s, i) => q.addColorStop(s, rgb(RUN[i], a))); return q; };
+  const pill = (g, q, x, y, ai, a = 1, al = 'left') => { if (a <= 0) return 0; font(g, 13.5, 600); const w = g.measureText(q).width + 18, x0 = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x; g.save(); g.globalAlpha *= a; g.beginPath(); g.roundRect(x0, y - 13, w, 26, 6); if (ai) { const c = g.createLinearGradient(x0, 0, x0 + w, 0); c.addColorStop(0, '#1f47ff'); c.addColorStop(1, '#7d24fa'); g.fillStyle = c; } else g.fillStyle = rgb(INK); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(q, x0 + 9, y + 1); g.restore(); return w; };
+  return { set, rounds, run, pill, line, last, sq, pulses, mark, packageOf, bundle, spread, WHITE, $, $$, still, PI, TAU, cl, ease, mix, step, RUN, INK, SOFT, WHY, mixc, rgb, tone, rnd, font, live, pointer, stage, poly, sides, say, part };
 })();
