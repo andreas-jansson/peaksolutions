@@ -315,7 +315,7 @@
 
     swarm.U.alpha.value = 1 - ease(open); swarm.U.words.value = stop ? words * (1 - ease(open)) : 0; words += (+secs[cur].classList.contains('in') - words) * (still ? 1 : 1 - Math.exp(-dt * 4)); if (dust) { dust.U.words.value = words * (1 - ease(open)); dust.U.sway.value.set(sx, sy); }
     F.LIT.near.value.copy(flying && u > .5 && i >= J ? pos[i + 1] : pos[Math.max(first, stop)]);
-    ring.frame(T, dt, lx, ly); swarm.U.sends.value = RING.step(.5, .92, Math.abs(T - RS));   // no radar waves while the ring is there
+    ring.frame(T, dt, lx, ly); swarm.U.sends.value = RING.step(.5, .92, T - RS);   // the radar waves come with the jet's own stop, not on the first page or in the ring
     cfg.frame?.(Object.assign(api, { T, i, u, e, trip, live, stop, cur, there, flying, time, dt, words, ph, on, k, open, spin }));
 
     // the links between the parts, while they are to be seen
