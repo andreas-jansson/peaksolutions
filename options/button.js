@@ -18,9 +18,6 @@
   D.b7 = { view: () => ({ wait: phone() ? {} : { x: .68, y: -.10, size: .13 } }) };
   D.b8 = { view: (w) => ({ ...between(w, phone() ? .72 : .715), wait: phone() ? {} : { x: .62, y: .16, size: .15 } }) };
 
-  /* 9 On site or remote: Process opens with that way chosen */
-  D.b9 = { setup() { $$('.halves a').forEach((e) => e.addEventListener('click', () => $$('.modes button')[+e.dataset.way].click())); } };
-
   /* 10 Fine dust: it runs round the button; near the line there is most of it */
   let on10; D.b10 = { setup() { on10 = over($('.dusty')); }, frame(a, q) { const c = $('.dusty canvas'), r = Math.min(2, devicePixelRatio || 1), W = c.clientWidth, h = c.clientHeight, g = c.getContext('2d'), k = O.b10 = O.near(O.b10 || 0, on10() ? 1 : 0, q.dt, 5); if (c.width !== Math.round(W * r)) { c.width = Math.round(W * r); c.height = Math.round(h * r); } g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, h);
       const x0 = 30, y0 = 30, w = W - 60, v = h - 60, L = 2 * (w + v), N = 5200, t = still ? 0 : a.time; for (let i = 0; i < N; i++) { const u = chance(i, 1), s = ((u + t * (.018 + .03 * chance(i, 2))) % 1) * L, z = (chance(i, 3) + chance(i, 4) + chance(i, 5) - 1.5) / 1.5, wave = 1 + .9 * Math.sin(s / L * TAU * 2 - t * .7), o = z * Math.abs(z) * (i % 3 ? mix(6, 1.1, k) : mix(20 * wave, 1.1, k)) + mix(Math.sin(s * .021 + t * .5) * 1.6, 0, k); let x, y;
