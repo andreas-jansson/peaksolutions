@@ -12,7 +12,7 @@ js = swap(js, 'if (t) w.size = Math.min(w.size, a * .92);', 'if (t) w.size = Mat
 js = swap(js, 'U.on.value = ease(on) * busyNow;', 'U.on.value = ease(on) * busyNow * OPT.run;');
 js = swap(js, 'U.here.value.copy(pos[stop]);', 'U.here.value.copy(OPT.here || pos[stop]);');
 js = swap(js, '.choice, form)', '.choice, form, .words)');
-js = swap(js, '  ink: { hw: 0,', "  ink: { base: '../', ...OPT.ink, hw: 0,"); js = swap(js, "files: { radio: 'radio5g' }, veiled: {", "files: { radio: 'radio5g', ...OPT.files }, veiled: { ...OPT.veiled,");
+js = swap(js, '  ink: { hw: 0,', "  ink: { base: '../', ...OPT.ink, hw: 0,"); js = swap(js, "files: { radio: 'radio5g', drone: 'fpv' }, veiled: {", "files: { radio: 'radio5g', drone: 'fpv', ...OPT.files }, veiled: { ...OPT.veiled,");
 js = swap(js, 'apart: { radio: { asic_board', 'apart: { ...OPT.apart, radio: { asic_board');
 js = swap(js, "field: cfg.ink?.field || 'float field", "field: OPT.field || 'float field");
 js = swap(js, '  setup(a) { a.floor =', '  async setup(a) { a.ahead = a.ahead || []; await OPT.setup(a); a.floor ='); js = swap(js, '.42 * (1 - a.trip) * (1 - a.open * .5); },', '.42 * (1 - a.trip) * (1 - a.open * .5); OPT.frame(a); },');

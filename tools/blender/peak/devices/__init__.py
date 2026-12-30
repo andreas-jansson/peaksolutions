@@ -2,9 +2,11 @@
 device in the current Blender scene and returns its top-level empty.
 
 SITE is what the site shows, in order (index.html has the same list, with the
-text that goes with each; it draws the radio from radio5g); SPARE are kept buildable but are not on the site.
+text that goes with each). SPARE are built only when asked for by name: board
+is not on the site; radio5g and fpv are what the site draws for the radio and
+the drone (`files` in js/site.js).
 """
 
 SITE = ("jet", "heli", "drone", "radio", "car", "speaker", "mark")
-SPARE = ("board", "radio5g")
+SPARE = ("board", "radio5g", "fpv")
 ALL = SITE + SPARE
