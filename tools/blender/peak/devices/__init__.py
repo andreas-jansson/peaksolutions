@@ -5,6 +5,6 @@ SITE is what the site shows, in order (index.html has the same list, with the
 text that goes with each; it draws the radio from radio5g); SPARE are kept buildable but are not on the site.
 """
 
-SITE = ("jet", "heli", "drone", "radio", "car", "speaker", "release", "mark")
+SITE = ("jet", "heli", "drone", "radio", "car", "speaker", "mark")
 SPARE = ("board", "radio5g")
 ALL = SITE + SPARE
