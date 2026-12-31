@@ -1,7 +1,7 @@
-// Ten designs of the stop "Contact". Each is the site itself with only that changed.
-// This reads index.html and js/site.js and writes contact-1.html to contact-10.html, index.html and site.js here.
+// Ten designs of the particles round a device, and ten of the stop "Contact". Each is the site itself with only that changed.
+// This reads index.html and js/site.js and writes particles-1.html to contact-10.html, index.html and site.js here.
 //   node options/build.mjs        after a change to the site, or to a design
-import { readFileSync, writeFileSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { contact } from './words.mjs';
+import { readFileSync, writeFileSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { particles, contact } from './words.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), read = (f) => readFileSync(path.join(here, '..', f), 'utf8'), write = (f, s) => writeFileSync(path.join(here, f), s);
 const swap = (s, a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error(`${n} times: ${String(a).slice(0, 90)}`); return s.replace(a, () => b); };
 
@@ -17,25 +17,33 @@ js = swap(js, 'apart: { radio: { asic_board', 'apart: { ...OPT.apart, radio: { a
 js = swap(js, "field: cfg.ink?.field || 'float field", "field: OPT.field || 'float field");
 js = swap(js, '  setup(a) { a.floor =', '  async setup(a) { a.ahead = a.ahead || []; await OPT.setup(a); a.floor ='); js = swap(js, '.42 * (1 - a.trip) * (1 - a.open * .5); },', '.42 * (1 - a.trip) * (1 - a.open * .5); OPT.frame(a); },');
 js = swap(js, "  quiet: 'smoothstep", "  arrive(i, a) { OPT.arrive?.(i, a); },\n  quiet: 'smoothstep");
+// the particles: a place of their own for the points round a whole device (particles.js), in place of the ones of the site
+js = swap(js, 'const swarm = F.cloud(N, { trail: SW.trail, steps: SW.steps, dot: SW.dot, uniforms: {', 'const swarm = F.cloud(N, { trail: SW.trail, steps: SW.steps, dot: SW.dot, uniforms: { ...(OPT.uniforms?.(THREE) || {}),');
+js = swap(js, 'move: `${HELP} ${WORK} ${AGE}\n', 'move: `${HELP} ${WORK} ${AGE} ${OPT.head?.() || "float styled = 0., sA = 0., sZ = 1., sH = -1., roof = 1., calmed = 1.; vec3 style(float sd) { return vec3(0.); }"}\n');
+js = swap(js, ': sd > .36 ? (mD * vec4(work(a, b, c, sd), 1.)).xyz', ': styled > .5 ? style(sd) : sd > .36 ? (mD * vec4(work(a, b, c, sd), 1.)).xyz');
+js = swap(js, 'if (mode > 0) { float l = age(a, b); al *=', 'if (mode > 0) { float l = age(a, b); if (styled > .5) { vec4 q0 = projectionMatrix * viewMatrix * vec4(p, 1.); float m = on * (1. - trip); al = mix(al, sA * calmed * (1. - smoothstep(roof - .06, roof + .01, q0.y / q0.w)), m); z *= mix(1., sZ, m); if (sH > -.5) { gHue = mix(gHue, sH, m); c = hue(gHue); } else if (sH < -1.5) c = mix(c, vec3(.043, .047, .07), m); } else { al *=');
+js = swap(js, 'on * (1. - trip)); }\n          float j = onLink(sd)', 'on * (1. - trip)); } }\n          float j = onLink(sd)');
+js = swap(js, 'U.share.value = f?.share && isDevice[st] ? f.share : 0;', 'U.share.value = f?.share && isDevice[st] ? (OPT.share ? OPT.share(k, f.share) : f.share) : 0;');
 write('site.js', `// Written by build.mjs from js/site.js. Do not edit.\n${js}`);
 
 /* ---------- the pages ---------- */
-const page = read('index.html'), sets = { contact }, ID = { contact: 'contact' };
+const page = read('index.html'), sets = { particles, contact }, ID = { particles: 'jet', contact: 'contact' };
 for (const [set, list] of Object.entries(sets)) list.forEach((d, i) => { const a = page.indexOf(`<section id="${ID[set]}"`), z = page.indexOf('</section>', a), key = `${set[0]}${i + 1}`;
-  let h = page.slice(0, a) + `<section id="${set}" class="wide opt" data-stop="${d.stop}" data-name="Contact">\n${d.html.trim()}\n` + page.slice(z);
-  h = swap(h, '<html lang="en">', `<html lang="en" data-set="${ID[set]}" data-option="${key}">`).replace(/(href|src)="(css|js|assets|favicon\.svg)/g, '$1="../$2'); h = swap(h, '<title>', `<title>${i + 1} ${d.name} · `);
-  h = swap(h, '<link rel="stylesheet" href="../css/site.css">', '<link rel="stylesheet" href="../css/site.css">\n<link rel="stylesheet" href="options.css">'); h = swap(h, '<script src="../js/site.js" defer></script>', `<script src="kit.js" defer></script>\n<script src="${set}.js" defer></script>\n<script src="site.js" defer></script>`);
+  let h = set === 'particles' ? page : page.slice(0, a) + `<section id="${set}" class="wide opt" data-stop="${d.stop}" data-name="Contact">\n${d.html.trim()}\n` + page.slice(z);
+  h = swap(h, '<html lang="en">', `<html lang="en" data-set="${set}" data-option="${key}">`).replace(/(href|src)="(css|js|assets|favicon\.svg)/g, '$1="../$2'); h = swap(h, '<title>', `<title>${i + 1} ${d.name} · `);
+  h = swap(h, '<link rel="stylesheet" href="../css/site.css">', '<link rel="stylesheet" href="../css/site.css">\n<link rel="stylesheet" href="options.css">'); h = swap(h, '<script src="../js/site.js" defer></script>', `${set === 'particles' ? '<script src="particles.js" defer></script>\n<script src="particle-designs.js" defer></script>' : `<script src="kit.js" defer></script>\n<script src="${set}.js" defer></script>`}\n<script src="site.js" defer></script>`);
   h = swap(h, '</body>', `<nav class="step" aria-label="Designs"><a href="${set}-${(i + list.length - 1) % list.length + 1}.html?at=${ID[set]}" aria-label="Previous design">←</a><a href="index.html#${set}"><b>${i + 1}</b> ${d.name}</a><a href="${set}-${(i + 1) % list.length + 1}.html?at=${ID[set]}" aria-label="Next design">→</a></nav>\n</body>`);
   write(`${set}-${i + 1}.html`, h.replace('<!doctype html>', '<!doctype html>\n<!-- Written by build.mjs from index.html. Do not edit. -->')); });
 
-const cards = (set, list) => `<ol>\n${list.map((d, i) => `<li><a href="${set}-${i + 1}.html?at=${set}"><img src="pics/${set}-${i + 1}.jpg" alt="" width="1440" height="900" loading="lazy"><h3><b>${i + 1}</b>${d.name}</h3><p>${d.idea}</p></a></li>`).join('\n')}\n</ol>`;
+const REST = { heli: 'Helicopter', drone: 'Drone', radio: '5G radio', car: 'Car', speaker: 'Speaker' };   // the other devices, as small pictures under a design of the particles
+const cards = (set, list) => `<ol>\n${list.map((d, i) => `<li><a href="${set}-${i + 1}.html?at=${ID[set]}"><img src="pics/${set}-${i + 1}.jpg" alt="" width="1440" height="900" loading="lazy"><h3><b>${i + 1}</b>${d.name}</h3><p>${d.idea}</p></a>${set === 'particles' ? `<div class="rest">${Object.entries(REST).map(([k, t]) => `<a href="${set}-${i + 1}.html?at=${k}"><img src="pics/${set}-${i + 1}-${k}.jpg" alt="" width="480" height="300" loading="lazy">${t}</a>`).join('')}</div>` : ''}</li>`).join('\n')}\n</ol>`;
 write('index.html', `<!doctype html>
 <!-- Written by build.mjs. Do not edit. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact, ten designs · Peak Solutions</title>
+<title>Particles and Contact, ten designs each · Peak Solutions</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,15 +54,21 @@ h1, h2, h3 { color: #0b0c12; font-weight: 500; letter-spacing: -.03em; line-heig
 ol { list-style: none; padding: 0; margin-top: clamp(26px, 3vw, 44px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: clamp(34px, 4vw, 60px) clamp(20px, 2.6vw, 40px); }
 li a { color: inherit; text-decoration: none; display: block; } img { display: block; width: 100%; height: auto; border: 1px solid #dfe1e8; transition: border-color .25s; } li a:hover img { border-color: #0b0c12; } a:focus-visible { outline: 3px solid #1f47ff; outline-offset: 6px; }
 h3 { font-size: 25px; margin-top: 16px; } h3 b { font-weight: 500; color: #9ea3b2; margin-right: 10px; } li p { margin-top: 7px; max-width: 42em; }
+.rest { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 16px; } .rest a { font-size: 13.5px; line-height: 1.3; } .rest img { margin-bottom: 6px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Contact.</h1>
-  <p>Ten designs that tell the company why it should get in touch, and give it one clear way to do it. Every one is the real site, moving. Open one and go between them with <kbd>←</kbd> and <kbd>→</kbd>. They are made for a computer screen; the one you choose gets its phone layout when it is built in.</p>
+  <h1>Particles.</h1>
+  <p>Ten things the particles can do round an assembled device. The loose dots that clung to the body are gone in all of them; what is left has a shape and a reason. Only that is changed; the exploded views, the flights and the text are those of the site. Every picture opens the real site at that device. Go between the designs with <kbd>←</kbd> and <kbd>→</kbd>; the device stays the same. The ten designs of <a href="#contact">Contact</a> are further down.</p>
 </header>
+<main id="particles">
+${cards('particles', particles)}
+<h2 id="contact">Contact.</h2>
+<p>Ten designs that tell the company why it should get in touch, and give it one clear way to do it. They are made for a computer screen; the one you choose gets its phone layout when it is built in.</p>
 ${cards('contact', contact)}
+</main>
 </body>
 </html>
 `);
-console.log(`${contact.length} designs`);
+console.log(`${particles.length} + ${contact.length} designs`);

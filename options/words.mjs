@@ -3,6 +3,19 @@ const each = (list, f) => list.map(f).join('\n');
 const MAIL = 'andreas.jansson@peaksolutions.com', mail = (subject, text, cls = 'cta') => `<a class="${cls}" href="mailto:${MAIL}?subject=${encodeURIComponent(subject)}">${text}</a>`;
 const foot = `<div class="foot"><p class="links"><a id="mail" href="mailto:${MAIL}">${MAIL}</a><a href="https://www.linkedin.com/in/andreas-jansson-1b14b6163/">LinkedIn</a><a href="https://github.com/andreas-jansson">GitHub</a></p><footer>Peak Solutions AB · Org.nr 559575-8383 · © <span id="year">2026</span> · Postiljonsvägen 31, 122 47 Enskede, Sweden</footer></div>`;
 
+// The particles: name and idea.
+export const particles = [
+  { name: 'Section', idea: 'A sheet of light passes through the device and draws its cross-sections, the way a scanner measures a part.' },
+  { name: 'Three views', idea: 'The points draw the front and the top of the device beside it, to one scale, as on a drawing sheet. The device itself stays clean.' },
+  { name: 'Wind tunnel', idea: 'Lines of smoke follow the true shape of the body, as in an aerodynamics test.' },
+  { name: 'Pins', idea: 'A bed of fine threads carries the device. Each one ends exactly where the body begins.' },
+  { name: 'Echo', idea: 'Lines at even distances round the silhouette, with a wave running outward through them. Nothing touches the device.' },
+  { name: 'Dot shadow', idea: 'The shadow becomes an exact grid of dots, larger where it is deeper, with rings of light running through it.' },
+  { name: 'Field lines', idea: 'Loops run from one end of the device to the other, as round a magnet, with light travelling along them.' },
+  { name: 'One line', idea: 'A single light runs round the outline of the device with a long tail. The least there can be.' },
+  { name: 'Half software', idea: 'Solid hardware in front, ordered data behind, and a seam that moves between them. One product.' },
+  { name: 'Traces', idea: 'Every device leaves the trace of what it does: wing-tip vortices, rotor paths, radio waves, light trails, sound.' },
+];
 export const contact = [
   { name: 'Familiar situations', stop: 'radio', idea: 'The company recognises its own problem, sees where it has been solved before, and writes about exactly that.', html: `
   <h2>Does this sound familiar?</h2>
