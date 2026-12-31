@@ -98,5 +98,5 @@
       else if (B.x < 1.5) { float s = A.w, r = .012 + .085 * pow(s, .7), g = B.y * 6.2832 + B.z * (s * 20. + tm * 5.); p += vec3(-s * 1.25, sin(g) * r - .05 * s, cos(g) * r + B.z * -.05 * s); float q = fract(s * 1.4 - tm * .5 + B.y); sA = pow(1. - s, 1.3) * smoothstep(0., .03, s) * (.34 + .5 * pow(q, 5.)); }
       else if (B.x < 3.5) { float s = A.w, g = B.z - spin * B.w + sign(B.w) * s * ${(TAU * 1.5).toFixed(3)}, r = B.y * (1. - .10 * s); p = vec3(A.x + cos(g) * r, A.y - s * .62 * mix(.55, 1., step(.6, B.y)), A.z + sin(g) * r); sA = .80 * pow(1. - s, 1.5) * smoothstep(0., .02, s); }
       else if (B.x < 4.5) { float l = fract(B.y + tm * .085), r = .50 + 1.15 * l, g = A.w * .62; p += vec3(B.z * cos(g) * r, sin(g) * r, -.12); sA = .85 * smoothstep(0., .12, l) * pow(1. - l, 1.2) * smoothstep(1., .82, abs(A.w)); }
-      else { float x = B.y, h = .05 + .30 * abs(sin(x * 5.3 - tm * 1.3) * .55 + sin(x * 11.7 + tm * 2.1) * .30 + sin(x * 23. - tm * 3.1) * .22); p.y += A.w * h * B.z; sA = .85 * B.z; }` };
+      else { float x = B.y, h = .05 + .30 * abs(sin(x * 5.3 - tm * .6) * .55 + sin(x * 11.7 + tm * .9) * .30 + sin(x * 23. - tm * 1.3) * .22); p.y += A.w * h * B.z; sA = .85 * B.z; }` };
 })();
