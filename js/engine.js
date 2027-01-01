@@ -99,7 +99,7 @@ window.INK = async (o) => {
     const chip = info.asic?.mid, anchors = {}; for (const T of Object.values(tracks)) { const q = T.all[0].map((v, i) => T.all.reduce((s, l) => s.add(l[i].distanceTo(v) < l[63 - i].distanceTo(v) ? l[i] : l[63 - i]), V()).divideScalar(T.all.length)); if (chip && q[0].distanceTo(chip) > q[63].distanceTo(chip)) q.reverse(); if (T.way === 'r') q.reverse(); T.pts = q; delete T.all; T.off = info[T.part].off; T.ord = info[T.part].ord; }
     for (const g of new Set(Object.values(tracks).map((t) => t.group))) { const l = Object.values(tracks).filter((t) => t.group === g), T = l[l.length >> 1]; anchors[`lane_${g}`] = { name: `lane_${g}`, id: 0, mid: T.pts[32].clone(), off: T.off, ord: T.ord }; }
     const penAt = (t, into = V()) => { const j = idx[Math.max(0, Math.min(nL - 1, Math.floor(t * nL)))] * 3; return into.set(L.b[j], L.b[j + 1], L.b[j + 2]).applyMatrix4(U.M.value); };
-    return { id, obj, U, parts, info, tracks, anchors, sample, penAt, fill, hull, lines, shell, low: (box.min.y - c.y) / far };
+    return { id, obj, U, parts, info, norm, tracks, anchors, sample, penAt, fill, hull, lines, shell, low: (box.min.y - c.y) / far };
   })());
 
   /* ---------- the points ---------- */

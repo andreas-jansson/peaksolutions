@@ -3,6 +3,15 @@ const each = (list, f) => list.map(f).join('\n');
 const MAIL = 'andreas.jansson@peaksolutions.com', mail = (subject, text, cls = 'cta') => `<a class="${cls}" href="mailto:${MAIL}?subject=${encodeURIComponent(subject)}">${text}</a>`;
 const foot = `<div class="foot"><p class="links"><a id="mail" href="mailto:${MAIL}">${MAIL}</a><a href="https://www.linkedin.com/in/andreas-jansson-1b14b6163/">LinkedIn</a><a href="https://github.com/andreas-jansson">GitHub</a></p><footer>Peak Solutions AB · Org.nr 559575-8383 · © <span id="year">2026</span> · Postiljonsvägen 31, 122 47 Enskede, Sweden</footer></div>`;
 
+// The tools of the Lab: name, idea, and the models each one needs.
+export const tools = [
+  { name: 'In the same light', load: ['iron', 'caliper', 'cutters'], idea: 'A soldering iron, a caliper and cutters, modelled like the devices. Black, with light along the edges, and they turn a little with the pointer.' },
+  { name: 'Measured', load: ['caliper'], idea: 'One digital caliper that measures the project. Choose another, and the jaw slides to its height while the display counts along.' },
+  { name: 'On the scope', load: ['scope'], idea: 'A handheld oscilloscope with a live signal. It shows what the chosen project runs on: CAN bus, DSHOT600 or I2S.' },
+  { name: 'In its place', load: ['tray', 'pen', 'driver', 'cutters', 'tweezers', 'hexkey'], idea: 'A black tray with a recess cut for every tool. The one the project needs lifts out of its place.' },
+  { name: 'Taken apart', load: ['iron'], idea: 'One soldering iron, large and in parts, like the exploded views of the devices. Heat runs through the element to the tip.' },
+];
+
 // The particles: name and idea.
 export const particles = [
   { name: 'Section', idea: 'A sheet of light passes through the device and draws its cross-sections, the way a scanner measures a part.' },

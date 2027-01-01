@@ -28,3 +28,5 @@
 
 /* these are made for a computer screen: the design that is chosen gets its layout for phones when it is built into the site */
 @media (max-width: 900px) { .step { display: none; } .opt { padding-top: 78px; padding-bottom: 20px; } .foot { position: static; margin-top: 26px; } }
+/* the tools of the Lab (tools.js): models in place of the drawn ones, and the lines of the caliper */
+[data-set="tools"] .bench svg { display: none; } .gauge { position: absolute; left: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(214,221,245,0), rgba(214,221,245,.55) 18%, rgba(214,221,245,.55)); }

@@ -419,7 +419,7 @@
   ink: { base: '../', ...OPT.ink, hw: 0, xray: true, files: { radio: 'radio5g', drone: 'fpv', ...OPT.files }, veiled: { ...OPT.veiled, radio: ['radome', 'array', 'gasket', 'filter', 'shield'] },
     // parts that go somewhere else than straight out when a device comes apart (right, up, towards the eye)
     apart: { ...OPT.apart, radio: { asic_board: [0, .02, .40], asic: [0, .02, .66], shield: [0, .10, .78], cpri_sfp: [0, -.20, .40], body: [-.70, .04, -.75], port_panel: [-.70, -.20, -.75], handle: [-.70, .20, -.75], heatsink: [-.84, .04, -1.1], bracket: [-.94, .04, -1.3], clamp: [-1.0, .04, -1.4], mast: [-1.06, .04, -1.5], rf_connectors: [-.70, -.36, -.75], filter: [.60, .02, -.75], gasket: [.68, .02, -.60], radome: [.76, .02, -.45], array: [.86, .02, -.28], screws: [.98, .02, -.10] } }, lamp: [-.35, 1, .42],
-    line: 'vec4 line(vec3 c, vec3 w, vec2 m) { float own = step(.25, max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b))); return vec4(mix(vec3(.20, .22, .30), c, own), mix(.26, 1., own)); }',
+    line: OPT.inkLine || 'vec4 line(vec3 c, vec3 w, vec2 m) { float own = step(.25, max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b))); return vec4(mix(vec3(.20, .22, .30), c, own), mix(.26, 1., own)); }',
     skin: `vec3 skin(Bit b) {
       vec3 r = reflect(-b.v, b.n), c, h = hue(.5 + (b.w.x - near.x) * .36 - (b.w.y - near.y) * .25); float f = pow(1. - max(dot(b.n, b.v), 0.), 4.), up = .5 + .5 * b.n.y, lit = mix(.74, 1., b.sun), e = room(r);
       if (b.mat < .5) c = vec3(.955, .96, .975) * (.76 + .26 * up) * lit * mix(.86, 1., b.tone) + (.035 + .42 * f) * e * .55;
@@ -428,7 +428,7 @@
       else if (b.mat < 3.5) c = vec3(.035, .04, .06) + (.13 + .7 * f) * e;
       else c = vec3(.075, .085, .13) * (.6 + .6 * lit) + (.06 + .3 * f) * e;
       c *= mix(vec3(.40, .45, .60), vec3(1.), b.ao); float gap = smoothstep(.12, .75, 1. - b.ao);
-      c = mix(c, h * 1.15, gap * glow * .85); c = mix(c, h * (.55 + .6 * e), owned(b.part) * mineK * .34); ${NIGHT.skin} return mix(c, h, b.picked * .5); }`, uniforms: { ...NIGHT.ink.uniforms, ...OPT.ink?.uniforms }, head: NIGHT.ink.head + (OPT.ink?.head || '') },
+      c = mix(c, h * 1.15, gap * glow * .85); c = mix(c, h * (.55 + .6 * e), owned(b.part) * mineK * .34); ${NIGHT.skin} ${OPT.skinEnd || ''} return mix(c, h, b.picked * .5); }`, uniforms: { ...NIGHT.ink.uniforms, ...OPT.ink?.uniforms }, head: NIGHT.ink.head + (OPT.ink?.head || '') },
   // where a device stands at its stop, and how it is turned. The jet: nose down to the right and a little towards
   // you, rolled so that the top of both wings shows.
   view: (i, id, t, a, dev) => i && !dev ? { x: t ? 0 : id === 'heli' ? .42 : .46, y: t ? .5 : -.02, size: t ? (id === 'heli' ? .32 : .34) : id === 'board' ? .50 : id === 'heli' ? .53 : .58, ...(id === 'heli' ? { reach: t ? .34 : .5 } : {}), ry: id === 'mark' ? -.1 : 0, wait: { x: t ? .6 : .84, y: t ? .8 : .56, size: .11 } }

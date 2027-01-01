@@ -20,7 +20,7 @@ sys.dont_write_bytecode = True                                 # no __pycache__ 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy                                                     # noqa: E402
 from peak import lib, preview                                  # noqa: E402
-from peak.devices import ALL                                   # noqa: E402
+from peak.devices import ALL, BENCH                         # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 shots = None
@@ -31,7 +31,7 @@ if "--preview" in args:
 blend = "--blend" in args
 args = [a for a in args if a != "--blend"]
 out = args[0] if args else os.getcwd()
-names = args[1:] or [n for n in ALL if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "peak", "devices", n + ".py"))]
+names = args[1:] or [n for n in ALL if n not in BENCH and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "peak", "devices", n + ".py"))]
 unknown = [n for n in names if n not in ALL]
 if unknown:
     sys.exit(f"Unknown device(s): {', '.join(unknown)}. Known: {', '.join(ALL)}")

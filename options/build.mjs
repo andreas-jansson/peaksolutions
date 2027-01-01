@@ -1,7 +1,7 @@
-// Ten designs of the particles round a device, and ten of the stop "Contact". Each is the site itself with only that changed.
-// This reads index.html and js/site.js and writes particles-1.html to contact-10.html, index.html and site.js here.
+// Five designs of the tools in the Lab, ten of the particles round a device, and ten of the stop "Contact". Each is the site itself with only that changed.
+// This reads index.html and js/site.js and writes tools-1.html to contact-10.html, index.html and site.js here.
 //   node options/build.mjs        after a change to the site, or to a design
-import { readFileSync, writeFileSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { particles, contact } from './words.mjs';
+import { readFileSync, writeFileSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { tools, particles, contact } from './words.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), read = (f) => readFileSync(path.join(here, '..', f), 'utf8'), write = (f, s) => writeFileSync(path.join(here, f), s);
 const swap = (s, a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error(`${n} times: ${String(a).slice(0, 90)}`); return s.replace(a, () => b); };
 
@@ -25,26 +25,28 @@ js = swap(js, ': sd > .36 ? (mD * vec4(work(a, b, c, sd), 1.)).xyz', ': styled >
 js = swap(js, 'if (mode > 0) { float l = age(a, b); al *=', 'if (mode > 0) { float l = age(a, b); if (styled > .5) { vec4 q0 = projectionMatrix * viewMatrix * vec4(p, 1.); float m = on * (1. - trip); al = mix(al, sA * calmed * (1. - smoothstep(roof - .06, roof + .01, q0.y / q0.w)), m); z *= mix(1., sZ, m); if (sH > -.5) { gHue = mix(gHue, sH, m); c = hue(gHue); } else if (sH < -1.5) c = mix(c, vec3(.043, .047, .07), m); } else { al *=');
 js = swap(js, 'on * (1. - trip)); }\n          float j = onLink(sd)', 'on * (1. - trip)); } }\n          float j = onLink(sd)');
 js = swap(js, 'U.share.value = f?.share && isDevice[st] ? f.share : 0;', 'U.share.value = f?.share && isDevice[st] ? (OPT.share ? OPT.share(k, f.share) : f.share) : 0;');
+// the tools: a paint of their own, and brighter lines (tools.js)
+js = swap(js, '${NIGHT.skin} return mix(', "${NIGHT.skin} ${OPT.skinEnd || ''} return mix("); js = swap(js, "line: 'vec4 line(", "line: OPT.inkLine || 'vec4 line(");
 write('site.js', `// Written by build.mjs from js/site.js. Do not edit.\n${js}`);
 
 /* ---------- the pages ---------- */
-const page = read('index.html'), sets = { particles, contact }, ID = { particles: 'jet', contact: 'contact' }, WITH = { particles: ['particles', 'particle-designs'], contact: ['kit', 'contact'] };
+const page = read('index.html'), sets = { tools, particles, contact }, ID = { tools: 'lab', particles: 'jet', contact: 'contact' }, WITH = { tools: ['models/iron', 'models/pen', 'models/caliper', 'models/cutters', 'models/tweezers', 'models/driver', 'models/hexkey', 'models/scope', 'models/tray', 'tools'], particles: ['particles', 'particle-designs'], contact: ['kit', 'contact'] };
 for (const [set, list] of Object.entries(sets)) list.forEach((d, i) => { const a = page.indexOf(`<section id="${ID[set]}"`), z = page.indexOf('</section>', a), key = `${set[0]}${i + 1}`;
   let h = set !== 'contact' ? page : page.slice(0, a) + `<section id="${set}" class="wide opt" data-stop="${d.stop}" data-name="Contact">\n${d.html.trim()}\n` + page.slice(z);
   h = swap(h, '<html lang="en">', `<html lang="en" data-set="${set}" data-option="${key}"${set === 'contact' ? ' data-day' : ''}>`).replace(/(href|src)="(css|js|assets|favicon\.svg)/g, '$1="../$2'); h = swap(h, '<title>', `<title>${i + 1} ${d.name} · `);
-  h = swap(h, '<link rel="stylesheet" href="../css/site.css">', `<link rel="stylesheet" href="../css/site.css">\n<link rel="stylesheet" href="options.css">`); h = swap(h, '<script src="../js/site.js" defer></script>', `${WITH[set].map((f) => `<script src="${f}.js" defer></script>`).join('\n')}\n<script src="site.js" defer></script>`);
+  h = swap(h, '<link rel="stylesheet" href="../css/site.css">', `<link rel="stylesheet" href="../css/site.css">\n<link rel="stylesheet" href="options.css">`); h = swap(h, '<script src="../js/site.js" defer></script>', `${WITH[set].filter((f) => !f.startsWith('models/') || d.load.includes(f.slice(7))).map((f) => `<script src="${f}.js" defer></script>`).join('\n')}\n<script src="site.js" defer></script>`);
   h = swap(h, '</body>', `<nav class="step" aria-label="Designs"><a href="${set}-${(i + list.length - 1) % list.length + 1}.html?at=${ID[set]}" aria-label="Previous design">←</a><a href="index.html#${set}"><b>${i + 1}</b> ${d.name}</a><a href="${set}-${(i + 1) % list.length + 1}.html?at=${ID[set]}" aria-label="Next design">→</a></nav>\n</body>`);
   write(`${set}-${i + 1}.html`, h.replace('<!doctype html>', '<!doctype html>\n<!-- Written by build.mjs from index.html. Do not edit. -->')); });
 
 const REST = { heli: 'Helicopter', drone: 'Drone', radio: '5G radio', car: 'Car', speaker: 'Speaker' };   // the other devices, as small pictures under a design of the particles
-const cards = (set, list) => `<ol>\n${list.map((d, i) => `<li><a href="${set}-${i + 1}.html?at=${ID[set]}"><img src="pics/${set}-${i + 1}.jpg" alt="" width="1440" height="900" loading="lazy"><h3><b>${i + 1}</b>${d.name}</h3><p>${d.idea}</p></a>${set !== 'contact' ? `<div class="rest">${Object.entries(REST).map(([k, t]) => `<a href="${set}-${i + 1}.html?at=${k}"><img src="pics/${set}-${i + 1}-${k}.jpg" alt="" width="480" height="300" loading="lazy">${t}</a>`).join('')}</div>` : ''}</li>`).join('\n')}\n</ol>`;
+const cards = (set, list) => `<ol>\n${list.map((d, i) => `<li><a href="${set}-${i + 1}.html?at=${ID[set]}"><img src="pics/${set}-${i + 1}.jpg" alt="" width="1440" height="900" loading="lazy"><h3><b>${i + 1}</b>${d.name}</h3><p>${d.idea}</p></a>${set === 'particles' ? `<div class="rest">${Object.entries(REST).map(([k, t]) => `<a href="${set}-${i + 1}.html?at=${k}"><img src="pics/${set}-${i + 1}-${k}.jpg" alt="" width="480" height="300" loading="lazy">${t}</a>`).join('')}</div>` : ''}</li>`).join('\n')}\n</ol>`;
 write('index.html', `<!doctype html>
 <!-- Written by build.mjs. Do not edit. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Particles and Contact, ten designs each · Peak Solutions</title>
+<title>Tools, Particles and Contact · Peak Solutions</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,10 +62,13 @@ h3 { font-size: 25px; margin-top: 16px; } h3 b { font-weight: 500; color: #9ea3b
 </head>
 <body>
 <header>
-  <h1>Particles.</h1>
-  <p>Ten things the particles can do round an assembled device. The loose dots that clung to the body are gone in all of them; what is left has a shape and a reason. Only that is changed; the exploded views, the flights and the text are those of the site. Every picture opens the real site at that device. Go between the designs with <kbd>←</kbd> and <kbd>→</kbd>. Further down: <a href="#contact">Contact</a>.</p>
+  <h1>The tools of the Lab.</h1>
+  <p>Five designs. The tools are 3D models now, drawn with the same light as the devices. Every picture opens the real site at the Lab; choose another project there to see what the tools do. Go between the designs with <kbd>←</kbd> and <kbd>→</kbd>. Further down: <a href="#particles">Particles</a> and <a href="#contact">Contact</a>.</p>
 </header>
-<main id="particles">
+<main id="tools">
+${cards('tools', tools)}
+<h2 id="particles">Particles.</h2>
+<p>Ten things the particles can do round an assembled device. The loose dots that clung to the body are gone in all of them; what is left has a shape and a reason. Only that is changed; the exploded views, the flights and the text are those of the site. Every picture opens the real site at that device.</p>
 ${cards('particles', particles)}
 <h2 id="contact">Contact.</h2>
 <p>Ten designs that tell the company why it should get in touch, and give it one clear way to do it. They were drawn for a white page, so they are shown on one; the one you choose is redrawn for the dark second half, and gets its phone layout.</p>

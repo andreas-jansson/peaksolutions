@@ -17,6 +17,7 @@ same GLB as base64, so the page also works opened straight from disk).
     peak/lib.py           primitives, parts, lines, export
     peak/preview.py       the pictures --preview renders
     peak/devices/         one module per device; __init__.py lists them
+    peak/bench.py         what the tools of the Lab share (iron, caliper, scope and so on; built only by name)
 
 ## Looking at a device
 
