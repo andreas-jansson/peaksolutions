@@ -1,17 +1,3 @@
-// The second half of the page: Process, Services, Track record, Lab and Contact.
-export const second = [
-  { name: 'Lights out', pic: 'services', idea: 'After the last device the page goes black, and the devices are lit from the edge. The simplest way to break the page in two.' },
-  { name: 'Two halves', pic: 'lab', idea: 'Half the page is black, half is white, and they change sides at every section. What crosses the line turns from a product into its drawing.' },
-  { name: 'Blueprint', pic: 'lab', idea: 'A blue drawing sheet with a frame and a title block. The devices become line drawings, the process a flow chart and the track record a revision table.' },
-  { name: 'Logic analyser', pic: 'services', idea: 'No devices at all: every line is a channel with its own signal. In Contact, what you type goes out on the wire bit by bit.' },
-  { name: 'Data sheet', pic: 'lab', idea: 'Grey paper, black bars and tables, like the data sheet of a component. Everything can be read at once; nothing folds away.' },
-  { name: 'The window', pic: 'services', idea: 'The white world becomes a picture on a black page, and the picture changes format: a strip, a tall one, a square.' },
-  { name: 'Large type', pic: 'services', idea: 'The words fill the page, and a black band marks the one that is on. In Process the black moves across the page as the work gets done.' },
-  { name: 'Colour', pic: 'services', idea: 'Each section has one of the colours of the particles to itself. The colour opens like an iris from the next device.' },
-  { name: 'Binder', pic: 'record', idea: 'Five sheets stand side by side, in black, grey and white. One is open; the others show their backs and can be pressed.' },
-  { name: 'Close-up', pic: 'record', idea: 'Black machines in the dark, very near, and only their edges catch the light. Small words, large objects.' },
-];
-
 // The words of the ten designs of Contact: name and idea (for the board), the device of the stop, and what stands in the section.
 const each = (list, f) => list.map(f).join('\n');
 const MAIL = 'andreas.jansson@peaksolutions.com', mail = (subject, text, cls = 'cta') => `<a class="${cls}" href="mailto:${MAIL}?subject=${encodeURIComponent(subject)}">${text}</a>`;

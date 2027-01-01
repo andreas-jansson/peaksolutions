@@ -1,6 +1,7 @@
 // Written by build.mjs from js/site.js. Do not edit.
 /* The page: a flight from device to device. The words are in index.html, the look in css/site.css, the drawing in
- * js/engine.js. Each <section> is one stop; data-stop says what stands there (js/models/<name>.js, or a shape of points).
+ * js/engine.js, and the dark second half in js/night.js. Each <section> is one stop; data-stop says what stands there
+ * (js/models/<name>.js, or a shape of points).
  *
  * Moving on: one gesture is one stop. Going further than the next stop, by scrolling on or from the menu, does not fly
  * past everything between: it dives into the stream of points and comes out at the last leg (see "the way there").
@@ -149,18 +150,17 @@
   })();
 
   /* ---------- the process: four steps ---------- */
-  // The word of the step stands behind the drone, as large as the page. It runs by itself, EACH seconds a step, until the
+  // The drone goes through the four steps. It runs by itself, EACH seconds a step, until the
   // visitor picks one (then it stays there). frame() gives the step, or -1 away from the stop: 0 a drawing in points, 1 the
   // parts come together, 2 a line tests it, 3 it flies.
   const work = (() => {
-    const EACH = 4.4, at = secs.findIndex((s) => $('.steps', s)), s = secs[at], items = $$('.steps li', s), layer = (c, before) => { const e = document.createElement('div'); e.className = c; e.setAttribute('aria-hidden', 'true'); before ? $('#stage').before(e) : $('#stage').after(e); return e; };
-    const giant = layer('giant', true), beam = layer('beam'), words = items.map((e) => { const w = document.createElement('span'); w.textContent = $('button', e).textContent; giant.append(w); return w; }); let i = 0, f = 0, stay = false, said = -1;
-    const say = () => { if (i === said) return; said = i; items.forEach((e, k) => { e.classList.toggle('on', k === i); e.classList.toggle('done', k < i); }); words.forEach((e, k) => { e.classList.toggle('on', k === i); e.classList.toggle('past', k < i); }); };
+    const EACH = 4.4, at = secs.findIndex((s) => $('.steps', s)), s = secs[at], items = $$('.steps li', s), beam = document.createElement('div'); beam.className = 'beam'; beam.setAttribute('aria-hidden', 'true'); $('#stage').after(beam); let i = 0, f = 0, stay = false, said = -1;
+    const say = () => { if (i === said) return; said = i; items.forEach((e, k) => { e.classList.toggle('on', k === i); e.classList.toggle('done', k < i); }); };
     items.forEach((e, k) => $('button', e).addEventListener('click', () => { i = k; f = 0; stay = true; say(); })); say();
-    return { at, giant, get f() { return f; }, view: (t) => ({ x: 0, y: low.matches ? -.06 : t ? -.02 : .05, size: low.matches ? .46 : t ? .34 : .60, rx: -.18, reach: .4, ...(t ? { wait: { x: .60, y: .66, size: .085 } } : {}) }), frame(T, dt) {
-      const d = Math.abs(T - at), k = 1 - RING.step(.02, .46, d); giant.style.opacity = k; if (d > .5) { if (d > .9) { i = 0; f = 0; stay = false; say(); } beam.style.opacity = 0; return -1; }
+    return { at, get f() { return f; }, view: (t) => ({ x: 0, y: low.matches ? -.06 : t ? -.02 : .05, size: low.matches ? .46 : t ? .34 : .60, rx: -.18, reach: .4, ...(t ? { wait: { x: .60, y: .66, size: .085 } } : {}) }), frame(T, dt) {
+      const d = Math.abs(T - at), k = 1 - RING.step(.02, .46, d); if (d > .5) { if (d > .9) { i = 0; f = 0; stay = false; say(); } beam.style.opacity = 0; return -1; }
       if (still) f = stay && i !== 1 ? 1 : .4; else if (d < .05) { f += dt / EACH; if (f >= 1) { if (stay) f = 1; else { f = 0; i = (i + 1) % items.length; say(); } } } s.style.setProperty('--f', stay || still ? 1 : f);
-      const w = W[at], u = w.size * innerHeight / 2, y = (1 - w.y) * innerHeight / 2 + (still ? 0 : -Math.cos(f * Math.PI * 3)) * u * .62; beam.style.opacity = i === 2 ? k * RING.step(0, .06, f) * (stay ? 1 - RING.step(.94, 1, f) : 1) : 0; beam.style.width = `${u * 2.3}px`; beam.style.transform = `translate(${((w.x + 1) * innerWidth / 2 - u * 1.15).toFixed(1)}px, ${(y + lowered).toFixed(1)}px)`; return i; } };
+      const w = W[at], u = w.size * innerHeight / 2, y = (1 - w.y) * innerHeight / 2 + (still ? 0 : -Math.cos(f * Math.PI * 3)) * u * (NIGHT.on ? .36 : .62); beam.style.opacity = i === 2 ? k * RING.step(0, .06, f) * (stay ? 1 - RING.step(.94, 1, f) : 1) : 0; beam.style.width = `${u * 2.3}px`; beam.style.transform = `translate(${((w.x + 1) * innerWidth / 2 - u * 1.15).toFixed(1)}px, ${(y + lowered).toFixed(1)}px)`; return i; } };
   })();
 
   /* ---------- the devices ---------- */
@@ -179,6 +179,8 @@
     if (!i) { const el = $('.offer', secs[0]), H = innerHeight, top = 1 - 2 * (el.offsetTop + el.offsetHeight + Math.max(24, H * .08)) / H; w.size = Math.max(.2, Math.min(w.size, (top + .76) / 1.04)); w.y = Math.min(w.y, top - .40 * w.size); if (low.matches) Object.assign(w, { x: .44, y: -.02, size: .56, reach: .20, wait: { x: -.09, y: .70, size: .085 } }); }
     // the process: in the middle, in front of the word
     if (i === work.at) Object.assign(w, work.view(t));
+    // from here on it is dark, and nearer (js/night.js)
+    { const q = NIGHT.view(secs[i].id, t); if (q) Object.assign(w, q, { wait: { ...w.wait, ...(q.wait || {}) } }); }
     // and here in its ring
     if (i === RS) { const q = ringAt.now = ringAt(); w.x = 2 * q.x / innerWidth - 1; w.y = 1 - 2 * (q.y + q.low * q.R) / innerHeight; w.size = q.R * JET / (innerHeight / 2); w.wait = low.matches ? { x: -.09, y: .70, size: .085 } : { x: .66, y: .30, size: .12 }; } OPT.view(secs[i].id, w); return w; };
   let W = [], pos = [], eyes = [], way = []; const plan = () => {
@@ -278,7 +280,7 @@
     const nextAt = i >= J ? pos[i + 1].clone().lerp(spot(i + 1).p, 1 - ease(u / .5)) : l.set(p.x, p.y, p.z - 9), aimK = i >= J && !still ? ease(u / .30) * (1 - ease((u - .52) / .44)) : 0, reachOut = 5 / Math.max(1, p.z - nextAt.z); S.aimAt.value.copy(nextAt);
     F.cam.lookAt(p.x + (nextAt.x - p.x) * reachOut * aimK + sx * .05, p.y + (nextAt.y - p.y) * reachOut * aimK, p.z - 5); F.cam.rotateZ(flying && i >= J ? Math.sin(Math.PI * 2 * u) * (leg(i) % 2 ? 0.03 : -0.03) : 0); cfg.camera?.({ ...api, T, i, u, trip, time, dt, stop, there }); F.cam.updateMatrixWorld();
     S.rim.value = Math.max(eyes[i].z - pos[i].z, eyes[i + 1].z - pos[i + 1].z) + 2.3;
-    const off = there && tall() ? Math.min(0, Math.round(secs[cur].getBoundingClientRect().top)) : 0; if (off !== lowered) { lowered = off; F.r.domElement.style.transform = ring.c.style.transform = work.giant.style.transform = off ? `translateY(${off}px)` : ''; }
+    const off = there && tall() ? Math.min(0, Math.round(secs[cur].getBoundingClientRect().top)) : 0; if (off !== lowered) { lowered = off; F.r.domElement.style.transform = ring.c.style.transform = off ? `translateY(${off}px)` : ''; }
 
     // the software arriving, and the device coming to life with it
     const t = turn[stop]; if (there || t.tm < 1) t.tm = still ? 1 : Math.min(1, t.tm + dt / 1.1);
@@ -286,7 +288,7 @@
     if (shown !== stop && ready) { if (stop > J || shown > J) { woken = 0; swarm.U.pool.value = 0; if (trip < 0.5 && !still) on = 0; } shown = stop; }
     if (ready) { on = still ? 1 : Math.min(1, on + dt * RISE); woken = still ? 1 : Math.min(1, woken + dt * WAKE); if (on >= 1) swarm.U.pool.value = 0; }
     const ph = work.frame(T, dt), near1 = (a, b, s) => (still ? b : a + (b - a) * (1 - Math.exp(-dt * s)));
-    soft.ink = near1(soft.ink, ph === 0 ? 0 : 1, 4); soft.apart = near1(soft.apart, ph === 1 ? .62 * (1 - ease(work.f * 1.15)) : 0, 5); soft.run = near1(soft.run, ph >= 0 && ph < 3 ? 0 : 1, ph === 3 ? 1.6 : 4);
+    soft.ink = near1(soft.ink, ph === 0 ? 0 : 1, 4); soft.apart = near1(soft.apart, ph === 1 ? (NIGHT.near ? .24 : .62) * (1 - ease(work.f * 1.15)) : 0, 5); soft.run = near1(soft.run, ph >= 0 && ph < 3 ? 0 : 1, ph === 3 ? 1.6 : 4);
     const bump = t.tm < 1 ? 1 - ease(t.tm / .25) * (1 - ease((t.tm - .7) / .3)) : 1, busyNow = soft.run * bump * (1 - ease(open)); live = ease(woken) * ease(on) * busyNow; S.live.value = live; F.LIT.glow.value = live; S.list.value = near1(S.list.value, stop > lastDevice ? 1 : 0, 6); rev += dt * (k === 'drone' ? Math.max(live, open * .16) : live); const spin = rev * (k === 'heli' ? 15 : 24), beat = Math.max(0, Math.sin(time * 12)) * (k === 'speaker' ? Math.max(live, open * .8) : live);
     open += ((cfg.open ? cfg.open(wide) : wide ? 1 : 0) - open) * (still ? 1 : 1 - Math.exp(-dt * 3.2)); if (Q.has('apart')) open = 1;
     if (!drag.on) { drag.ry += drag.vy; drag.rx += drag.vx; drag.vy *= Math.exp(-dt * 4); drag.vx *= Math.exp(-dt * 6); if (time - drag.t > 1.6 || flying) { const q = Math.exp(-dt * (flying ? 5 : 1.4)); drag.rx *= q; drag.ry = (((drag.ry + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) * q; } }
@@ -296,9 +298,9 @@
     const first = Math.max(J, i), used = {}; api.wait = 0;
     const draw = (q, m, ap, here, show = 1, room = 0) => { const d = D[q]; if (!d || used[q] || show < .004) return; used[q] = 1; d.obj.visible = true; d.U.M.value.copy(m); d.U.apart.value = ap; d.U.aside.value = room; d.U.show.value = show; d.U.spin.value = here ? spin : 0; d.U.beat.value = here ? beat : 0; if (here) { d.U.pick.value = held.id; d.U.pickK.value = held.k; } { const l = here && stop >= J && own[stop]; d.U.hot.value.fill(0); if (l) l.forEach((s, h) => { d.U.hot.value[h] = partOf(d, s)?.id || 0; }); d.U.veil.value = here && stop >= J ? ease(woken) * (1 - trip) * (1 - ease(open)) : 0; d.U.mineK.value = l ? ease(woken) * (1 - trip) : 0; } };
     for (let j = first; j <= Math.min(n - 1, first + 2); j++) {
-      const q = turn[j].to, c = ahead[j % 3], isForm = !DEVICE[q], here = j === Math.max(J, stop), w0 = j === J && i < J ? W[i + 1] : W[j], w1 = j === J && i < J ? W[i] : null, wob = still ? 0 : Math.sin(idle / 5 + j) * 0.09, lift = (q === 'drone' || q === 'heli') && here ? live * 0.16 + (still ? 0 : Math.sin(idle * 1.7) * 0.03 * live) : 0; if (!far[q]) continue;
+      const q = turn[j].to, c = ahead[j % 3], isForm = !DEVICE[q], here = j === Math.max(J, stop), w0 = j === J && i < J ? W[i + 1] : W[j], w1 = j === J && i < J ? W[i] : null, wob = still ? 0 : Math.sin(idle / 5 + j) * 0.09, night = (id) => NIGHT.fit(secs[j].id, id), lift = (q === 'drone' || q === 'heli') && here ? live * 0.16 + (still ? 0 : Math.sin(idle * 1.7) * 0.03 * live) : 0; if (!far[q]) continue;
       const wait = j <= first ? 0 : j === first + 1 ? (i < J ? 1 : 1 - ease(u / 0.5)) : 1, s0 = wait ? spot(j) : null, at = pos[j].clone(); let size = 1; if (i < J && j === J + 1) { const a = spot(j, i), b = spot(j, i + 1); s0.p.copy(a.p).lerp(b.p, e); s0.s = mix(a.s, b.s, e); } if (s0) { at.lerp(s0.p, wait); size = mix(1, s0.s, wait); }
-      const po = here && (tall() ? { s: .7, y: .36, ...cfg.pose?.[q]?.phone } : cfg.pose?.[q]) || {}, ok = here ? ease(open) : 0, own = (id) => F.place(id, { x: at.x + (po.x || 0) * ok, y: at.y + lift + (po.y || 0) * ok, z: at.z, s: size * mix(1, po.s || 1, ok) * (DEVICE[id] ? 1 : .92), ry: wob + (j === work.at && !still ? time * .12 % (Math.PI * 2) : 0) + (w1 ? mix(w1.ry, w0.ry, e) : w0.ry) + (po.ry || 0) * ok + (here ? lx * 0.22 + drag.ry : 0), rx: (w1 ? mix(w1.rx, w0.rx, e) : w0.rx) + (po.rx || 0) * ok + (here ? ly * 0.08 + drag.rx : 0), rz: (w1 ? mix(w1.rz, w0.rz, e) : w0.rz) + (po.rz || 0) * ok + (q === 'heli' && here ? Math.sin(idle * .7) * .02 * live : 0) + (q === 'drone' && here ? Math.sin(idle * 1.1) * 0.03 * live : 0) }, new THREE.Matrix4()); M[j].copy(own(q));
+      const po = here && (tall() ? { s: .7, y: .36, ...cfg.pose?.[q]?.phone } : cfg.pose?.[q]) || {}, ok = here ? ease(open) : 0, own = (id, n = night(id), w = 1 - wait) => F.place(id, { x: at.x + (po.x || 0) * ok + n.x * w, y: at.y + lift + (po.y || 0) * ok + n.y * w, z: at.z, s: size * mix(1, po.s || 1, ok) * (DEVICE[id] ? 1 : .92) * mix(1, n.s, w), ry: n.ry * w + wob + (j === work.at && !still ? NIGHT.near ? Math.sin(time * .2) * .35 : time * .12 % (Math.PI * 2) : 0) + (w1 ? mix(w1.ry, w0.ry, e) : w0.ry) + (po.ry || 0) * ok + (here ? lx * 0.22 + drag.ry : 0), rx: n.rx * w + (w1 ? mix(w1.rx, w0.rx, e) : w0.rx) + (po.rx || 0) * ok + (here ? ly * 0.08 + drag.rx : 0), rz: (w1 ? mix(w1.rz, w0.rz, e) : w0.rz) + (po.rz || 0) * ok + (q === 'heli' && here ? Math.sin(idle * .7) * .02 * live : 0) + (q === 'drone' && here ? Math.sin(idle * 1.1) * 0.03 * live : 0) }, new THREE.Matrix4()); M[j].copy(own(q));
       const d = F.cam.position.z - at.z, left = j === i && i > 0 ? cl(u / 0.36) : 0, come = ease((d - S.rim.value + 1.9) / 3.6) * (tall() ? 0.4 : 0.9), room = left ? ease(u / .30) : 0, nose = q === 'jet' ? (i < J - 1 ? 0 : i === J - 1 ? e : 1 - cl(u * 3)) * 0.13 * (0.35 + 0.65 * live) : 0; apart[j] = Math.max(ease(left) * 1.05, j === i ? 0 : come * (1 - wait), here ? Math.max(open * 0.95, nose, soft.apart * (ph >= 0 || soft.apart > .01 ? 1 : 0)) : 0);
       if (d > -2.2) { const tj = turn[j]; if (here && tj.tm < 1) { draw(tj.from, own(tj.from), apart[j], here, 1 - ease(tj.tm / .4), room); draw(tj.to, M[j], apart[j], here, ease((tj.tm - .55) / .45), room); } else draw(q, M[j], apart[j], here, here ? soft.ink * (cfg.show ? cfg.show() : 1) : 1, room); }
       if (d > 1 && !(here && !flying)) { if (c.slot !== j || c.a !== far[q]) { c.slot = j; c.to(far[q], far[q]); } c.obj.visible = true; c.U.mA.value.copy(M[j]); c.U.mB.value.copy(M[j]); c.U.apA.value = c.U.apB.value = apart[j]; c.U.inkA.value = c.U.inkB.value = isForm ? 0 : 1; c.U.mid.value.copy(at); c.U.span.value = size; c.U.aside.value = room; c.U.loose.value = mix(0.05, 0.004, wait); c.U.there.value = (1 - ease(open)) * (here && !flying ? 0 : j === i ? (isForm ? 0 : 1) : j === first + 1 ? (i < J ? FAINT * (tall() ? (i === J - 1 ? ease(u) : 0) : 1) : mix(FAINT, 1, ease(u / 0.3)) * (isForm ? 1 - ease((u - 0.66) / 0.26) : 1)) : i < J ? 0 : ease((u - 0.6) / 0.4) * FAINT); }
@@ -332,10 +334,10 @@
 
     // the software
     if (!ready) return; const U = swarm.U, m1 = Math.max(J, stop), form = !DEVICE[k];
-    if (stop < J) M[stop].copy(M[J]); const mA = t.tm < 1 ? F.place(t.from, { x: pos[stop].x, y: pos[stop].y, z: pos[stop].z, s: DEVICE[t.from] ? 1 : .92, ry: W[stop].ry + lx * .22 + drag.ry, rx: W[stop].rx + ly * .08 + drag.rx, rz: W[stop].rz }) : M[stop];
+    if (stop < J) M[stop].copy(M[J]); const n0 = NIGHT.fit(secs[stop].id, t.from), mA = t.tm < 1 ? F.place(t.from, { x: pos[stop].x + n0.x, y: pos[stop].y + n0.y, z: pos[stop].z, s: (DEVICE[t.from] ? 1 : .92) * n0.s, ry: n0.ry + W[stop].ry + lx * .22 + drag.ry, rx: n0.rx + W[stop].rx + ly * .08 + drag.rx, rz: W[stop].rz }) : M[stop];
     swarm.to(near[t.from], near[t.to]); U.t.value = t.tm < 1 ? ease((t.tm - .08) / .8) : 1; U.mA.value.copy(mA); U.mB.value.copy(M[stop]); U.mD.value.copy(M[stop]); U.apA.value = U.apB.value = apart[m1] || 0; U.inkA.value = DEVICE[t.from] ? 1 : 0; U.inkB.value = DEVICE[t.to] ? 1 : 0; U.mode.value = dev || 0; if (k === 'jet') noseAt(U.apB.value, U.tip.value); else if (k === 'heli') { const r = D.heli.info.radar; U.tip.value.copy(r.mid).addScaledVector(r.off, ease((U.apB.value - .45 * (1 - r.ord)) / .55)); } U.on.value = ease(on) * busyNow * OPT.run; U.spin.value = spin; U.beat.value = beat; U.here.value.copy(OPT.here || pos[stop]); if (tall()) U.here.value.y -= 0.35; U.wide.value = tall() ? 0.62 : 1; const rw = W[stop].reach; U.reach.value = rw || (tall() || F.cam.aspect < 1.5 || k === 'car' ? 0.62 : 1); U.loose.value = form ? 0.022 : 0.02;
   });
-  if (Q.has('debug')) { window.API = api; window.PEAK_AT = () => ({ T, cur, on, live, level, ph, part: held.part?.name, k: held.k, frames: window.PEAK_FRAMES.n }); }
+  if (Q.has('debug')) { window.API = api; window.PEAK_AT = () => ({ T, cur, on, live, level, ph: api.ph, part: held.part?.name, k: held.k, frames: window.PEAK_FRAMES.n }); }
 })({
   // What I have worked on, from the CV and the code on GitHub: [name, what I did, where its marker stands from the part
   // in px, { h: colour from 0 to 1, at: the part, if the key is not one; lane_p is a group of lanes on a board }].
@@ -417,7 +419,7 @@
   ink: { base: '../', ...OPT.ink, hw: 0, xray: true, files: { radio: 'radio5g', drone: 'fpv', ...OPT.files }, veiled: { ...OPT.veiled, radio: ['radome', 'array', 'gasket', 'filter', 'shield'] },
     // parts that go somewhere else than straight out when a device comes apart (right, up, towards the eye)
     apart: { ...OPT.apart, radio: { asic_board: [0, .02, .40], asic: [0, .02, .66], shield: [0, .10, .78], cpri_sfp: [0, -.20, .40], body: [-.70, .04, -.75], port_panel: [-.70, -.20, -.75], handle: [-.70, .20, -.75], heatsink: [-.84, .04, -1.1], bracket: [-.94, .04, -1.3], clamp: [-1.0, .04, -1.4], mast: [-1.06, .04, -1.5], rf_connectors: [-.70, -.36, -.75], filter: [.60, .02, -.75], gasket: [.68, .02, -.60], radome: [.76, .02, -.45], array: [.86, .02, -.28], screws: [.98, .02, -.10] } }, lamp: [-.35, 1, .42],
-    line: OPT.inkLine || 'vec4 line(vec3 c, vec3 w, vec2 m) { float own = step(.25, max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b))); return vec4(mix(vec3(.20, .22, .30), c, own), mix(.26, 1., own)); }',
+    line: 'vec4 line(vec3 c, vec3 w, vec2 m) { float own = step(.25, max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b))); return vec4(mix(vec3(.20, .22, .30), c, own), mix(.26, 1., own)); }',
     skin: `vec3 skin(Bit b) {
       vec3 r = reflect(-b.v, b.n), c, h = hue(.5 + (b.w.x - near.x) * .36 - (b.w.y - near.y) * .25); float f = pow(1. - max(dot(b.n, b.v), 0.), 4.), up = .5 + .5 * b.n.y, lit = mix(.74, 1., b.sun), e = room(r);
       if (b.mat < .5) c = vec3(.955, .96, .975) * (.76 + .26 * up) * lit * mix(.86, 1., b.tone) + (.035 + .42 * f) * e * .55;
@@ -426,13 +428,13 @@
       else if (b.mat < 3.5) c = vec3(.035, .04, .06) + (.13 + .7 * f) * e;
       else c = vec3(.075, .085, .13) * (.6 + .6 * lit) + (.06 + .3 * f) * e;
       c *= mix(vec3(.40, .45, .60), vec3(1.), b.ao); float gap = smoothstep(.12, .75, 1. - b.ao);
-      c = mix(c, h * 1.15, gap * glow * .85); c = mix(c, h * (.55 + .6 * e), owned(b.part) * mineK * .34); ${OPT.skinEnd || ''} return mix(c, h, b.picked * .5); }` },
+      c = mix(c, h * 1.15, gap * glow * .85); c = mix(c, h * (.55 + .6 * e), owned(b.part) * mineK * .34); ${NIGHT.skin} return mix(c, h, b.picked * .5); }`, uniforms: { ...NIGHT.ink.uniforms, ...OPT.ink?.uniforms }, head: NIGHT.ink.head + (OPT.ink?.head || '') },
   // where a device stands at its stop, and how it is turned. The jet: nose down to the right and a little towards
   // you, rolled so that the top of both wings shows.
   view: (i, id, t, a, dev) => i && !dev ? { x: t ? 0 : id === 'heli' ? .42 : .46, y: t ? .5 : -.02, size: t ? (id === 'heli' ? .32 : .34) : id === 'board' ? .50 : id === 'heli' ? .53 : .58, ...(id === 'heli' ? { reach: t ? .34 : .5 } : {}), ry: id === 'mark' ? -.1 : 0, wait: { x: t ? .6 : .84, y: t ? .8 : .56, size: .11 } }
     : { x: t && id === 'jet' ? -.13 : 0, y: t ? (id === 'drone' ? -.02 : i ? .06 : -.30) : i ? (id === 'jet' ? -.025 : -.10) : -.235, size: t ? (id === 'heli' ? .34 : id === 'jet' ? .355 : id === 'drone' ? .36 : .46) : { radio: .50, car: .60, drone: .62, speaker: .50, heli: .60, jet: i ? .66 : .56 }[id], ry: { jet: .35, car: .2, drone: 0, radio: -.25, speaker: .1, heli: 0 }[id] || 0, rx: id === 'jet' ? .119 : -.06, rz: id === 'jet' ? .066 : 0, reach: id === 'jet' ? (t ? .20 : i ? .40 : .45) : id === 'heli' && t ? .38 : .62, wait: { x: t ? .60 : .66, y: t ? [-.02, .36, .30, .25][i] ?? .36 : i ? .30 : .16, size: .12 } },
   arrive(i, a) { OPT.arrive?.(i, a); },
-  quiet: 'smoothstep(-.52, -.66, s.y)', swarm: { rest: .12, hush: 1, pool: false, look: OPT.swarmLook }, dust: .5, faint: .5, aheadLook: OPT.aheadLook, dustLook: OPT.dustLook,
-  async setup(a) { a.ahead = a.ahead || []; await OPT.setup(a); a.floor = a.F.floor([.10, .12, .24], .42); },
-  frame(a) { const s = Math.max(1, a.stop), d = a.D[a.k]; a.floor.visible = !!d; a.floor.position.set(a.pos[s].x, a.pos[s].y - (a.k === 'jet' ? (a.i ? .82 : .64 + .18 * a.e) : a.k === 'drone' ? .72 : a.k === 'heli' ? .62 : a.k === 'board' ? .74 : Math.max(.36, -(d?.low ?? -.6)) + .02), a.pos[s].z); a.floor.material.uniforms.strength.value = .42 * (1 - a.trip) * (1 - a.open * .5); OPT.frame(a); a.floor.material.uniforms.strength.value *= OPT.floor ?? 1; },
+  quiet: 'smoothstep(-.52, -.66, s.y)', swarm: { rest: .12, hush: 1, pool: false, look: NIGHT.points }, dust: .5, faint: .5, aheadLook: NIGHT.ahead, dustLook: NIGHT.dust,
+  async setup(a) { a.ahead = a.ahead || []; await OPT.setup(a); a.floor = a.F.floor([.10, .12, .24], .42); NIGHT.start(a); },
+  frame(a) { NIGHT.frame(a); const s = Math.max(1, a.stop), d = a.D[a.k]; a.floor.visible = !!d; a.floor.position.set(a.pos[s].x, a.pos[s].y - (a.k === 'jet' ? (a.i ? .82 : .64 + .18 * a.e) : a.k === 'drone' ? .72 : a.k === 'heli' ? .62 : a.k === 'board' ? .74 : Math.max(.36, -(d?.low ?? -.6)) + .02), a.pos[s].z); a.floor.material.uniforms.strength.value = .42 * (1 - a.trip) * (1 - a.open * .5) * (1 - NIGHT.k); OPT.frame(a); },
 });
