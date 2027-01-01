@@ -1,5 +1,4 @@
-"""Helikopter 14 (the Swedish NH90, with the tall cabin), built round its radar
-warning system.
+"""A transport helicopter with a tall cabin, built round a radar warning system.
 
 The hull is a set of thick shells with facetted sides, the way the real one
 is; inside are the cockpit, the engines and gearbox, and the parts this device
@@ -8,7 +7,7 @@ rwr_rl, rwr_rr), the computer they lead to (rwr_computer), the data bus
 between them (bus) and the crew's display (rwr_display). The search radar sits
 where the maritime version has it: in a flat round radome under the front of
 the fuselage (radome, with the antenna, radar, inside). Proportions follow
-the published outside dimensions; what is inside, and where, is schematic.
+published outside dimensions; what is inside, and where, is schematic.
 
 Metres. The nose is along +X, left is +Y, up is +Z, the ground is z = 0 and
 the rotor mast stands at x = y = 0. The site turns blade_*, rotor_hub about
