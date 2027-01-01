@@ -495,13 +495,13 @@ def build():
     def fuselage_fwd(bm):
         rings = [body_ring(x) for x in stations(1250, 1550, 12, extra=(1256, 1259, 1262, 1508))]
         # equipment bay open to the front, behind the radar bulkhead
-        skin(bm, rings + [scale_ring(body_ring(1550), 0.88), scale_ring(body_ring(1511), 0.80)])
+        skin(bm, rings + [scale_ring(body_ring(1550), 0.855), scale_ring(body_ring(1511), 0.80)])
     add("fuselage_fwd", fuselage_fwd, (1.0, 0, 0), (0.05, 0.19))
-    skin(drk("fuselage_fwd"), [scale_ring(body_ring(1512), 0.775), scale_ring(body_ring(1549), 0.855)], cap_end=False)
+    skin(drk("fuselage_fwd"), [scale_ring(body_ring(1512), 0.775), scale_ring(body_ring(1549), 0.835)], cap_end=False)
     for dy, py, r in FRONT_PIPES:
         socket("fuselage_fwd", 1249.5, dy, py, r + 0.8)
     web("fuselage_fwd", 1250, 0.9, 1249.6)
-    RIM = scale_ring(body_ring(1552, 14), 0.935)                                # bolt circle of the radar bulkhead
+    RIM = scale_ring(body_ring(1552, 14), 0.895)                                # bolt circle of the radar bulkhead: well inside the skin
     for p in RIM:
         socket("fuselage_fwd", 1550.4, S * p.y, 253.0 - S * p.z, 1.4, 8)
     d = det("fuselage_fwd")
@@ -866,7 +866,7 @@ def build():
 
     # ================================================================ radar (schematic)
     ZR = Z(281.5)
-    PLATE = scale_ring(body_ring(1552), 0.97)
+    PLATE = scale_ring(body_ring(1552), 0.95)
 
     def radar(bm):
         skin(bm, [at_x(PLATE, X(1551)), at_x(PLATE, X(1554))])                   # bulkhead plate
@@ -884,7 +884,7 @@ def build():
         half = math.sqrt(26 ** 2 - (k * 9.2) ** 2)
         line("radar", "panel", [face(k * 9.2, -half), face(k * 9.2, half)])
     line("radar", "rivet", [face(25.4 * math.cos(D(9 * k)), 25.4 * math.sin(D(9 * k))) for k in range(40)], closed=True)
-    line("radar", "rivet", at_x(scale_ring(body_ring(1552), 0.935), X(1554.4)), closed=True)
+    line("radar", "rivet", at_x(scale_ring(body_ring(1552), 0.895), X(1554.4)), closed=True)
     for k in range(8):                                                          # stiffeners on the back of the bulkhead
         a = D(22.5 + 45 * k)
         line("radar", "seam", [Vector((X(1550.7), L(9 * math.cos(a)), Z(280) + L(9 * math.sin(a)))),
@@ -925,7 +925,7 @@ def build():
 
     def radar_bolts(bm):
         for p in RIM:
-            bolt(bm, Vector((X(1554.3), p.y, p.z)), Vector((1, 0, 0)))
+            bolt(bm, Vector((X(1554.3), p.y, p.z)), Vector((1, 0, 0)), 1.35, 0.9, 6.0, 1.8)
     add("radar_bolts", radar_bolts, (0.6, 0, 0), (0.74, 0.81), spin=0.5, w=0.55)
 
     def radar_unit(bm):
@@ -971,11 +971,11 @@ def build():
     def radome(bm):
         rings = [body_ring(x) for x in stations(1550, 1700, 8)]
         # hollow at the back, so the radar sits inside it
-        skin(bm, [scale_ring(body_ring(1588), 0.84), scale_ring(body_ring(1550), 0.90)] + rings)
+        skin(bm, [scale_ring(body_ring(1588), 0.82), scale_ring(body_ring(1550), 0.855)] + rings)
         skin(bm, [circle_ring(X(x), 0, Z(z), L(r), 12) for x, z, r in
                   ((1690, 294, 6.5), (1703, 295.3, 4.2), (1712, 296.2, 2.4), (1778, 301.5, 1.1))])    # pitot boom
     add("radome", radome, (2.4, 0, 0), (0.78, 0.88))
-    skin(drk("radome"), [scale_ring(body_ring(1587), 0.81), scale_ring(body_ring(1551), 0.875)], cap_end=False)
+    skin(drk("radome"), [scale_ring(body_ring(1587), 0.79), scale_ring(body_ring(1551), 0.835)], cap_end=False)
     for k in range(6):                                                          # lightning diverter strips
         line("radome", "panel", long_line(D(30 + 60 * k), 1562, 1688, 9))
     line("radome", "rivet", body_ring(1556, 44, 0.6), closed=True)
@@ -985,7 +985,7 @@ def build():
     line("radome", "panel", body_ring(1672, 44, 0.6), closed=True)               # erosion cap
     for x, zz, r in ((1732, 297.8, 2.3), (1752, 299.4, 1.9)):                    # static ports on the boom
         line("radome", "panel", circle_ring(X(x), 0, Z(zz), L(r), 10), closed=True)
-    for x, f in ((1558, 0.85), (1574, 0.822)):                                   # frames inside the skirt
+    for x, f in ((1558, 0.82), (1574, 0.80)):                                   # frames inside the skirt
         line("radome", "seam", at_x(scale_ring(body_ring(x), f), X(x)), closed=True)
     for p in RIM:                                                                # bolt holes in its rim
         socket("radome", 1549.6, S * p.y, 253.0 - S * p.z, 1.2, 8)
