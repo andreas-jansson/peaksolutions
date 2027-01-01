@@ -21,14 +21,14 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#services">Skip to services</a>
+<a class="skip" href="#process">Skip to process</a>
 <canvas id="stage" aria-hidden="true"></canvas>
 
 <header class="top">
   <a class="brand" href="#top" aria-label="Peak Solutions, to the top"><svg class="mark" viewBox="0 0 240 210" width="24.0" height="21" fill="currentColor" aria-hidden="true"><path d="M100.8 0H139.2L162.24 48H128.96L120 29.33L111.04 48H77.76ZM71.52 61H104.8L33.28 210H0ZM135.2 61H168.48L240 210H206.72Z"/></svg><span>Peak Solutions</span></a>
   <nav aria-label="Main">
-    <a href="#services">Services</a>
     <a href="#process">Process</a>
+    <a href="#services">Services</a>
     <a href="#record">Track record</a>
     <a href="#lab">Lab</a>
     <a class="go" href="#contact">Contact</a>
@@ -152,45 +152,6 @@
   <img class="still" src="assets/stills/speaker.png" alt="" loading="lazy">
 </section>
 
-<section id="services" class="wide" data-stop="board" data-name="Services">
-  <h2>How I can strengthen your team.</h2>
-  <p class="lede">Low-level software for products where timing, hardware integration and reliability are critical.</p>
-  <ol class="choice">
-    <li class="on" data-form="board"><button type="button" aria-expanded="true">Embedded C/C++</button><div><div>
-      <p>Real-time applications and drivers for SoCs and single-board computers.</p>
-      <ul>
-        <li>Real-time applications</li>
-        <li>HAL and BSP development</li>
-        <li>I2C and peripheral drivers</li>
-      </ul>
-    </div></div></li>
-    <li data-form="pulse"><button type="button" aria-expanded="false">Hardware verification</button><div><div>
-      <p>Bring-up, stress testing and fault diagnostics for new silicon and boards.</p>
-      <ul>
-        <li>ASIC and SoC test software</li>
-        <li>PCIe, CPRI and Ethernet</li>
-        <li>SERDES link initialisation</li>
-      </ul>
-    </div></div></li>
-    <li data-form="prompt"><button type="button" aria-expanded="false">Embedded Linux &amp; RTOS</button><div><div>
-      <p>System builds, boot and platform porting for Linux and real-time operating systems.</p>
-      <ul>
-        <li>Custom Yocto images</li>
-        <li>VxWorks and U-Boot</li>
-        <li>Porting to new SoCs</li>
-      </ul>
-    </div></div></li>
-    <li data-form="net"><button type="button" aria-expanded="false">Networks</button><div><div>
-      <p>Troubleshooting and operational procedures for enterprise networks.</p>
-      <ul>
-        <li>Layer 2/3 networking and routing</li>
-        <li>Cisco, Juniper and H3C</li>
-        <li>DHCP, DNS, VoIP and IPTV</li>
-      </ul>
-    </div></div></li>
-  </ol>
-</section>
-
 <!-- four steps; the word of the step stands behind the drone (site.js, "the process") -->
 <section id="process" class="wide work" data-stop="drone" data-name="Process">
   <h2>How we work together</h2>
@@ -199,6 +160,29 @@
     <li><button type="button">Build</button><p>Embedded software, developed in small steps that you can follow.</p></li>
     <li><button type="button">Verify</button><p>Tested on real hardware, so you know that it works.</p></li>
     <li><button type="button">Deliver</button><p>Working software that your team can rely on and build on.</p></li>
+  </ol>
+</section>
+
+<section id="services" class="wide" data-stop="board" data-name="Services">
+  <h2>Put a specialist on&nbsp;the hard parts.</h2>
+  <p class="lede">I take on the work closest to the hardware, so your team can focus on the product.</p>
+  <ol class="choice">
+    <li class="on" data-form="board"><button type="button" aria-expanded="true">Real-time C/C++</button><div><div>
+      <p>Applications and drivers that respond on time, every time.</p>
+      <p class="with">HAL, BSP, I2C and peripheral drivers</p>
+    </div></div></li>
+    <li data-form="pulse"><button type="button" aria-expanded="false">Bring-up and verification</button><div><div>
+      <p>New boards and chips brought up, stressed and diagnosed, so faults show up in the lab, not in the field.</p>
+      <p class="with">ASIC and SoC tests, PCIe, CPRI, Ethernet and SERDES</p>
+    </div></div></li>
+    <li data-form="prompt"><button type="button" aria-expanded="false">Embedded Linux and RTOS</button><div><div>
+      <p>A stable platform under your application, even when you move to a new SoC.</p>
+      <p class="with">Yocto, VxWorks, U-Boot and platform porting</p>
+    </div></div></li>
+    <li data-form="net"><button type="button" aria-expanded="false">Network troubleshooting</button><div><div>
+      <p>The fault is not always in the device. I trace it through the network too.</p>
+      <p class="with">Layer 2/3, Cisco, Juniper, H3C, DHCP, DNS, VoIP and IPTV</p>
+    </div></div></li>
   </ol>
 </section>
 
