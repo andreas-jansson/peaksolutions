@@ -417,7 +417,7 @@
   ink: { base: '../', ...OPT.ink, hw: 0, xray: true, files: { radio: 'radio5g', drone: 'fpv', ...OPT.files }, veiled: { ...OPT.veiled, radio: ['radome', 'array', 'gasket', 'filter', 'shield'] },
     // parts that go somewhere else than straight out when a device comes apart (right, up, towards the eye)
     apart: { ...OPT.apart, radio: { asic_board: [0, .02, .40], asic: [0, .02, .66], shield: [0, .10, .78], cpri_sfp: [0, -.20, .40], body: [-.70, .04, -.75], port_panel: [-.70, -.20, -.75], handle: [-.70, .20, -.75], heatsink: [-.84, .04, -1.1], bracket: [-.94, .04, -1.3], clamp: [-1.0, .04, -1.4], mast: [-1.06, .04, -1.5], rf_connectors: [-.70, -.36, -.75], filter: [.60, .02, -.75], gasket: [.68, .02, -.60], radome: [.76, .02, -.45], array: [.86, .02, -.28], screws: [.98, .02, -.10] } }, lamp: [-.35, 1, .42],
-    line: 'vec4 line(vec3 c, vec3 w, vec2 m) { float own = step(.25, max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b))); return vec4(mix(vec3(.20, .22, .30), c, own), mix(.26, 1., own)); }',
+    line: OPT.inkLine || 'vec4 line(vec3 c, vec3 w, vec2 m) { float own = step(.25, max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b))); return vec4(mix(vec3(.20, .22, .30), c, own), mix(.26, 1., own)); }',
     skin: `vec3 skin(Bit b) {
       vec3 r = reflect(-b.v, b.n), c, h = hue(.5 + (b.w.x - near.x) * .36 - (b.w.y - near.y) * .25); float f = pow(1. - max(dot(b.n, b.v), 0.), 4.), up = .5 + .5 * b.n.y, lit = mix(.74, 1., b.sun), e = room(r);
       if (b.mat < .5) c = vec3(.955, .96, .975) * (.76 + .26 * up) * lit * mix(.86, 1., b.tone) + (.035 + .42 * f) * e * .55;
@@ -426,13 +426,13 @@
       else if (b.mat < 3.5) c = vec3(.035, .04, .06) + (.13 + .7 * f) * e;
       else c = vec3(.075, .085, .13) * (.6 + .6 * lit) + (.06 + .3 * f) * e;
       c *= mix(vec3(.40, .45, .60), vec3(1.), b.ao); float gap = smoothstep(.12, .75, 1. - b.ao);
-      c = mix(c, h * 1.15, gap * glow * .85); c = mix(c, h * (.55 + .6 * e), owned(b.part) * mineK * .34); return mix(c, h, b.picked * .5); }` },
+      c = mix(c, h * 1.15, gap * glow * .85); c = mix(c, h * (.55 + .6 * e), owned(b.part) * mineK * .34); ${OPT.skinEnd || ''} return mix(c, h, b.picked * .5); }` },
   // where a device stands at its stop, and how it is turned. The jet: nose down to the right and a little towards
   // you, rolled so that the top of both wings shows.
   view: (i, id, t, a, dev) => i && !dev ? { x: t ? 0 : id === 'heli' ? .42 : .46, y: t ? .5 : -.02, size: t ? (id === 'heli' ? .32 : .34) : id === 'board' ? .50 : id === 'heli' ? .53 : .58, ...(id === 'heli' ? { reach: t ? .34 : .5 } : {}), ry: id === 'mark' ? -.1 : 0, wait: { x: t ? .6 : .84, y: t ? .8 : .56, size: .11 } }
     : { x: t && id === 'jet' ? -.13 : 0, y: t ? (id === 'drone' ? -.02 : i ? .06 : -.30) : i ? (id === 'jet' ? -.025 : -.10) : -.235, size: t ? (id === 'heli' ? .34 : id === 'jet' ? .355 : id === 'drone' ? .36 : .46) : { radio: .50, car: .60, drone: .62, speaker: .50, heli: .60, jet: i ? .66 : .56 }[id], ry: { jet: .35, car: .2, drone: 0, radio: -.25, speaker: .1, heli: 0 }[id] || 0, rx: id === 'jet' ? .119 : -.06, rz: id === 'jet' ? .066 : 0, reach: id === 'jet' ? (t ? .20 : i ? .40 : .45) : id === 'heli' && t ? .38 : .62, wait: { x: t ? .60 : .66, y: t ? [-.02, .36, .30, .25][i] ?? .36 : i ? .30 : .16, size: .12 } },
   arrive(i, a) { OPT.arrive?.(i, a); },
-  quiet: 'smoothstep(-.52, -.66, s.y)', swarm: { rest: .12, hush: 1, pool: false }, dust: .5, faint: .5,
+  quiet: 'smoothstep(-.52, -.66, s.y)', swarm: { rest: .12, hush: 1, pool: false, look: OPT.swarmLook }, dust: .5, faint: .5, aheadLook: OPT.aheadLook, dustLook: OPT.dustLook,
   async setup(a) { a.ahead = a.ahead || []; await OPT.setup(a); a.floor = a.F.floor([.10, .12, .24], .42); },
-  frame(a) { const s = Math.max(1, a.stop), d = a.D[a.k]; a.floor.visible = !!d; a.floor.position.set(a.pos[s].x, a.pos[s].y - (a.k === 'jet' ? (a.i ? .82 : .64 + .18 * a.e) : a.k === 'drone' ? .72 : a.k === 'heli' ? .62 : a.k === 'board' ? .74 : Math.max(.36, -(d?.low ?? -.6)) + .02), a.pos[s].z); a.floor.material.uniforms.strength.value = .42 * (1 - a.trip) * (1 - a.open * .5); OPT.frame(a); },
+  frame(a) { const s = Math.max(1, a.stop), d = a.D[a.k]; a.floor.visible = !!d; a.floor.position.set(a.pos[s].x, a.pos[s].y - (a.k === 'jet' ? (a.i ? .82 : .64 + .18 * a.e) : a.k === 'drone' ? .72 : a.k === 'heli' ? .62 : a.k === 'board' ? .74 : Math.max(.36, -(d?.low ?? -.6)) + .02), a.pos[s].z); a.floor.material.uniforms.strength.value = .42 * (1 - a.trip) * (1 - a.open * .5); OPT.frame(a); a.floor.material.uniforms.strength.value *= OPT.floor ?? 1; },
 });
