@@ -1,8 +1,9 @@
 // Five designs of the tools in the Lab, ten of the particles round a device, and ten of the stop "Contact". Each is the site itself with only that changed.
-// This reads index.html and js/site.js and writes tools-1.html to contact-10.html, index.html and site.js here.
-//   node options/build.mjs        after a change to the site, or to a design
+// The site they are shown on is the one of 2 January 2027, kept in base/, so that later changes to the site leave the designs as they were.
+// This reads base/ and writes tools-1.html to contact-10.html, index.html and site.js here.
+//   node options/build.mjs        after a change to a design
 import { readFileSync, writeFileSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { tools, particles, contact } from './words.mjs';
-const here = path.dirname(fileURLToPath(import.meta.url)), read = (f) => readFileSync(path.join(here, '..', f), 'utf8'), write = (f, s) => writeFileSync(path.join(here, f), s);
+const here = path.dirname(fileURLToPath(import.meta.url)), read = (f) => readFileSync(path.join(here, 'base', f), 'utf8'), write = (f, s) => writeFileSync(path.join(here, f), s);
 const swap = (s, a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error(`${n} times: ${String(a).slice(0, 90)}`); return s.replace(a, () => b); };
 
 /* ---------- the script of the site, with a door for the designs ---------- */
@@ -27,18 +28,18 @@ js = swap(js, 'on * (1. - trip)); }\n          float j = onLink(sd)', 'on * (1. 
 js = swap(js, 'U.share.value = f?.share && isDevice[st] ? f.share : 0;', 'U.share.value = f?.share && isDevice[st] ? (OPT.share ? OPT.share(k, f.share) : f.share) : 0;');
 // the tools: a paint of their own, and brighter lines (tools.js)
 js = swap(js, '${NIGHT.skin} return mix(', "${NIGHT.skin} ${OPT.skinEnd || ''} return mix("); js = swap(js, "line: 'vec4 line(", "line: OPT.inkLine || 'vec4 line(");
-write('site.js', `// Written by build.mjs from js/site.js. Do not edit.\n${js}`);
+write('site.js', `// Written by build.mjs from base/js/site.js. Do not edit.\n${js}`);
 
 /* ---------- the pages ---------- */
 const page = read('index.html'), sets = { tools, particles, contact }, ID = { tools: 'lab', particles: 'jet', contact: 'contact' }, WITH = { tools: ['models/iron', 'models/pen', 'models/caliper', 'models/cutters', 'models/tweezers', 'models/driver', 'models/hexkey', 'models/scope', 'models/tray', 'tools'], particles: ['particles', 'particle-designs'], contact: ['kit', 'contact'] };
 for (const [set, list] of Object.entries(sets)) list.forEach((d, i) => { const a = page.indexOf(`<section id="${ID[set]}"`), z = page.indexOf('</section>', a), key = `${set[0]}${i + 1}`;
   let h = set !== 'contact' ? page : page.slice(0, a) + `<section id="${set}" class="wide opt" data-stop="${d.stop}" data-name="Contact">\n${d.html.trim()}\n` + page.slice(z);
-  h = swap(h, '<html lang="en">', `<html lang="en" data-set="${set}" data-option="${key}"${set === 'contact' ? ' data-day' : ''}>`).replace(/(href|src)="(css|js|assets|favicon\.svg)/g, '$1="../$2'); h = swap(h, '<title>', `<title>${i + 1} ${d.name} · `);
-  h = swap(h, '<link rel="stylesheet" href="../css/site.css">', `<link rel="stylesheet" href="../css/site.css">\n<link rel="stylesheet" href="options.css">`); h = swap(h, '<script src="../js/site.js" defer></script>', `${WITH[set].filter((f) => !f.startsWith('models/') || d.load.includes(f.slice(7))).map((f) => `<script src="${f}.js" defer></script>`).join('\n')}\n<script src="site.js" defer></script>`);
+  h = swap(h, '<html lang="en">', `<html lang="en" data-set="${set}" data-option="${key}"${set === 'contact' ? ' data-day' : ''}>`).replace(/(href|src)="(css|js)\//g, '$1="base/$2/').replace(/(href|src)="(assets|favicon\.svg)/g, '$1="../$2'); h = swap(h, '<title>', `<title>${i + 1} ${d.name} · `);
+  h = swap(h, '<link rel="stylesheet" href="base/css/site.css">', `<link rel="stylesheet" href="base/css/site.css">\n<link rel="stylesheet" href="options.css">`); h = swap(h, '<script src="base/js/site.js" defer></script>', `${WITH[set].filter((f) => !f.startsWith('models/') || d.load.includes(f.slice(7))).map((f) => `<script src="${f}.js" defer></script>`).join('\n')}\n<script src="site.js" defer></script>`);
   h = swap(h, '</body>', `<nav class="step" aria-label="Designs"><a href="${set}-${(i + list.length - 1) % list.length + 1}.html?at=${ID[set]}" aria-label="Previous design">←</a><a href="index.html#${set}"><b>${i + 1}</b> ${d.name}</a><a href="${set}-${(i + 1) % list.length + 1}.html?at=${ID[set]}" aria-label="Next design">→</a></nav>\n</body>`);
-  write(`${set}-${i + 1}.html`, h.replace('<!doctype html>', '<!doctype html>\n<!-- Written by build.mjs from index.html. Do not edit. -->')); });
+  write(`${set}-${i + 1}.html`, h.replace('<!doctype html>', '<!doctype html>\n<!-- Written by build.mjs from base/index.html. Do not edit. -->')); });
 
-const REST = { heli: 'Helicopter', drone: 'Drone', radio: '5G radio', car: 'Car', speaker: 'Speaker' };   // the other devices, as small pictures under a design of the particles
+const REST = { heli: 'Radar warning', drone: 'Drone', radio: '5G radio', car: 'Car', speaker: 'Speaker' };   // the other devices, as small pictures under a design of the particles
 const cards = (set, list) => `<ol>\n${list.map((d, i) => `<li><a href="${set}-${i + 1}.html?at=${ID[set]}"><img src="pics/${set}-${i + 1}.jpg" alt="" width="1440" height="900" loading="lazy"><h3><b>${i + 1}</b>${d.name}</h3><p>${d.idea}</p></a>${set === 'particles' ? `<div class="rest">${Object.entries(REST).map(([k, t]) => `<a href="${set}-${i + 1}.html?at=${k}"><img src="pics/${set}-${i + 1}-${k}.jpg" alt="" width="480" height="300" loading="lazy">${t}</a>`).join('')}</div>` : ''}</li>`).join('\n')}\n</ol>`;
 write('index.html', `<!doctype html>
 <!-- Written by build.mjs. Do not edit. -->
@@ -63,7 +64,7 @@ h3 { font-size: 25px; margin-top: 16px; } h3 b { font-weight: 500; color: #9ea3b
 <body>
 <header>
   <h1>The tools of the Lab.</h1>
-  <p>Five designs. The tools are 3D models now, drawn with the same light as the devices. Every picture opens the real site at the Lab; choose another project there to see what the tools do. Go between the designs with <kbd>←</kbd> and <kbd>→</kbd>. Further down: <a href="#particles">Particles</a> and <a href="#contact">Contact</a>.</p>
+  <p>Five designs. The tools are 3D models now, drawn with the same light as the devices. Every picture opens the site, as it was on 2 January 2027, at the Lab; choose another project there to see what the tools do. Go between the designs with <kbd>←</kbd> and <kbd>→</kbd>. Further down: <a href="#particles">Particles</a> and <a href="#contact">Contact</a>.</p>
 </header>
 <main id="tools">
 ${cards('tools', tools)}

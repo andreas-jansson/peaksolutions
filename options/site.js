@@ -1,4 +1,4 @@
-// Written by build.mjs from js/site.js. Do not edit.
+// Written by build.mjs from base/js/site.js. Do not edit.
 /* The page: a flight from device to device. The words are in index.html, the look in css/site.css, the drawing in
  * js/engine.js, and the dark second half in js/night.js. Each <section> is one stop; data-stop says what stands there
  * (js/models/<name>.js, or a shape of points).

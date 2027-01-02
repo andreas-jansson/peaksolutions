@@ -1,7 +1,7 @@
 /* The ring round the jet, after the first page: how AI and an engineer work together, iteration by iteration.
  *
  * Outwards, in colour, are the proposals of AI. On the circle, in black, is the line of the engineer who refines them. There
- * are five stations on the circle, one for each iteration, and each is filled when the engineer reaches it. Every iteration
+ * are three stations on the circle, one for each iteration, and each is filled when the engineer reaches it. Every iteration
  * swings less than the one before.
  *
  *   RING.draw(g, map, state)   draws it on a canvas. map(angle, out) gives the place on the screen of a point on the ring:
@@ -9,7 +9,7 @@
  *                              grow, from 0 to 1, draws the empty circle and its stations, before the iterations start
  *   RING.at(T)                 its state after T iterations. From RING.N on it is finished
  *   RING.head(state)           how far round the engineer has come, as an angle
- *   RING.CUT                   the angles of the stations: CUT[0] is the start, CUT[5] the end, both at the top
+ *   RING.CUT                   the angles of the stations: CUT[0] is the start, CUT[N] the end, both at the top
  *   RING.dust()                one point of the coloured dust that lies where the proposals are
  *   RING.layer()               a canvas behind the 3D stage
  *
@@ -21,8 +21,8 @@ window.RING = (() => {
   const RUN = [[10, 158, 199], [31, 71, 255], [125, 36, 250], [255, 51, 143]], INK = [11, 12, 18], GREY = [211, 214, 223], OPEN = [150, 155, 170], rgb = (c, a) => `rgba(${c.map(Math.round)},${a})`, tone = (h) => { const x = cl(h) * 3, i = Math.min(2, Math.floor(x)); return RUN[i].map((v, q) => mix(v, RUN[i + 1][q], x - i)); };
   const chance = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7 + 7.3) * 43758.5453; return x - Math.floor(x); };   // the same every time
 
-  // the five iterations: how far each one swings. They take a fifth of the ring each
-  const SWING = [1, .60, .34, .17, .06], SUM = SWING.reduce((a, b) => a + b), N = SWING.length, CUT = Array.from({ length: N + 1 }, (_, i) => i / N * TAU), OUT = .34;
+  // the three iterations: how far each one swings. They take a third of the ring each
+  const SWING = [1, .50, .16], SUM = SWING.reduce((a, b) => a + b), N = SWING.length, CUT = Array.from({ length: N + 1 }, (_, i) => i / N * TAU), OUT = .34;
   const bump = (u) => Math.sin(PI * cl(u)) ** 1.25, at = (T) => { const k = Math.min(N - 1, Math.floor(T)); return { k, f: T - k, rest: T - N }; };
 
   // Within an iteration AI starts, and the engineer follows: LAG is how far AI has come by then

@@ -26,12 +26,14 @@
 
 <header class="top">
   <a class="brand" href="#top" aria-label="Peak Solutions, to the top"><svg class="mark" viewBox="0 0 240 210" width="24.0" height="21" fill="currentColor" aria-hidden="true"><path d="M100.8 0H139.2L162.24 48H128.96L120 29.33L111.04 48H77.76ZM71.52 61H104.8L33.28 210H0ZM135.2 61H168.48L240 210H206.72Z"/></svg><span>Peak Solutions</span></a>
-  <nav aria-label="Main">
+  <a class="go" href="#contact">Contact</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+  <nav id="menu" aria-label="Main">
     <a href="#process">Process</a>
     <a href="#services">Services</a>
     <a href="#record">Track record</a>
     <a href="#lab">Lab</a>
-    <a class="go" href="#contact">Contact</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 <nav class="route" aria-label="On this page"></nav>
@@ -53,13 +55,10 @@
 <!-- the ring draws itself round the jet: js/ring.js -->
 <section id="ai" data-stop="jet" data-name="AI-native engineering">
   <h2><span>Built at the speed of AI.</span> <span>Proven on real hardware.</span></h2>
-  <p class="lede">AI explores. An engineer reviews, tests and signs off everything that ships.</p>
   <ol class="ring" aria-label="How AI and an engineer work together, iteration by iteration">
     <li><p><b>AI</b> explores possible solutions</p><p><b>Engineer</b> applies domain expertise</p></li>
-    <li><p><b>AI</b> drafts implementation</p><p><b>Engineer</b> reviews and refines code</p></li>
-    <li><p><b>AI</b> generates test cases</p><p><b>Engineer</b> tests on target hardware</p></li>
-    <li><p><b>AI</b> analyses logs and traces</p><p><b>Engineer</b> confirms root cause</p></li>
-    <li><p><b>AI</b> prepares documentation</p><p><b>Engineer</b> verifies and signs off</p></li>
+    <li><p><b>AI</b> drafts code and test cases</p><p><b>Engineer</b> reviews and refines</p></li>
+    <li><p><b>AI</b> analyses logs and traces</p><p><b>Engineer</b> verifies on hardware and signs off</p></li>
   </ol>
 </section>
 
@@ -67,13 +66,8 @@
   <p class="who"><b>Saab via Nexer</b><span>2022–2024</span></p>
   <h2>Fighter-jet radar systems.</h2>
   <p class="lede">Real-time software for hardware verification of a new radar computer.</p>
-  <p class="ctl"><button class="apart" type="button" aria-pressed="false">Exploded view</button></p>
-  <ul class="rows">
-    <li><b>C++</b><span>Real-time application, upgraded to a newer C++ version</span></li>
-    <li><b>VxWorks</b><span>Real-time operating system</span></li>
-    <li><b>HAL and OS</b><span>Major parts upgraded to newer versions</span></li>
-    <li><b>Radar SBC</b><span>Verification of a new single-board computer</span></li>
-  </ul>
+  <p class="ctl"><button class="apart" type="button" aria-pressed="false">Exploded view<i aria-hidden="true"></i></button></p>
+  <ul class="rows"><li>C++</li><li>VxWorks</li><li>HAL</li><li>Radar SBC</li></ul>
   <img class="still" src="assets/stills/jet.png" alt="" loading="lazy">
   <p class="model">Illustrative model, not the actual product.</p>
 </section>
@@ -82,77 +76,23 @@
   <p class="who"><b>Saab via Peak Solutions</b><span>2026–present</span></p>
   <h2>Radar warning systems.</h2>
   <p class="lede">Real-time software for a system that detects radar signals and shows where they come from.</p>
-  <p class="ctl"><button class="apart" type="button" aria-pressed="false">Exploded view</button></p>
-  <ul class="rows">
-    <li><b>Radar warning</b><span>Antennas covering every direction</span></li>
-    <li><b>C++ and VxWorks</b><span>Real-time software on a new board</span></li>
-    <li><b>MIL-STD-1553</b><span>Military data bus</span></li>
-    <li><b>U-Boot</b><span>Boot loader for the computer board</span></li>
-  </ul>
+  <p class="ctl"><button class="apart" type="button" aria-pressed="false">Exploded view<i aria-hidden="true"></i></button></p>
+  <ul class="rows"><li>C++</li><li>VxWorks</li><li>MIL-STD-1553</li><li>U-Boot</li></ul>
   <img class="still" src="assets/stills/heli.png" alt="" loading="lazy">
   <p class="model">Illustrative model, not the actual product.</p>
-</section>
-
-<section id="drone" class="device" data-stop="drone" data-name="FPV drone">
-  <p class="who"><b>Lab</b><span>Independent project</span></p>
-  <h2>An ESP32-based flight controller.</h2>
-  <p class="lede">An FPV quadcopter running custom firmware: a single ESP32 reads the sensors, runs the control loop and drives all four motors.</p>
-  <p class="ctl"><button class="apart" type="button" aria-pressed="false">Exploded view</button></p>
-  <ul class="rows">
-    <li><b>ESP32</b><span>Flight control computer</span></li>
-    <li><b>IMU</b><span>Gyroscope and accelerometer</span></li>
-    <li><b>Control loop</b><span>Real-time stabilisation</span></li>
-    <li><b>Four motors</b><span>Digital speed control</span></li>
-    <li><b>FPV and radio</b><span>Camera, video and control link</span></li>
-  </ul>
-  <img class="still" src="assets/stills/drone.png" alt="" loading="lazy">
 </section>
 
 <section id="radio" class="device" data-stop="radio" data-name="5G radio">
   <p class="who"><b>Ericsson via Afry</b><span>2024–2026</span></p>
   <h2>5G radio hardware.</h2>
   <p class="lede">Low-level C/C++ for base-station radios, centred on the high-speed links between chips.</p>
-  <p class="ctl"><button class="apart" type="button" aria-pressed="false">Exploded view</button></p>
-  <ul class="rows">
-    <li><b>SERDES</b><span>Link configuration and bring-up</span></li>
-    <li><b>PCIe</b><span>Stress testing and diagnostics between chips</span></li>
-    <li><b>CPRI</b><span>Verification of the fibre links</span></li>
-    <li><b>Ethernet</b><span>Link testing through to the port</span></li>
-    <li><b>ASIC and I2C</b><span>Test software ported to a new SoC, and a new driver</span></li>
-  </ul>
+  <p class="ctl"><button class="apart" type="button" aria-pressed="false">Exploded view<i aria-hidden="true"></i></button></p>
+  <ul class="rows"><li>C/C++</li><li>SERDES</li><li>PCIe</li><li>CPRI</li><li>Ethernet</li><li>I2C</li></ul>
   <img class="still" src="assets/stills/radio.png" alt="" loading="lazy">
   <p class="model">Illustrative model, not the actual product.</p>
 </section>
 
-<section id="car" class="device" data-stop="car" data-name="Car parking camera">
-  <p class="who"><b>Lab</b><span>Independent project</span></p>
-  <h2>A parking camera integrated with the car’s CAN bus.</h2>
-  <p class="lede">A Raspberry Pi 4 connected to the vehicle network, with a rear camera and guidelines that follow the steering.</p>
-  <p class="ctl"><button class="apart" type="button" aria-pressed="false">Exploded view</button></p>
-  <ul class="rows">
-    <li><b>CAN bus</b><span>Network between the control units</span></li>
-    <li><b>V4L2</b><span>Video capture from the rear camera</span></li>
-    <li><b>Raspberry Pi 4</b><span>Video processing and graphics</span></li>
-    <li><b>Yocto</b><span>Custom Linux image</span></li>
-  </ul>
-  <img class="still" src="assets/stills/car.png" alt="" loading="lazy">
-</section>
-
-<section id="speaker" class="device" data-stop="speaker" data-name="Bluetooth speaker">
-  <p class="who"><b>Lab</b><span>Independent project</span></p>
-  <h2>A Bluetooth speaker with custom firmware.</h2>
-  <p class="lede">An ESP32-based design that combines the Bluetooth receiver, the digital audio path and the amplifier in one enclosure.</p>
-  <p class="ctl"><button class="apart" type="button" aria-pressed="false">Exploded view</button></p>
-  <ul class="rows">
-    <li><b>Bluetooth</b><span>Audio over A2DP, track data and control over AVRCP</span></li>
-    <li><b>ESP32</b><span>Custom firmware with automatic reconnection</span></li>
-    <li><b>I2S</b><span>Digital audio to the amplifier</span></li>
-    <li><b>Display</b><span>Track, artist and battery level</span></li>
-  </ul>
-  <img class="still" src="assets/stills/speaker.png" alt="" loading="lazy">
-</section>
-
-<!-- four steps; the word of the step stands behind the drone (site.js, "the process") -->
+<!-- four steps; the drone goes through them (site.js, "the process") -->
 <section id="process" class="wide work" data-stop="drone" data-name="Process">
   <h2>How we work together</h2>
   <ol class="steps">
@@ -179,48 +119,34 @@
       <p>A stable platform under your application, even when you move to a new SoC.</p>
       <p class="with">Yocto, VxWorks, U-Boot and platform porting</p>
     </div></div></li>
-    <li data-form="net"><button type="button" aria-expanded="false">Network troubleshooting</button><div><div>
-      <p>The fault is not always in the device. I trace it through the network too.</p>
-      <p class="with">Layer 2/3, Cisco, Juniper, H3C, DHCP, DNS, VoIP and IPTV</p>
-    </div></div></li>
   </ol>
 </section>
 
 <section id="record" class="wide" data-stop="heli" data-name="Track record">
   <h2>Experience in defence, telecom and networks.</h2>
-  <p class="lede">Currently on assignment at Saab through Peak Solutions. Previous assignments through Afry and Nexer.</p>
-  <ol class="choice">
-    <li class="on" data-form="heli"><button type="button" aria-expanded="true"><span>2026–present</span><b>Saab via Peak Solutions</b></button><div><div>
-      <h3>Radar warning systems</h3>
-      <p>Real-time software in C++ on VxWorks for a system that detects radar signals and shows where they come from.</p>
-    </div></div></li>
-    <li data-form="radio"><button type="button" aria-expanded="false"><span>2024–2026</span><b>Ericsson via Afry</b></button><div><div>
-      <h3>5G radio SERDES verification</h3>
-      <p>Low-level C/C++ for base-station radio hardware, including diagnostics of ASICs, PCIe, CPRI, Ethernet and sensors. Ported ASIC test software to a new SoC and developed an I2C driver for a secondary SoC.</p>
-    </div></div></li>
-    <li data-form="jet"><button type="button" aria-expanded="false"><span>2022–2024</span><b>Saab via Nexer</b></button><div><div>
-      <h3>Fighter-jet radar systems</h3>
-      <p>Real-time application in C++ on VxWorks for hardware verification of a new radar single-board computer. Upgraded major parts of the HAL, the operating system and the C++ version.</p>
-    </div></div></li>
-    <li data-form="net"><button type="button" aria-expanded="false"><span>2013–2019</span><b>Ownit</b></button><div><div>
-      <h3>Network technician and enterprise support</h3>
-      <p>Second-line and NOC support for enterprise networks. Developed the troubleshooting procedures for a new IPTV platform and trained new team members.</p>
-    </div></div></li>
+  <ol class="choice plain">
+    <li class="on" data-form="heli"><button type="button" aria-pressed="true"><span>2026–present</span><b>Saab via Peak Solutions</b><em>Radar warning, C++ and VxWorks</em></button></li>
+    <li data-form="radio"><button type="button" aria-pressed="false"><span>2024–2026</span><b>Ericsson via Afry</b><em>5G radio, SERDES verification</em></button></li>
+    <li data-form="jet"><button type="button" aria-pressed="false"><span>2022–2024</span><b>Saab via Nexer</b><em>Fighter-jet radar, C++ and VxWorks</em></button></li>
+    <li data-form="net"><button type="button" aria-pressed="false"><span>2013–2019</span><b>Ownit</b><em>Enterprise network troubleshooting</em></button></li>
   </ol>
 </section>
 
 <section id="lab" class="wide" data-stop="car" data-name="Lab">
   <h2>Exploring new technology.</h2>
-  <p class="lede">Independent projects let me evaluate new technology in practice. They deepen and broaden my expertise, which benefits the products I help develop, today and in the future.</p>
+  <p class="lede">Independent projects that deepen the expertise I bring to your product.</p>
   <ol class="choice">
     <li class="on" data-form="car"><button type="button" aria-expanded="true">Car parking camera</button><div><div>
       <p>Raspberry Pi 4 with V4L2 video capture and CAN bus integration.</p>
+      <button class="apart" type="button" aria-pressed="false">Exploded view<i aria-hidden="true"></i></button>
     </div></div></li>
     <li data-form="drone"><button type="button" aria-expanded="false">FPV drone</button><div><div>
       <p>Custom flight controller firmware on an ESP32.</p>
+      <button class="apart" type="button" aria-pressed="false">Exploded view<i aria-hidden="true"></i></button>
     </div></div></li>
     <li data-form="speaker"><button type="button" aria-expanded="false">Bluetooth speaker</button><div><div>
       <p>ESP32-based speaker with Bluetooth audio and custom firmware.</p>
+      <button class="apart" type="button" aria-pressed="false">Exploded view<i aria-hidden="true"></i></button>
     </div></div></li>
     <li data-form="skate"><button type="button" aria-expanded="false">Electric skateboard</button><div><div>
       <p>Controller and receiver for a board that exceeds 40 km/h.</p>
@@ -233,12 +159,14 @@
 
 <section id="contact" class="wide" data-stop="mark" data-name="Contact">
   <h2>First-class engineering for your team.</h2>
-  <p class="lede">Tell me what you are developing and where you need support. You work directly with the engineer who writes the software and debugs the hardware.</p>
+  <p class="lede">You work directly with the engineer who writes the software and debugs the hardware.</p>
   <form>
-    <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-    <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-    <div class="field"><label for="f-message">What do you need support with?</label><textarea id="f-message" name="message" rows="4" required></textarea></div>
+    <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+    <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+    <div class="field"><label for="f-message">What do you need support with?</label><textarea id="f-message" name="message" rows="4" maxlength="5000" required></textarea></div>
+    <p class="trap" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></p>
     <button class="send" type="submit">Send message</button>
+    <p class="status" role="status"></p>
   </form>
   <p class="links"><a id="mail" href="mailto:andreas.jansson@peaksolutions.com">andreas.jansson@peaksolutions.com</a><a href="https://www.linkedin.com/in/andreas-jansson-1b14b6163/">LinkedIn</a><a href="https://github.com/andreas-jansson">GitHub</a></p>
   <footer>Peak Solutions AB · Org.nr 559575-8383 · © <span id="year">2026</span><br>Postiljonsvägen 31, 122 47 Enskede, Sweden</footer>
